@@ -1,0 +1,8 @@
+{
+  "version": "synthetic.v1",
+  "n_discovery": 48,
+  "n_holdout": 40,
+  "n_genes": 160,
+  "effect_size": 1.6,
+  "noise_sd": 0.35
+}

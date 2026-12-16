@@ -1,0 +1,13 @@
+{
+    "status":  "completed",
+    "output":  "A:\\genesis_med\\artifacts\\holdout\\production-score-report.json",
+    "sha256":  "54f7a8834baf143978dddf70150048ae06e2d33bee476b781066c6ce2f2ef5a8",
+    "report_sha256":  "c6f572acefa5814f5e7b1b7f423c77a6659182f9968f9fd0dfb254483f55675f",
+    "bindings":  {
+                     "input":  "b5976252c3d516ce24076b965e8fd682f152d2a1df9774a831c0e597ed075945",
+                     "manifest":  "c3f9412bbb4264a293d5064f724cc6abdcf7440950b540fb41afaa3b3da86c9d",
+                     "ledger":  "849bd3ebee57fec0dff4af760189e8bf6a32d2efc18c9b6dfa8f3ee9e41ef222",
+                     "provenance":  "98020423938bbf96048295c3f0e7a400b119d3bfbd365518bd80387260167e51",
+                     "truth":  "d25121fdf45789b6ecad84ef9a6559f55ba282275f94b468c1ca8fcc9fbf847f"
+                 }
+}

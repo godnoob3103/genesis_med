@@ -1,0 +1,36 @@
+!Series_title	"Offline six-subject airway fixture subset"
+!Series_geo_accession	"GSE67472"
+!Series_status	"Public on Jan 01 2020"
+!Series_submission_date	"Jan 01 2020"
+!Series_platform_id	"GPL13158"
+!Series_summary	"Clearly synthetic six-subject fixture for offline admission and QC tests; no real cohort count or result is claimed."
+!Series_overall_design	"Three asthma and three control airway samples with two processing batches."
+!Sample_title	subject-01	subject-02	subject-03	subject-04	subject-05	subject-06
+!Sample_geo_accession	GSM7000001	GSM7000002	GSM7000003	GSM7000004	GSM7000005	GSM7000006
+!Sample_source_name_ch1	airway epithelium	airway epithelium	airway epithelium	airway epithelium	airway epithelium	airway epithelium
+!Sample_organism_ch1	Homo sapiens	Homo sapiens	Homo sapiens	Homo sapiens	Homo sapiens	Homo sapiens
+!Sample_platform_id	GPL13158	GPL13158	GPL13158	GPL13158	GPL13158	GPL13158
+!Sample_characteristics_ch1	subject id: S1	subject id: S2	subject id: S3	subject id: S4	subject id: S5	subject id: S6
+!Sample_characteristics_ch1	disease: asthma	disease: asthma	disease: asthma	disease: control	disease: control	disease: control
+!Sample_characteristics_ch1	tissue: airway epithelium	tissue: airway epithelium	tissue: airway epithelium	tissue: airway epithelium	tissue: airway epithelium	tissue: airway epithelium
+!Sample_characteristics_ch1	age: 41	age: 35	age: 52	age: 44	age: 29	age: 47
+!Sample_characteristics_ch1	sex: female	sex: male	sex: female	sex: male	sex: female	sex: male
+!Sample_characteristics_ch1	treatment: ics	treatment: none	treatment: none	treatment: ics	treatment: none	treatment: ics
+!Sample_characteristics_ch1	smoking: never	smoking: former	smoking: current	smoking: never	smoking: never	smoking: former
+!Sample_characteristics_ch1	batch: batch-1	batch: batch-1	batch: batch-2	batch: batch-1	batch: batch-1	batch: batch-2
+!Sample_characteristics_ch1	baseline: yes	baseline: yes	baseline: yes	baseline: yes	baseline: yes	baseline: yes
+!series_matrix_table_begin
+"ID_REF"	"GSM7000001"	"GSM7000002"	"GSM7000003"	"GSM7000004"	"GSM7000005"	"GSM7000006"
+"FIXP001"	9.0152	8.7559	8.3950	7.7062	7.3850	7.6427
+"FIXP002"	6.7674	5.4677	5.8542	6.7654	5.6454	5.4999
+"FIXP003"	5.1210	4.5687	5.0836	4.8644	5.3765	4.3858
+"FIXP004"	9.1044	9.8521	9.0365	9.0357	9.5562	8.3151
+"FIXP005"	6.7307	6.6796	7.4962	7.8038	6.9766	6.3132
+"FIXP006"	6.7307	6.6796	7.4962	7.8038	6.9766	6.3132
+"FIXP007"	10.4531	10.3533	10.3609	10.1715	9.5520	9.1090
+"FIXP008"	4.5612	3.4948	3.2242	4.4484	4.3647	3.3066
+"FIXP009"	6.4555	5.4576	6.5820	5.5631	6.4688	5.4729
+"FIXP010"	6.4177	6.9919	5.9513	7.1412	6.3367	6.1612
+"FIXP011"	2.7018	2.9964	3.7017	3.2624	2.4519	2.8858
+"FIXP012"	8.5034	7.9820	8.0302	8.0144	8.0924	8.2776
+!series_matrix_table_end

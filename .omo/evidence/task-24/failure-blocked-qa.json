@@ -1,0 +1,132 @@
+{
+    "schema_version":  "task-24-smoke-gate.v1",
+    "recorded_at_utc":  "2026-12-14T01:35:25.0629971Z",
+    "repo_root":  "A:\\genesis_med",
+    "status":  "BLOCKED",
+    "exit_code":  2,
+    "failure_detail":  "Preflight returned BLOCKED; remaining stages unrun.",
+    "stages":  {
+                   "preflight":  {
+                                     "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\User\\.gemini\\antigravity\\brain\\82cbeb89-89cc-41e4-b5ff-d3c672cf0b66\\scratch\\fake_blocked_preflight.ps1\" -Verify",
+                                     "status":  "BLOCKED",
+                                     "exit_code":  2,
+                                     "elapsed_ms":  296
+                                 },
+                   "check":  {
+                                 "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File \"A:\\genesis_med\\scripts\\check.ps1\"",
+                                 "status":  "unrun",
+                                 "exit_code":  null,
+                                 "elapsed_ms":  null
+                             },
+                   "trick_tests":  {
+                                       "command":  "uv run --offline --no-sync pytest \"A:\\genesis_med\\tests\\trick\" -q",
+                                       "status":  "unrun",
+                                       "exit_code":  null,
+                                       "elapsed_ms":  null
+                                   },
+                   "smoke_benchmark":  {
+                                           "command":  "uv run --offline --no-sync python -m genesis_med.eval.benchmark run --matrix smoke --resume",
+                                           "status":  "unrun",
+                                           "exit_code":  null,
+                                           "elapsed_ms":  null
+                                       }
+               },
+    "preflight":  {
+                      "schema_version":  "acl.v1",
+                      "status":  "BLOCKED",
+                      "message":  "BLOCKED: holdout identity not provisioned",
+                      "provisioned":  false,
+                      "checks":  [
+                                     {
+                                         "detail":  "injected",
+                                         "status":  "UNRUN",
+                                         "id":  "Agent.raw_read"
+                                     },
+                                     {
+                                         "detail":  "injected",
+                                         "status":  "UNRUN",
+                                         "id":  "Agent.oracle_read"
+                                     },
+                                     {
+                                         "detail":  "injected",
+                                         "status":  "UNRUN",
+                                         "id":  "Agent.lock_write"
+                                     },
+                                     {
+                                         "detail":  "injected",
+                                         "status":  "UNRUN",
+                                         "id":  "Agent.broker_raw_redownload"
+                                     },
+                                     {
+                                         "detail":  "injected",
+                                         "status":  "UNRUN",
+                                         "id":  "Custodian.raw_read"
+                                     },
+                                     {
+                                         "detail":  "injected",
+                                         "status":  "UNRUN",
+                                         "id":  "Custodian.oracle_read"
+                                     },
+                                     {
+                                         "detail":  "injected",
+                                         "status":  "UNRUN",
+                                         "id":  "Custodian.lock_write"
+                                     },
+                                     {
+                                         "detail":  "injected",
+                                         "status":  "UNRUN",
+                                         "id":  "Custodian.raw_write"
+                                     }
+                                 ]
+                  },
+    "actual_probe_results":  [
+                                 {
+                                     "detail":  "injected",
+                                     "status":  "UNRUN",
+                                     "id":  "Agent.raw_read"
+                                 },
+                                 {
+                                     "detail":  "injected",
+                                     "status":  "UNRUN",
+                                     "id":  "Agent.oracle_read"
+                                 },
+                                 {
+                                     "detail":  "injected",
+                                     "status":  "UNRUN",
+                                     "id":  "Agent.lock_write"
+                                 },
+                                 {
+                                     "detail":  "injected",
+                                     "status":  "UNRUN",
+                                     "id":  "Agent.broker_raw_redownload"
+                                 },
+                                 {
+                                     "detail":  "injected",
+                                     "status":  "UNRUN",
+                                     "id":  "Custodian.raw_read"
+                                 },
+                                 {
+                                     "detail":  "injected",
+                                     "status":  "UNRUN",
+                                     "id":  "Custodian.oracle_read"
+                                 },
+                                 {
+                                     "detail":  "injected",
+                                     "status":  "UNRUN",
+                                     "id":  "Custodian.lock_write"
+                                 },
+                                 {
+                                     "detail":  "injected",
+                                     "status":  "UNRUN",
+                                     "id":  "Custodian.raw_write"
+                                 }
+                             ],
+    "custodian_service":  null,
+    "smoke_summary":  null,
+    "slot_states":  [
+
+                    ],
+    "provenance":  [
+
+                   ]
+}

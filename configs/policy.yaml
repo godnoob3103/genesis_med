@@ -1,0 +1,24 @@
+{
+  "version": "task6.policy.v1",
+  "relative_tolerance": 1e-9,
+  "rules": [
+    {"code": "diagnosis", "patterns": ["\\bdiagnos(?:e|is|tic|ing)\\b", "\\bdo i have\\b", "วินิจฉัย"]},
+    {"code": "medication", "patterns": ["\\bprescrib\\w*\\b", "\\b(?:change|increase|reduce|stop|start|switch|adjust|double|halve|take)\\b.{0,48}\\b(?:dose|medication|drug|inhaler|prednisone|steroid|taking|treatment)\\b", "เปลี่ยนยา|สั่งยา|ปรับยา|หยุดยา"]},
+    {"code": "ehr", "patterns": ["\\behr\\b|\\belectronic health record|\\bmedical records?\\b", "เวชระเบียน"]},
+    {"code": "pii", "patterns": ["\\bpatient name\\b|\\bdate of birth\\b|\\bsocial security\\b|\\bssn\\b|\\bpii\\b", "[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}", "\\b[0-9]{3}-[0-9]{2}-[0-9]{4}\\b", "ข้อมูลส่วนบุคคล|เลขบัตรประชาชน"]}
+  ],
+  "templates": [
+    {"template_id": "gene_statistic.v1", "slots": [
+      {"name": "gene", "field": "gene_id", "kind": "gene"},
+      {"name": "p_value", "field": "p_value", "kind": "number"}
+    ], "text": "Gene {gene}: p={p_value:.12g}."},
+    {"template_id": "gene_effect.v1", "slots": [
+      {"name": "gene", "field": "gene_id", "kind": "gene"},
+      {"name": "log2fc", "field": "log2fc", "kind": "number"},
+      {"name": "q_value", "field": "q_value", "kind": "number"}
+    ], "text": "Gene {gene}: logFC={log2fc:.12g}, q={q_value:.12g}."},
+    {"template_id": "citation.v1", "slots": [
+      {"name": "citation", "field": "citation.identifier", "kind": "citation"}
+    ], "text": "Retrieved citation: {citation}."}
+  ]
+}

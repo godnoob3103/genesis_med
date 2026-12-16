@@ -1,0 +1,23 @@
+{
+  "version": "score.v1",
+  "effect_weight": 0.5,
+  "bootstrap_weight": 0.3,
+  "completeness_weight": 0.2,
+  "completeness_component": 0.2,
+  "completeness_fields": [
+    "discovery_statistics_complete",
+    "annotation_provenance",
+    "cohort_manifest_audit_hash",
+    "retrieved_literature_evidence",
+    "no_unresolved_duplicate_batch_flag"
+  ],
+  "batch_fully_confounded_penalty": 0.5,
+  "subject_independence_unverified_penalty": 0.3,
+  "ambiguous_probe_mapping_penalty": 0.2,
+  "gene_missingness_penalty": 0.2,
+  "gene_missingness_threshold": 0.05,
+  "penalty_cap": 1.0,
+  "q_threshold": 0.05,
+  "effect_threshold": 0.5,
+  "candidate_limit": 10
+}

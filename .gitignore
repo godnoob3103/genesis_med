@@ -25,3 +25,13 @@ data/raw/
 *.sqlite
 *.sqlite3
 .env
+
+# Protected holdout roots and generated artifacts
+data/holdout_locked/
+oracle/
+artifacts/
+
+# Temp verification, browser debug logs & frontend cache
+.playwright-mcp/
+genesis_med.omoevidencetask-*-tmp/
+frontend/cache/

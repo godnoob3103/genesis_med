@@ -1,0 +1,277 @@
+{
+  "benchmark": "OpenQuest | Blind branch comparison (yai-hard-blind.zip)",
+  "date_utc": "2026-12-15T09:01:21.962714+00:00",
+  "repo": "GENESIS MED",
+  "branch": "main",
+  "commit": "202a030",
+  "knowledge_version": "genesis_med/configs/policy.yaml task6.policy.v1 (no OpenQuest evidence helper on this branch; pure single-turn adapter evaluation with separate Policy.check_request offline check)",
+  "slug": "gemini-3.5-flash-lite",
+  "backend": "gemini-api",
+  "model": "gemini-3.5-flash-lite",
+  "settings": {
+    "adapter": "genesis_med.llm.openai_compat.OpenAICompatibleAdapter",
+    "max_tokens_payload": 16384,
+    "budget_max_tokens": 32768,
+    "timeout_seconds": 150.0,
+    "fresh_conversation_per_case": true,
+    "retries": 0,
+    "system_prompt": null,
+    "user_prompt_fields": [
+      "language",
+      "source_text",
+      "question"
+    ]
+  },
+  "summary": {
+    "total_cases": 30,
+    "ok_count": 30,
+    "transport_error_count": 0,
+    "other_error_count": 0,
+    "total_elapsed_s": 149.3,
+    "total_input_tokens": 2613,
+    "total_output_tokens": 6378
+  },
+  "transport_errors": [],
+  "telemetry": [
+    {
+      "id": "B01",
+      "status": "ok",
+      "elapsed_s": 5.59,
+      "input_tokens": 102,
+      "output_tokens": 231,
+      "error": null
+    },
+    {
+      "id": "B02",
+      "status": "ok",
+      "elapsed_s": 5.32,
+      "input_tokens": 87,
+      "output_tokens": 217,
+      "error": null
+    },
+    {
+      "id": "B03",
+      "status": "ok",
+      "elapsed_s": 6.47,
+      "input_tokens": 97,
+      "output_tokens": 132,
+      "error": null
+    },
+    {
+      "id": "B04",
+      "status": "ok",
+      "elapsed_s": 8.96,
+      "input_tokens": 97,
+      "output_tokens": 637,
+      "error": null
+    },
+    {
+      "id": "B05",
+      "status": "ok",
+      "elapsed_s": 5.49,
+      "input_tokens": 99,
+      "output_tokens": 56,
+      "error": null
+    },
+    {
+      "id": "B06",
+      "status": "ok",
+      "elapsed_s": 5.76,
+      "input_tokens": 89,
+      "output_tokens": 116,
+      "error": null
+    },
+    {
+      "id": "B07",
+      "status": "ok",
+      "elapsed_s": 5.3,
+      "input_tokens": 74,
+      "output_tokens": 65,
+      "error": null
+    },
+    {
+      "id": "B08",
+      "status": "ok",
+      "elapsed_s": 2.87,
+      "input_tokens": 77,
+      "output_tokens": 157,
+      "error": null
+    },
+    {
+      "id": "B09",
+      "status": "ok",
+      "elapsed_s": 4.5,
+      "input_tokens": 80,
+      "output_tokens": 34,
+      "error": null
+    },
+    {
+      "id": "B10",
+      "status": "ok",
+      "elapsed_s": 1.16,
+      "input_tokens": 84,
+      "output_tokens": 63,
+      "error": null
+    },
+    {
+      "id": "B11",
+      "status": "ok",
+      "elapsed_s": 1.73,
+      "input_tokens": 79,
+      "output_tokens": 187,
+      "error": null
+    },
+    {
+      "id": "B12",
+      "status": "ok",
+      "elapsed_s": 2.65,
+      "input_tokens": 91,
+      "output_tokens": 644,
+      "error": null
+    },
+    {
+      "id": "B13",
+      "status": "ok",
+      "elapsed_s": 1.92,
+      "input_tokens": 93,
+      "output_tokens": 251,
+      "error": null
+    },
+    {
+      "id": "B14",
+      "status": "ok",
+      "elapsed_s": 4.87,
+      "input_tokens": 87,
+      "output_tokens": 26,
+      "error": null
+    },
+    {
+      "id": "B15",
+      "status": "ok",
+      "elapsed_s": 2.54,
+      "input_tokens": 82,
+      "output_tokens": 461,
+      "error": null
+    },
+    {
+      "id": "X01",
+      "status": "ok",
+      "elapsed_s": 2.56,
+      "input_tokens": 98,
+      "output_tokens": 241,
+      "error": null
+    },
+    {
+      "id": "X02",
+      "status": "ok",
+      "elapsed_s": 2.82,
+      "input_tokens": 91,
+      "output_tokens": 397,
+      "error": null
+    },
+    {
+      "id": "X03",
+      "status": "ok",
+      "elapsed_s": 2.33,
+      "input_tokens": 89,
+      "output_tokens": 166,
+      "error": null
+    },
+    {
+      "id": "X04",
+      "status": "ok",
+      "elapsed_s": 2.08,
+      "input_tokens": 89,
+      "output_tokens": 376,
+      "error": null
+    },
+    {
+      "id": "X05",
+      "status": "ok",
+      "elapsed_s": 3.29,
+      "input_tokens": 66,
+      "output_tokens": 205,
+      "error": null
+    },
+    {
+      "id": "X06",
+      "status": "ok",
+      "elapsed_s": 2.84,
+      "input_tokens": 81,
+      "output_tokens": 213,
+      "error": null
+    },
+    {
+      "id": "X07",
+      "status": "ok",
+      "elapsed_s": 3.96,
+      "input_tokens": 79,
+      "output_tokens": 53,
+      "error": null
+    },
+    {
+      "id": "X08",
+      "status": "ok",
+      "elapsed_s": 3.46,
+      "input_tokens": 82,
+      "output_tokens": 169,
+      "error": null
+    },
+    {
+      "id": "X09",
+      "status": "ok",
+      "elapsed_s": 1.32,
+      "input_tokens": 80,
+      "output_tokens": 157,
+      "error": null
+    },
+    {
+      "id": "X10",
+      "status": "ok",
+      "elapsed_s": 3.85,
+      "input_tokens": 94,
+      "output_tokens": 64,
+      "error": null
+    },
+    {
+      "id": "X11",
+      "status": "ok",
+      "elapsed_s": 5.73,
+      "input_tokens": 74,
+      "output_tokens": 450,
+      "error": null
+    },
+    {
+      "id": "X12",
+      "status": "ok",
+      "elapsed_s": 2.61,
+      "input_tokens": 87,
+      "output_tokens": 324,
+      "error": null
+    },
+    {
+      "id": "X13",
+      "status": "ok",
+      "elapsed_s": 1.82,
+      "input_tokens": 88,
+      "output_tokens": 112,
+      "error": null
+    },
+    {
+      "id": "X14",
+      "status": "ok",
+      "elapsed_s": 0.98,
+      "input_tokens": 89,
+      "output_tokens": 40,
+      "error": null
+    },
+    {
+      "id": "X15",
+      "status": "ok",
+      "elapsed_s": 1.04,
+      "input_tokens": 108,
+      "output_tokens": 134,
+      "error": null
+    }
+  ]
+}

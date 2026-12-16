@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "genesis-med"
+version = "0.1.0"
+description = "GENESIS MED: bounded synthetic asthma-transcriptomics research prototype"
+requires-python = ">=3.12"
+dependencies = [
+    "aiosqlite>=0.20",
+    "fastapi>=0.115",
+    "httpx>=0.27",
+    "langgraph>=0.2",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "pydantic>=2.7",
+    "scipy>=1.13",
+    "statsmodels>=0.14",
+    "uvicorn>=0.30",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.10",
+    "pytest>=8.2,<9",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.6",
+    "scipy-stubs==1.18.1.*",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/genesis_med"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src"]
+strict = true
+warn_unreachable = true

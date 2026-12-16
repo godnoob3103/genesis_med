@@ -1,0 +1,23 @@
+{
+  "version": "datasets.v1",
+  "datasets": [
+    {
+      "accession": "GSE67472",
+      "role": "discovery",
+      "tissue": "airway epithelium",
+      "phenotype": "asthma"
+    },
+    {
+      "accession": "GSE4302",
+      "role": "holdout",
+      "tissue": "airway epithelium",
+      "phenotype": "asthma"
+    },
+    {
+      "accession": "GSE89809",
+      "role": "future-optional",
+      "tissue": "airway epithelium",
+      "phenotype": "asthma"
+    }
+  ]
+}

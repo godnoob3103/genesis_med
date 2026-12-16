@@ -1,0 +1,41 @@
+{
+  "run_id": "C/dev-01/1163392769",
+  "namespace": "genesis-med-production-v1.1-C-dev-01-1163392769",
+  "custodian_health": {
+    "pid": 40984,
+    "identity": "desktop-gnn3fta\\genesismed-custodian",
+    "identity_id": "S-1-5-21-1665476330-317680127-4188986771-1003",
+    "namespace": "genesis-med-production-v1.1",
+    "allocation_count": 300
+  },
+  "state": {
+    "status": "completed",
+    "phase": "09 REPORT",
+    "version": 21,
+    "mode": "PERSISTED"
+  },
+  "release_sha256": "12a38d1ceb6ae0a6c8b4212b76a02c35d06c82724998e4e668619a3d90907baa",
+  "bundle_sha256": "2ac82060a8ab7a58f10b1f82b34f5a6fdd016daeab32d02e5c039111e87ea1ca",
+  "browser_zip_sha256": "2ac82060a8ab7a58f10b1f82b34f5a6fdd016daeab32d02e5c039111e87ea1ca",
+  "bundle_bytes": 406316,
+  "zip_entries": 74,
+  "sse_release_matched": true,
+  "trigger_refusals": {
+    "update_release": "append-only",
+    "delete_release": "append-only"
+  },
+  "benchmark_result_sha256": "51b213384b7c06cdebadde7ff3f3dac563fa08899160ae9d3255e77a2abe1e83",
+  "api_down_proxy": {
+    "status": 503,
+    "body": {
+      "detail": {
+        "code": "backend-unreachable"
+      }
+    }
+  },
+  "http_refusals": {
+    "diagnosis": 422,
+    "blank": 422,
+    "missing": 404
+  }
+}

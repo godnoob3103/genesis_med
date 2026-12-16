@@ -1,0 +1,8 @@
+{
+    "started_utc":  "2026-12-14T08:09:25.2373705Z",
+    "completed_utc":  "2026-12-14T09:31:02.5145465Z",
+    "benchmark_exit":  1,
+    "scoring_exit":  -1,
+    "results_path":  "A:\\genesis_med\\.omo\\evidence\\eval\\full-results.jsonl",
+    "score_report_path":  "A:\\genesis_med\\.omo\\evidence\\eval\\production-score-report.json"
+}

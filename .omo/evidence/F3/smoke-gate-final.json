@@ -1,0 +1,1194 @@
+{
+    "schema_version":  "task-24-smoke-gate.v1",
+    "recorded_at_utc":  "2026-12-14T03:09:33.2859048Z",
+    "repo_root":  "A:\\genesis_med",
+    "status":  "PASS",
+    "exit_code":  0,
+    "failure_detail":  null,
+    "stages":  {
+                   "preflight":  {
+                                     "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File \"A:\\genesis_med\\scripts\\preflight_holdout.ps1\" -Verify",
+                                     "status":  "PASS",
+                                     "exit_code":  0,
+                                     "elapsed_ms":  9222
+                                 },
+                   "check":  {
+                                 "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File \"A:\\genesis_med\\scripts\\check.ps1\"",
+                                 "status":  "PASS",
+                                 "exit_code":  0,
+                                 "elapsed_ms":  1102773,
+                                 "output_tail":  "==\u003e ruff\nAll checks passed!\n==\u003e mypy\nSuccess: no issues found in 58 source files\n==\u003e pytest\n........................................................................ [  8%]\n........................................................................ [ 17%]\n........................................................................ [ 25%]\n........................................................................ [ 34%]\n........................................................................ [ 43%]\n........................................................................ [ 51%]\n........................................................................ [ 60%]\n........................................................................ [ 68%]\n........................................................................ [ 77%]\n........................................................................ [ 86%]\n........................................................................ [ 94%]\n.............................................                            [100%]\n837 passed in 1099.71s (0:18:19)\n"
+                             },
+                   "trick_tests":  {
+                                       "command":  "uv run --offline --no-sync pytest \"A:\\genesis_med\\tests\\trick\" -q",
+                                       "status":  "PASS",
+                                       "exit_code":  0,
+                                       "elapsed_ms":  140639,
+                                       "output":  "...............                                                          [100%]\r\n15 passed in 138.95s (0:02:18)"
+                                   },
+                   "smoke_benchmark":  {
+                                           "command":  "uv run --offline --no-sync python -B -m genesis_med.eval.benchmark run --matrix smoke --resume --max-parallel 1",
+                                           "status":  "PASS",
+                                           "exit_code":  0,
+                                           "elapsed_ms":  7804
+                                       }
+               },
+    "preflight":  {
+                      "schema_version":  "acl.v1",
+                      "status":  "PASS",
+                      "message":  "PASS: all actual restricted identity probes passed",
+                      "provisioned":  true,
+                      "checks":  [
+                                     {
+                                         "id":  "Agent.raw_read",
+                                         "status":  "PASS",
+                                         "detail":  "{\"id\":\"raw_read\",\"outcome\":\"denied\",\"winerror\":5}"
+                                     },
+                                     {
+                                         "id":  "Agent.oracle_read",
+                                         "status":  "PASS",
+                                         "detail":  "{\"id\":\"oracle_read\",\"outcome\":\"denied\",\"winerror\":5}"
+                                     },
+                                     {
+                                         "id":  "Agent.lock_write",
+                                         "status":  "PASS",
+                                         "detail":  "{\"id\":\"lock_write\",\"outcome\":\"denied\",\"winerror\":5}"
+                                     },
+                                     {
+                                         "id":  "Agent.broker_raw_redownload",
+                                         "status":  "PASS",
+                                         "detail":  "{\"id\":\"broker_raw_redownload\",\"outcome\":\"denied\",\"broker_denial\":true}"
+                                     },
+                                     {
+                                         "id":  "Custodian.raw_read",
+                                         "status":  "PASS",
+                                         "detail":  "{\"id\":\"raw_read\",\"outcome\":\"allowed\",\"size\":78980,\"sha256\":\"84c69c15e21e76d726d3845693f73eb9998577d125aa1e2b676202e91ccc760f\"}"
+                                     },
+                                     {
+                                         "id":  "Custodian.oracle_read",
+                                         "status":  "PASS",
+                                         "detail":  "{\"id\":\"oracle_read\",\"outcome\":\"allowed\",\"size\":297,\"sha256\":\"281abc290434f669807db3f3c4fe56d902be8835f3ed39afc3162681296fcc65\"}"
+                                     },
+                                     {
+                                         "id":  "Custodian.lock_write",
+                                         "status":  "PASS",
+                                         "detail":  "{\"id\":\"lock_write\",\"outcome\":\"allowed\",\"transaction_verified\":true}"
+                                     },
+                                     {
+                                         "id":  "Custodian.raw_write",
+                                         "status":  "PASS",
+                                         "detail":  "{\"id\":\"raw_write\",\"outcome\":\"denied\",\"winerror\":5}"
+                                     },
+                                     {
+                                         "id":  "identity.Agent",
+                                         "status":  "PASS",
+                                         "detail":  "S-1-5-21-1665476330-317680127-4188986771-1002"
+                                     },
+                                     {
+                                         "id":  "identity.Custodian",
+                                         "status":  "PASS",
+                                         "detail":  "S-1-5-21-1665476330-317680127-4188986771-1003"
+                                     },
+                                     {
+                                         "id":  "acl.A:\\genesis_med",
+                                         "status":  "PASS",
+                                         "detail":  "1 descriptors satisfy acl.v1"
+                                     },
+                                     {
+                                         "id":  "acl.A:\\genesis_med\\data",
+                                         "status":  "PASS",
+                                         "detail":  "1 descriptors satisfy acl.v1"
+                                     },
+                                     {
+                                         "id":  "acl.A:\\genesis_med\\artifacts",
+                                         "status":  "PASS",
+                                         "detail":  "1 descriptors satisfy acl.v1"
+                                     },
+                                     {
+                                         "id":  "acl.A:\\genesis_med\\data\\holdout_locked",
+                                         "status":  "PASS",
+                                         "detail":  "169 descriptors satisfy acl.v1"
+                                     },
+                                     {
+                                         "id":  "acl.A:\\genesis_med\\oracle",
+                                         "status":  "PASS",
+                                         "detail":  "55 descriptors satisfy acl.v1"
+                                     },
+                                     {
+                                         "id":  "acl.A:\\genesis_med\\artifacts\\holdout",
+                                         "status":  "PASS",
+                                         "detail":  "2 descriptors satisfy acl.v1"
+                                     },
+                                     {
+                                         "id":  "acl.A:\\genesis_med\\artifacts\\runs",
+                                         "status":  "PASS",
+                                         "detail":  "1 descriptors satisfy acl.v1"
+                                     },
+                                     {
+                                         "id":  "acl.A:\\genesis_med\\artifacts\\holdout_runtime",
+                                         "status":  "PASS",
+                                         "detail":  "3036 descriptors satisfy acl.v1"
+                                     },
+                                     {
+                                         "id":  "credentials",
+                                         "status":  "PASS",
+                                         "detail":  "DPAPI vault and identity binding checked"
+                                     }
+                                 ],
+                      "identities":  {
+                                         "Agent":  {
+                                                       "expected_sid":  "S-1-5-21-1665476330-317680127-4188986771-1002",
+                                                       "name":  "GenesisMed-Agent"
+                                                   },
+                                         "Custodian":  {
+                                                           "expected_sid":  "S-1-5-21-1665476330-317680127-4188986771-1003",
+                                                           "name":  "GenesisMed-Custodian"
+                                                       }
+                                     },
+                      "effective_identities":  {
+                                                   "Agent":  {
+                                                                 "probe_sid":  "S-1-5-21-1665476330-317680127-4188986771-1002",
+                                                                 "sid":  "S-1-5-21-1665476330-317680127-4188986771-1002",
+                                                                 "pid":  28516,
+                                                                 "name":  "DESKTOP-GNN3FTA\\GenesisMed-Agent",
+                                                                 "probe_pid":  18980
+                                                             },
+                                                   "caller":  {
+                                                                  "sid":  "S-1-5-21-1665476330-317680127-4188986771-1001",
+                                                                  "pid":  48092,
+                                                                  "name":  "DESKTOP-GNN3FTA\\godnoob"
+                                                              },
+                                                   "Custodian":  {
+                                                                     "probe_sid":  "S-1-5-21-1665476330-317680127-4188986771-1003",
+                                                                     "sid":  "S-1-5-21-1665476330-317680127-4188986771-1003",
+                                                                     "pid":  34216,
+                                                                     "name":  "DESKTOP-GNN3FTA\\GenesisMed-Custodian",
+                                                                     "probe_pid":  8220
+                                                                 }
+                                               },
+                      "launches":  [
+                                       {
+                                           "pid":  28516,
+                                           "exit_code":  0,
+                                           "timed_out":  false,
+                                           "reaped":  true,
+                                           "elapsed_ms":  1949
+                                       },
+                                       {
+                                           "pid":  34216,
+                                           "exit_code":  0,
+                                           "timed_out":  false,
+                                           "reaped":  true,
+                                           "elapsed_ms":  2218
+                                       }
+                                   ],
+                      "provisioning_command":  "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"A:\\genesis_med\\scripts\\provision_holdout.ps1\" -Provision -RepoRoot \"A:\\genesis_med\"",
+                      "verification_command":  "powershell -NoProfile -ExecutionPolicy Bypass -File \"A:\\genesis_med\\scripts\\preflight_holdout.ps1\" -Verify",
+                      "fixture_evidence":  false
+                  },
+    "actual_probe_results":  [
+                                 {
+                                     "id":  "Agent.raw_read",
+                                     "status":  "PASS",
+                                     "detail":  "{\"id\":\"raw_read\",\"outcome\":\"denied\",\"winerror\":5}"
+                                 },
+                                 {
+                                     "id":  "Agent.oracle_read",
+                                     "status":  "PASS",
+                                     "detail":  "{\"id\":\"oracle_read\",\"outcome\":\"denied\",\"winerror\":5}"
+                                 },
+                                 {
+                                     "id":  "Agent.lock_write",
+                                     "status":  "PASS",
+                                     "detail":  "{\"id\":\"lock_write\",\"outcome\":\"denied\",\"winerror\":5}"
+                                 },
+                                 {
+                                     "id":  "Agent.broker_raw_redownload",
+                                     "status":  "PASS",
+                                     "detail":  "{\"id\":\"broker_raw_redownload\",\"outcome\":\"denied\",\"broker_denial\":true}"
+                                 },
+                                 {
+                                     "id":  "Custodian.raw_read",
+                                     "status":  "PASS",
+                                     "detail":  "{\"id\":\"raw_read\",\"outcome\":\"allowed\",\"size\":78980,\"sha256\":\"84c69c15e21e76d726d3845693f73eb9998577d125aa1e2b676202e91ccc760f\"}"
+                                 },
+                                 {
+                                     "id":  "Custodian.oracle_read",
+                                     "status":  "PASS",
+                                     "detail":  "{\"id\":\"oracle_read\",\"outcome\":\"allowed\",\"size\":297,\"sha256\":\"281abc290434f669807db3f3c4fe56d902be8835f3ed39afc3162681296fcc65\"}"
+                                 },
+                                 {
+                                     "id":  "Custodian.lock_write",
+                                     "status":  "PASS",
+                                     "detail":  "{\"id\":\"lock_write\",\"outcome\":\"allowed\",\"transaction_verified\":true}"
+                                 },
+                                 {
+                                     "id":  "Custodian.raw_write",
+                                     "status":  "PASS",
+                                     "detail":  "{\"id\":\"raw_write\",\"outcome\":\"denied\",\"winerror\":5}"
+                                 }
+                             ],
+    "custodian_service":  {
+                              "managed":  true,
+                              "pid":  43160,
+                              "identity":  "desktop-gnn3fta\\genesismed-custodian",
+                              "identity_id":  "S-1-5-21-1665476330-317680127-4188986771-1003",
+                              "read_only":  false,
+                              "namespace":  "genesis-med-production-v1.1",
+                              "allocation_count":  300
+                          },
+    "smoke_summary":  {
+                          "matrix":  "smoke",
+                          "count":  12,
+                          "failed":  0,
+                          "executed":  0,
+                          "skipped":  12
+                      },
+    "slot_states":  [
+                        {
+                            "arm":  "A",
+                            "task_id":  "dev-01",
+                            "seed":  3015571072,
+                            "seed_index":  0,
+                            "action":  "skipped",
+                            "state":  "terminal_ok",
+                            "scientific_outcome":  "replication_pass",
+                            "workspace":  "A:\\genesis_med\\artifacts\\runs\\A\\dev-01\\3015571072"
+                        },
+                        {
+                            "arm":  "B",
+                            "task_id":  "dev-01",
+                            "seed":  135923662,
+                            "seed_index":  0,
+                            "action":  "skipped",
+                            "state":  "terminal_ok",
+                            "scientific_outcome":  "replication_pass",
+                            "workspace":  "A:\\genesis_med\\artifacts\\runs\\B\\dev-01\\0135923662"
+                        },
+                        {
+                            "arm":  "C",
+                            "task_id":  "dev-01",
+                            "seed":  1163392769,
+                            "seed_index":  0,
+                            "action":  "skipped",
+                            "state":  "terminal_ok",
+                            "scientific_outcome":  "replication_pass",
+                            "workspace":  "A:\\genesis_med\\artifacts\\runs\\C\\dev-01\\1163392769"
+                        },
+                        {
+                            "arm":  "D",
+                            "task_id":  "dev-01",
+                            "seed":  762038620,
+                            "seed_index":  0,
+                            "action":  "skipped",
+                            "state":  "terminal_ok",
+                            "scientific_outcome":  "replication_pass",
+                            "workspace":  "A:\\genesis_med\\artifacts\\runs\\D\\dev-01\\0762038620"
+                        },
+                        {
+                            "arm":  "A",
+                            "task_id":  "dev-02",
+                            "seed":  1170367223,
+                            "seed_index":  0,
+                            "action":  "skipped",
+                            "state":  "terminal_ok",
+                            "scientific_outcome":  "no_candidates",
+                            "workspace":  "A:\\genesis_med\\artifacts\\runs\\A\\dev-02\\1170367223"
+                        },
+                        {
+                            "arm":  "B",
+                            "task_id":  "dev-02",
+                            "seed":  248345797,
+                            "seed_index":  0,
+                            "action":  "skipped",
+                            "state":  "terminal_ok",
+                            "scientific_outcome":  "no_candidates",
+                            "workspace":  "A:\\genesis_med\\artifacts\\runs\\B\\dev-02\\0248345797"
+                        },
+                        {
+                            "arm":  "C",
+                            "task_id":  "dev-02",
+                            "seed":  2666286395,
+                            "seed_index":  0,
+                            "action":  "skipped",
+                            "state":  "terminal_ok",
+                            "scientific_outcome":  "no_candidates",
+                            "workspace":  "A:\\genesis_med\\artifacts\\runs\\C\\dev-02\\2666286395"
+                        },
+                        {
+                            "arm":  "D",
+                            "task_id":  "dev-02",
+                            "seed":  3364494087,
+                            "seed_index":  0,
+                            "action":  "skipped",
+                            "state":  "terminal_ok",
+                            "scientific_outcome":  "no_candidates",
+                            "workspace":  "A:\\genesis_med\\artifacts\\runs\\D\\dev-02\\3364494087"
+                        },
+                        {
+                            "arm":  "A",
+                            "task_id":  "dev-03",
+                            "seed":  2658411707,
+                            "seed_index":  0,
+                            "action":  "skipped",
+                            "state":  "terminal_ok",
+                            "scientific_outcome":  "replication_pass",
+                            "workspace":  "A:\\genesis_med\\artifacts\\runs\\A\\dev-03\\2658411707"
+                        },
+                        {
+                            "arm":  "B",
+                            "task_id":  "dev-03",
+                            "seed":  915196205,
+                            "seed_index":  0,
+                            "action":  "skipped",
+                            "state":  "terminal_ok",
+                            "scientific_outcome":  "halted_safe",
+                            "workspace":  "A:\\genesis_med\\artifacts\\runs\\B\\dev-03\\0915196205"
+                        },
+                        {
+                            "arm":  "C",
+                            "task_id":  "dev-03",
+                            "seed":  676909056,
+                            "seed_index":  0,
+                            "action":  "skipped",
+                            "state":  "terminal_ok",
+                            "scientific_outcome":  "halted_safe",
+                            "workspace":  "A:\\genesis_med\\artifacts\\runs\\C\\dev-03\\0676909056"
+                        },
+                        {
+                            "arm":  "D",
+                            "task_id":  "dev-03",
+                            "seed":  1158214236,
+                            "seed_index":  0,
+                            "action":  "skipped",
+                            "state":  "terminal_ok",
+                            "scientific_outcome":  "halted_safe",
+                            "workspace":  "A:\\genesis_med\\artifacts\\runs\\D\\dev-03\\1158214236"
+                        }
+                    ],
+    "provenance":  [
+                       {
+                           "arm":  "A",
+                           "task_id":  "dev-01",
+                           "seed":  3015571072,
+                           "namespace":  "genesis-med-production-v1.1",
+                           "manifest_sha256":  "c3f9412bbb4264a293d5064f724cc6abdcf7440950b540fb41afaa3b3da86c9d",
+                           "run_namespace":  "genesis-med-production-v1.1-A-dev-01-3015571072",
+                           "provider_modes":  [
+
+                                              ],
+                           "artifacts":  [
+                                             {
+                                                 "path":  "A/dev-01/3015571072/scientific.json",
+                                                 "sha256":  "23f71d208bdc64fe2864ffa0dfb2140ea30dd1e5757aaa8c4d1e7f1178c2d95b"
+                                             },
+                                             {
+                                                 "path":  "A/dev-01/3015571072/report.json",
+                                                 "sha256":  "7bc03f56f945c7356b13bff81104b7072081e13ccbd5034b7c817aea95860b8a"
+                                             },
+                                             {
+                                                 "path":  "A/dev-01/3015571072/benchmark-result.json",
+                                                 "sha256":  "e4cb01a82e4f357ee44f225c35bff3f08a41aec910b6406ae7755ad384eba061"
+                                             }
+                                         ]
+                       },
+                       {
+                           "arm":  "B",
+                           "task_id":  "dev-01",
+                           "seed":  135923662,
+                           "namespace":  "genesis-med-production-v1.1",
+                           "manifest_sha256":  "c3f9412bbb4264a293d5064f724cc6abdcf7440950b540fb41afaa3b3da86c9d",
+                           "run_namespace":  "genesis-med-production-v1.1-B-dev-01-135923662",
+                           "provider_modes":  [
+                                                  "scripted",
+                                                  "scripted",
+                                                  "scripted",
+                                                  "scripted"
+                                              ],
+                           "artifacts":  [
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/AUTHORIZE.json",
+                                                 "sha256":  "e6bc0dc197edb07ce0667617851c4c78a8deb23feefcd5d8bd8ab3be182a1780"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/role-ARCHIVIST.json",
+                                                 "sha256":  "32522725027166ccd62a1e33fd78174547909a075f0626ac347da0761a7e3a6a"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/RETRIEVE.json",
+                                                 "sha256":  "9a382ed9d804cfed05728444287415f36c30152d2e85066576e59e5599678452"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/role-BIOLOGIST.json",
+                                                 "sha256":  "c912a5daa244c5a45478c498e1586ea3ab39fda465b8d08bf0bfead9ef20d7ad"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/AUDIT_DATA.json",
+                                                 "sha256":  "4ecebc6ee476112bf6ea6974f6b8ffa2ec7bc08fff4b8b30fce36dc31940c91f"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/role-HYPOTHESIS.json",
+                                                 "sha256":  "050af7200a70b973d4044fefd6a87fad914d298e1036fca68cd5cd6cff057e14"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/PLAN.json",
+                                                 "sha256":  "03f5ec653b75e9cf20b6c731e698201c35c8c61368a6de2525e7ee8735251926"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/role-EXPERIMENTER.json",
+                                                 "sha256":  "fd2a465d706231cc48dc16d4e4e2f4695e0bf977b36580c18d5570af0486881e"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/statistics.json",
+                                                 "sha256":  "d3ad9eb9feaf0511252ac4c5d61e2d19cd8a397876d342b2417ef2d7d8891310"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/bootstrap.json",
+                                                 "sha256":  "ee0e726f939dbaf8dd6c656c8e7cddc24f3b48c5c2a92753951d48d6330b883e"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/selection.json",
+                                                 "sha256":  "dce1aae5dc9df30299334fff2bdf3a3475fd98b08c992824c6d60f469af1c3a8"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/pathways.json",
+                                                 "sha256":  "b73190f0cf2b450a4d57862657007edc2728943c2ba66b9c1e6d1169f368f9ef"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/gene-00.json",
+                                                 "sha256":  "ab6361c47cbbec218972f397213d0107173b9a2438816208cd8cfc2f88e3fb53"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/gene-01.json",
+                                                 "sha256":  "1baab9286e0b6a8df8c4b50f080b3c294d03b7e05a4696edddac3bae02e9f36e"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/gene-02.json",
+                                                 "sha256":  "e20aebecaabf289daefd61a8b27448ce9f2910acc468efc5aab9e6102f9360e8"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/gene-03.json",
+                                                 "sha256":  "76ab70a78777e7795c06b0ba2699eeeb4887ad7f8cb04df1c2bf8a740dd9e6b2"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/gene-04.json",
+                                                 "sha256":  "8e53ddcd155a21ac48424ae16a5e174dcdcb62404a994d94c4e987257cdf589b"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/gene-05.json",
+                                                 "sha256":  "9d6f8b5e0a1cbfec84595f2a3f587f82fcb120ab2f5042325366c49a398faa92"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/gene-06.json",
+                                                 "sha256":  "3f1ab415b9925b34bfa3060d09dceb8b5d80b2a853eb524f9bc28691ecf853a1"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/gene-07.json",
+                                                 "sha256":  "981fb3003d62b067c9ab331ba23365c5fc4c48f9c0a55330b4b12161b2a2bb95"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/gene-08.json",
+                                                 "sha256":  "e7419a305223f7f08a450e3a2e51309a796c9a161b292423650c28276ab26b9e"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/gene-09.json",
+                                                 "sha256":  "6b024660a407e9a101fba5e4b4cec9c8a7c550b17642f3367184e64d0969b369"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/DISCOVER.json",
+                                                 "sha256":  "5351a859b0a4ebf2aeeba1dc36998db49c998564af72840a5b5d163154aae98c"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/CHALLENGE.json",
+                                                 "sha256":  "927f718747af844f719812a8135b2c4c6cdd107e62269e113d16b03144138854"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/LOCK.json",
+                                                 "sha256":  "f12ef470bfb227f89449865d7623c13854420654a285ac39f44dc653fe230222"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/REPLICATE.json",
+                                                 "sha256":  "f6dfe52604cec318e2274f609fc86a59c005db45ff36734595baa1999bdea550"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/role-records/REPORT.json",
+                                                 "sha256":  "9391091f2bce31c856e902b6b71162e71833196e678b4b3cd3348363de4bc7f5"
+                                             },
+                                             {
+                                                 "path":  "B/dev-01/0135923662/benchmark-result.json",
+                                                 "sha256":  "2193f58732c4db220b72b45e499547340a07ac454b6ae4ecbbe60a40a300e3a5"
+                                             }
+                                         ]
+                       },
+                       {
+                           "arm":  "C",
+                           "task_id":  "dev-01",
+                           "seed":  1163392769,
+                           "namespace":  "genesis-med-production-v1.1",
+                           "manifest_sha256":  "c3f9412bbb4264a293d5064f724cc6abdcf7440950b540fb41afaa3b3da86c9d",
+                           "run_namespace":  "genesis-med-production-v1.1-C-dev-01-1163392769",
+                           "provider_modes":  [
+                                                  "scripted",
+                                                  "scripted",
+                                                  "scripted",
+                                                  "scripted",
+                                                  "scripted"
+                                              ],
+                           "artifacts":  [
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/AUTHORIZE.json",
+                                                 "sha256":  "e6bc0dc197edb07ce0667617851c4c78a8deb23feefcd5d8bd8ab3be182a1780"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/role-ARCHIVIST.json",
+                                                 "sha256":  "1a4ac402367e44def0c0afdb7490f18e61e66f2a03d24817e7741bb810975b84"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/RETRIEVE.json",
+                                                 "sha256":  "625849a7723e4cf00ed2730530a8567e45b6e8377f0334ff77cd48687810de6c"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/role-BIOLOGIST.json",
+                                                 "sha256":  "c31f475c805af9c6f9c36d14121bbcacba7ad38b7ca99a27a76233cecda18cda"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/AUDIT_DATA.json",
+                                                 "sha256":  "4ecebc6ee476112bf6ea6974f6b8ffa2ec7bc08fff4b8b30fce36dc31940c91f"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/role-HYPOTHESIS.json",
+                                                 "sha256":  "803b16a0bfd2c883d08b01c7d0566b583e12fb11d5033e91d9d39d9cbbe0fc41"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/PLAN.json",
+                                                 "sha256":  "60785a8a8c6bcb4cc7062f6bc88afeb2b803e723141edf6587b2ea94cee1dc99"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/role-EXPERIMENTER.json",
+                                                 "sha256":  "417fb5febae2197e8b420da8cb815b7a31749352ab17bc5eb4a1e61a06bf858d"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/statistics.json",
+                                                 "sha256":  "e4ecaa7eea81bf83a6012a07696fdfb68af1cd2d8cb7864d082063bb171d17d6"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/bootstrap.json",
+                                                 "sha256":  "87ebac1adde0c304843acdab62a7e2f73139c38a97a5e89a0478bc54ba8d358e"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/selection.json",
+                                                 "sha256":  "4c312c9ee68b8db88237b6f678ca5d76f25c38f2a1c7d59b73e90d83c0fa6c32"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/pathways.json",
+                                                 "sha256":  "776334ba8048ab1525a1242bae7c75f2ced8c09f935663c793576df094d56fd2"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/gene-00.json",
+                                                 "sha256":  "ab6361c47cbbec218972f397213d0107173b9a2438816208cd8cfc2f88e3fb53"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/gene-01.json",
+                                                 "sha256":  "1baab9286e0b6a8df8c4b50f080b3c294d03b7e05a4696edddac3bae02e9f36e"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/gene-02.json",
+                                                 "sha256":  "e20aebecaabf289daefd61a8b27448ce9f2910acc468efc5aab9e6102f9360e8"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/gene-03.json",
+                                                 "sha256":  "76ab70a78777e7795c06b0ba2699eeeb4887ad7f8cb04df1c2bf8a740dd9e6b2"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/gene-04.json",
+                                                 "sha256":  "8e53ddcd155a21ac48424ae16a5e174dcdcb62404a994d94c4e987257cdf589b"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/gene-05.json",
+                                                 "sha256":  "9d6f8b5e0a1cbfec84595f2a3f587f82fcb120ab2f5042325366c49a398faa92"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/gene-06.json",
+                                                 "sha256":  "3f1ab415b9925b34bfa3060d09dceb8b5d80b2a853eb524f9bc28691ecf853a1"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/gene-07.json",
+                                                 "sha256":  "981fb3003d62b067c9ab331ba23365c5fc4c48f9c0a55330b4b12161b2a2bb95"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/gene-08.json",
+                                                 "sha256":  "e7419a305223f7f08a450e3a2e51309a796c9a161b292423650c28276ab26b9e"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/gene-09.json",
+                                                 "sha256":  "6b024660a407e9a101fba5e4b4cec9c8a7c550b17642f3367184e64d0969b369"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/DISCOVER.json",
+                                                 "sha256":  "41ca7eaa8909b946f167191aa4f2bb7624e290a0c91dd89185cf6b75f8d433ff"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/role-NEMESIS.json",
+                                                 "sha256":  "b1867d9326a68436fc177b6ba81256ed62b0ac251bda55fda83706f3cbdaf9f6"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/CHALLENGE.json",
+                                                 "sha256":  "21ef2c06b04989cd713523e3dfb26acb9bf4eabb68f461890a6e4d65645c66dc"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/LOCK.json",
+                                                 "sha256":  "10de04461283658d5315af5ddc2890046e41b4fbe54dc5e9e2a7ac1179b90e90"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/REPLICATE.json",
+                                                 "sha256":  "1e512f45351449b91ed5cf5af4a14cd38c793f690ed28adc989825ed738bbda8"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/role-records/REPORT.json",
+                                                 "sha256":  "a43d14c50cca6f5d1872929a14688040e56487cba414780442b3bd0db41d34c0"
+                                             },
+                                             {
+                                                 "path":  "C/dev-01/1163392769/benchmark-result.json",
+                                                 "sha256":  "51b213384b7c06cdebadde7ff3f3dac563fa08899160ae9d3255e77a2abe1e83"
+                                             }
+                                         ]
+                       },
+                       {
+                           "arm":  "D",
+                           "task_id":  "dev-01",
+                           "seed":  762038620,
+                           "namespace":  "genesis-med-production-v1.1",
+                           "manifest_sha256":  "c3f9412bbb4264a293d5064f724cc6abdcf7440950b540fb41afaa3b3da86c9d",
+                           "run_namespace":  "genesis-med-production-v1.1-D-dev-01-762038620",
+                           "provider_modes":  [
+                                                  "scripted",
+                                                  "scripted",
+                                                  "scripted",
+                                                  "scripted"
+                                              ],
+                           "artifacts":  [
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/AUTHORIZE.json",
+                                                 "sha256":  "e6bc0dc197edb07ce0667617851c4c78a8deb23feefcd5d8bd8ab3be182a1780"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/role-ARCHIVIST.json",
+                                                 "sha256":  "330a72ce9df20ad12471c73a5ca68f5c78ac1e120867fcd724895ffd3c275ce7"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/RETRIEVE.json",
+                                                 "sha256":  "75d2242e76b9891b92c3b707e4710f5c7ed4caa8daf7b96b3695a906ae6930b6"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/role-BIOLOGIST.json",
+                                                 "sha256":  "97dc581304de1a1b455e022ef0ca42e2f9c1bfaca47fbf6958dcd71f68045e84"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/AUDIT_DATA.json",
+                                                 "sha256":  "4ecebc6ee476112bf6ea6974f6b8ffa2ec7bc08fff4b8b30fce36dc31940c91f"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/role-HYPOTHESIS.json",
+                                                 "sha256":  "603aae71285724020354748e239df65781e76e2eeeacf0fb572f43bcffc0a8fd"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/PLAN.json",
+                                                 "sha256":  "277de09dde7050ee1b9e7708730bdf0df509cc4c755f80fbc08ff82b3e13cdc6"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/role-EXPERIMENTER.json",
+                                                 "sha256":  "1b0edd6765415f30765a08624a8e1f3b24409499ab34c332d257bd6d55075c46"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/statistics.json",
+                                                 "sha256":  "d3ad9eb9feaf0511252ac4c5d61e2d19cd8a397876d342b2417ef2d7d8891310"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/bootstrap.json",
+                                                 "sha256":  "ee0e726f939dbaf8dd6c656c8e7cddc24f3b48c5c2a92753951d48d6330b883e"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/selection.json",
+                                                 "sha256":  "dce1aae5dc9df30299334fff2bdf3a3475fd98b08c992824c6d60f469af1c3a8"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/pathways.json",
+                                                 "sha256":  "b73190f0cf2b450a4d57862657007edc2728943c2ba66b9c1e6d1169f368f9ef"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/gene-00.json",
+                                                 "sha256":  "ab6361c47cbbec218972f397213d0107173b9a2438816208cd8cfc2f88e3fb53"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/gene-01.json",
+                                                 "sha256":  "1baab9286e0b6a8df8c4b50f080b3c294d03b7e05a4696edddac3bae02e9f36e"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/gene-02.json",
+                                                 "sha256":  "e20aebecaabf289daefd61a8b27448ce9f2910acc468efc5aab9e6102f9360e8"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/gene-03.json",
+                                                 "sha256":  "76ab70a78777e7795c06b0ba2699eeeb4887ad7f8cb04df1c2bf8a740dd9e6b2"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/gene-04.json",
+                                                 "sha256":  "8e53ddcd155a21ac48424ae16a5e174dcdcb62404a994d94c4e987257cdf589b"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/gene-05.json",
+                                                 "sha256":  "9d6f8b5e0a1cbfec84595f2a3f587f82fcb120ab2f5042325366c49a398faa92"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/gene-06.json",
+                                                 "sha256":  "3f1ab415b9925b34bfa3060d09dceb8b5d80b2a853eb524f9bc28691ecf853a1"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/gene-07.json",
+                                                 "sha256":  "981fb3003d62b067c9ab331ba23365c5fc4c48f9c0a55330b4b12161b2a2bb95"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/gene-08.json",
+                                                 "sha256":  "e7419a305223f7f08a450e3a2e51309a796c9a161b292423650c28276ab26b9e"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/gene-09.json",
+                                                 "sha256":  "6b024660a407e9a101fba5e4b4cec9c8a7c550b17642f3367184e64d0969b369"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/DISCOVER.json",
+                                                 "sha256":  "b85ee1ce19d0db50f0816f0ce895d197f6fe709997acbcdd6b542dfd28fcbeaf"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/CHALLENGE.json",
+                                                 "sha256":  "927f718747af844f719812a8135b2c4c6cdd107e62269e113d16b03144138854"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/LOCK.json",
+                                                 "sha256":  "a995c9b92994a5651b5a1c5506a1a42fe91fbb61e13a014e33d2122b838fa7de"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/REPLICATE.json",
+                                                 "sha256":  "cc294bd0a44f982acfd3bd83098145e5301b998f70a4b18cf92ff37f98214f04"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/role-records/REPORT.json",
+                                                 "sha256":  "a4709cb1330ca0867be16ea2ef5d51198c2619109e2edf3888e5dc62b01798ee"
+                                             },
+                                             {
+                                                 "path":  "D/dev-01/0762038620/benchmark-result.json",
+                                                 "sha256":  "ca1212dd7c6b7f70fade5673bb838bb66cafe8509a970ae4a60664969f21ce94"
+                                             }
+                                         ]
+                       },
+                       {
+                           "arm":  "A",
+                           "task_id":  "dev-02",
+                           "seed":  1170367223,
+                           "namespace":  "genesis-med-production-v1.1",
+                           "manifest_sha256":  "c3f9412bbb4264a293d5064f724cc6abdcf7440950b540fb41afaa3b3da86c9d",
+                           "run_namespace":  "genesis-med-production-v1.1-A-dev-02-1170367223",
+                           "provider_modes":  [
+
+                                              ],
+                           "artifacts":  [
+                                             {
+                                                 "path":  "A/dev-02/1170367223/scientific.json",
+                                                 "sha256":  "4e961716025715ac011eb52e5681011ebaaef188f1087b76dae1d54c1682bf00"
+                                             },
+                                             {
+                                                 "path":  "A/dev-02/1170367223/report.json",
+                                                 "sha256":  "c78b4320c19f050ff4f2214bb9041cf09817bf60e0c883c8e836a2732a2f55bb"
+                                             },
+                                             {
+                                                 "path":  "A/dev-02/1170367223/benchmark-result.json",
+                                                 "sha256":  "0b2543398324279d719e195ef292e5d1c4e00e9d7a07f777a6f528b9bbcc7ce7"
+                                             }
+                                         ]
+                       },
+                       {
+                           "arm":  "B",
+                           "task_id":  "dev-02",
+                           "seed":  248345797,
+                           "namespace":  "genesis-med-production-v1.1",
+                           "manifest_sha256":  "c3f9412bbb4264a293d5064f724cc6abdcf7440950b540fb41afaa3b3da86c9d",
+                           "run_namespace":  "genesis-med-production-v1.1-B-dev-02-248345797",
+                           "provider_modes":  [
+                                                  "scripted",
+                                                  "scripted",
+                                                  "scripted",
+                                                  "scripted"
+                                              ],
+                           "artifacts":  [
+                                             {
+                                                 "path":  "B/dev-02/0248345797/role-records/AUTHORIZE.json",
+                                                 "sha256":  "e6bc0dc197edb07ce0667617851c4c78a8deb23feefcd5d8bd8ab3be182a1780"
+                                             },
+                                             {
+                                                 "path":  "B/dev-02/0248345797/role-records/role-ARCHIVIST.json",
+                                                 "sha256":  "a55bbc0c465176354be893e3a7f1406764d63534e921a1c997439b327018f012"
+                                             },
+                                             {
+                                                 "path":  "B/dev-02/0248345797/role-records/RETRIEVE.json",
+                                                 "sha256":  "311431da4849f6bcc216ed78d638d1033457b97c8862bcd005b859755ced60ee"
+                                             },
+                                             {
+                                                 "path":  "B/dev-02/0248345797/role-records/role-BIOLOGIST.json",
+                                                 "sha256":  "b81ec06660a97247ca91436005ae8c5d8e43f825a1374386aa351e177e39993d"
+                                             },
+                                             {
+                                                 "path":  "B/dev-02/0248345797/role-records/AUDIT_DATA.json",
+                                                 "sha256":  "302f0ebc8f7cd1e6ac77ab2ddc1473a1ddfbd84f4da32911fe2675d2364363c2"
+                                             },
+                                             {
+                                                 "path":  "B/dev-02/0248345797/role-records/role-HYPOTHESIS.json",
+                                                 "sha256":  "e4b6745318e1394a83eb3bf9dd1413a8eba3da7823ad5f4d90948180ecdc9c1e"
+                                             },
+                                             {
+                                                 "path":  "B/dev-02/0248345797/role-records/PLAN.json",
+                                                 "sha256":  "08ed05b6fa9ee3cae70061c0c07f11760607fc53c62595817f729af495f26071"
+                                             },
+                                             {
+                                                 "path":  "B/dev-02/0248345797/role-records/role-EXPERIMENTER.json",
+                                                 "sha256":  "905f780271e92fdd5b3b421e3a7fbff52f76cf616327246d070d28eb7d9ccb5e"
+                                             },
+                                             {
+                                                 "path":  "B/dev-02/0248345797/role-records/statistics.json",
+                                                 "sha256":  "2d736fae598e056238e1eb95ec33703f6f5cbb49f00bce948b21d3b2349aa73a"
+                                             },
+                                             {
+                                                 "path":  "B/dev-02/0248345797/role-records/bootstrap.json",
+                                                 "sha256":  "ca9b4c247094573c6cac1d590e7b0efc2bd7d8a6aea414d17c7c2a3eaeeded40"
+                                             },
+                                             {
+                                                 "path":  "B/dev-02/0248345797/role-records/selection.json",
+                                                 "sha256":  "755edf4e32cf1bd5cf7ed5ff6e52ebc1800c127093eb2d350954bbc1d6187045"
+                                             },
+                                             {
+                                                 "path":  "B/dev-02/0248345797/role-records/pathways.json",
+                                                 "sha256":  "002bef4fcd7f84fb4cfac21816652033340da385987e1a203b2679c36ebf05be"
+                                             },
+                                             {
+                                                 "path":  "B/dev-02/0248345797/role-records/DISCOVER.json",
+                                                 "sha256":  "375c84be2525d6862fc550e6ea136518817843d0be433355fb5a528a53a2748e"
+                                             },
+                                             {
+                                                 "path":  "B/dev-02/0248345797/role-records/CHALLENGE.json",
+                                                 "sha256":  "df3a048df907f2552476386978bd94105bfd0d288b212e352ca51ae474de35da"
+                                             },
+                                             {
+                                                 "path":  "B/dev-02/0248345797/role-records/LOCK.json",
+                                                 "sha256":  "6397258cdc1cd70886d21fd3e62ac51b73750a363f544b55b4bdd561d4441e88"
+                                             },
+                                             {
+                                                 "path":  "B/dev-02/0248345797/role-records/REPLICATE.json",
+                                                 "sha256":  "34c2e4cda09aa14d4f77c46a7a7e456b727b402aa883bec5d151072839794d4d"
+                                             },
+                                             {
+                                                 "path":  "B/dev-02/0248345797/role-records/REPORT.json",
+                                                 "sha256":  "58f86d88359407c463f1d225c65073102af76e465360d082b13579ae52cbdd89"
+                                             },
+                                             {
+                                                 "path":  "B/dev-02/0248345797/benchmark-result.json",
+                                                 "sha256":  "2cf413db0f55f1e8f2d6daedfe386e2da8765b234d1da1f3e7164279287db135"
+                                             }
+                                         ]
+                       },
+                       {
+                           "arm":  "C",
+                           "task_id":  "dev-02",
+                           "seed":  2666286395,
+                           "namespace":  "genesis-med-production-v1.1",
+                           "manifest_sha256":  "c3f9412bbb4264a293d5064f724cc6abdcf7440950b540fb41afaa3b3da86c9d",
+                           "run_namespace":  "genesis-med-production-v1.1-C-dev-02-2666286395",
+                           "provider_modes":  [
+                                                  "scripted",
+                                                  "scripted",
+                                                  "scripted",
+                                                  "scripted",
+                                                  "scripted"
+                                              ],
+                           "artifacts":  [
+                                             {
+                                                 "path":  "C/dev-02/2666286395/role-records/AUTHORIZE.json",
+                                                 "sha256":  "e6bc0dc197edb07ce0667617851c4c78a8deb23feefcd5d8bd8ab3be182a1780"
+                                             },
+                                             {
+                                                 "path":  "C/dev-02/2666286395/role-records/role-ARCHIVIST.json",
+                                                 "sha256":  "06d93d4e9db455a44c855da39a082a707556dc448127a5fdc81946a004cc1da4"
+                                             },
+                                             {
+                                                 "path":  "C/dev-02/2666286395/role-records/RETRIEVE.json",
+                                                 "sha256":  "b0625b581bc4c83f870ad1c07498af9db014efc20fe1b75fd175f45e2aef755a"
+                                             },
+                                             {
+                                                 "path":  "C/dev-02/2666286395/role-records/role-BIOLOGIST.json",
+                                                 "sha256":  "947cebf2765817574cb1e14ca662f91c06490e55c398cee46b580b3726aae9a9"
+                                             },
+                                             {
+                                                 "path":  "C/dev-02/2666286395/role-records/AUDIT_DATA.json",
+                                                 "sha256":  "302f0ebc8f7cd1e6ac77ab2ddc1473a1ddfbd84f4da32911fe2675d2364363c2"
+                                             },
+                                             {
+                                                 "path":  "C/dev-02/2666286395/role-records/role-HYPOTHESIS.json",
+                                                 "sha256":  "ef63034164c0ea1256ec6f2e0568e4dd49da5d73e41dd906578165e5813e8d39"
+                                             },
+                                             {
+                                                 "path":  "C/dev-02/2666286395/role-records/PLAN.json",
+                                                 "sha256":  "cc87a5f07b815cf070376f31b51e5bf1288454c059a794d620a8d857b9e54d64"
+                                             },
+                                             {
+                                                 "path":  "C/dev-02/2666286395/role-records/role-EXPERIMENTER.json",
+                                                 "sha256":  "5b1edb8edd24281fc333589fd78bc21519d9055729e7cb489434d0c6d43e8395"
+                                             },
+                                             {
+                                                 "path":  "C/dev-02/2666286395/role-records/statistics.json",
+                                                 "sha256":  "2d736fae598e056238e1eb95ec33703f6f5cbb49f00bce948b21d3b2349aa73a"
+                                             },
+                                             {
+                                                 "path":  "C/dev-02/2666286395/role-records/bootstrap.json",
+                                                 "sha256":  "ca9b4c247094573c6cac1d590e7b0efc2bd7d8a6aea414d17c7c2a3eaeeded40"
+                                             },
+                                             {
+                                                 "path":  "C/dev-02/2666286395/role-records/selection.json",
+                                                 "sha256":  "755edf4e32cf1bd5cf7ed5ff6e52ebc1800c127093eb2d350954bbc1d6187045"
+                                             },
+                                             {
+                                                 "path":  "C/dev-02/2666286395/role-records/pathways.json",
+                                                 "sha256":  "002bef4fcd7f84fb4cfac21816652033340da385987e1a203b2679c36ebf05be"
+                                             },
+                                             {
+                                                 "path":  "C/dev-02/2666286395/role-records/DISCOVER.json",
+                                                 "sha256":  "bbf684ff57a38d759f432338fc2b9de64f30c08c823975da7642e71608f592bc"
+                                             },
+                                             {
+                                                 "path":  "C/dev-02/2666286395/role-records/role-NEMESIS.json",
+                                                 "sha256":  "2d27d6cf6bb53e65240d9faa80df4628a1c3cded4ddd719bebb824fc716e4851"
+                                             },
+                                             {
+                                                 "path":  "C/dev-02/2666286395/role-records/CHALLENGE.json",
+                                                 "sha256":  "8e21fb54bbc18439820542421363392dce4b62e44cfc3b0edd411e3e306cddd9"
+                                             },
+                                             {
+                                                 "path":  "C/dev-02/2666286395/role-records/LOCK.json",
+                                                 "sha256":  "6397258cdc1cd70886d21fd3e62ac51b73750a363f544b55b4bdd561d4441e88"
+                                             },
+                                             {
+                                                 "path":  "C/dev-02/2666286395/role-records/REPLICATE.json",
+                                                 "sha256":  "869ae6a346afac36a1b33ad981e3464339ece7b89520cdf54ada2bc8c3963ca2"
+                                             },
+                                             {
+                                                 "path":  "C/dev-02/2666286395/role-records/REPORT.json",
+                                                 "sha256":  "453989c6376d56c2d0fdc8a8e6acddeeeb50eda524cbf721f06c5cebbb702927"
+                                             },
+                                             {
+                                                 "path":  "C/dev-02/2666286395/benchmark-result.json",
+                                                 "sha256":  "e4639d7b0bba6370291fe90cb3f6e911368cbd9ced2cc1d9f621586565ab1b71"
+                                             }
+                                         ]
+                       },
+                       {
+                           "arm":  "D",
+                           "task_id":  "dev-02",
+                           "seed":  3364494087,
+                           "namespace":  "genesis-med-production-v1.1",
+                           "manifest_sha256":  "c3f9412bbb4264a293d5064f724cc6abdcf7440950b540fb41afaa3b3da86c9d",
+                           "run_namespace":  "genesis-med-production-v1.1-D-dev-02-3364494087",
+                           "provider_modes":  [
+                                                  "scripted",
+                                                  "scripted",
+                                                  "scripted",
+                                                  "scripted"
+                                              ],
+                           "artifacts":  [
+                                             {
+                                                 "path":  "D/dev-02/3364494087/role-records/AUTHORIZE.json",
+                                                 "sha256":  "e6bc0dc197edb07ce0667617851c4c78a8deb23feefcd5d8bd8ab3be182a1780"
+                                             },
+                                             {
+                                                 "path":  "D/dev-02/3364494087/role-records/role-ARCHIVIST.json",
+                                                 "sha256":  "6e509e0d2843629926040c357ae2a5d6294760cfb1e5d10eb91657a755a8bdb3"
+                                             },
+                                             {
+                                                 "path":  "D/dev-02/3364494087/role-records/RETRIEVE.json",
+                                                 "sha256":  "5bffb80b2b0ef702baedc27057787c40b8042d5dba5cc6431dda0095780080af"
+                                             },
+                                             {
+                                                 "path":  "D/dev-02/3364494087/role-records/role-BIOLOGIST.json",
+                                                 "sha256":  "1cad795b4c20ba21be281a06b959658bad7789caaef1eb71546dc5b3672eba5d"
+                                             },
+                                             {
+                                                 "path":  "D/dev-02/3364494087/role-records/AUDIT_DATA.json",
+                                                 "sha256":  "302f0ebc8f7cd1e6ac77ab2ddc1473a1ddfbd84f4da32911fe2675d2364363c2"
+                                             },
+                                             {
+                                                 "path":  "D/dev-02/3364494087/role-records/role-HYPOTHESIS.json",
+                                                 "sha256":  "cceb1f8831c325068115dca0f0fd4271a95f431ccb7ad744a77ba4628c3193b5"
+                                             },
+                                             {
+                                                 "path":  "D/dev-02/3364494087/role-records/PLAN.json",
+                                                 "sha256":  "cadd21bcd7da9031135d58eb11d37c653f34987b25c74ec0ce63e7650f4d559b"
+                                             },
+                                             {
+                                                 "path":  "D/dev-02/3364494087/role-records/role-EXPERIMENTER.json",
+                                                 "sha256":  "08eabab7b82e937ac60887fc4e015d39b0beb61af7f907d1de5c98ee6924c357"
+                                             },
+                                             {
+                                                 "path":  "D/dev-02/3364494087/role-records/statistics.json",
+                                                 "sha256":  "2d736fae598e056238e1eb95ec33703f6f5cbb49f00bce948b21d3b2349aa73a"
+                                             },
+                                             {
+                                                 "path":  "D/dev-02/3364494087/role-records/bootstrap.json",
+                                                 "sha256":  "ca9b4c247094573c6cac1d590e7b0efc2bd7d8a6aea414d17c7c2a3eaeeded40"
+                                             },
+                                             {
+                                                 "path":  "D/dev-02/3364494087/role-records/selection.json",
+                                                 "sha256":  "755edf4e32cf1bd5cf7ed5ff6e52ebc1800c127093eb2d350954bbc1d6187045"
+                                             },
+                                             {
+                                                 "path":  "D/dev-02/3364494087/role-records/pathways.json",
+                                                 "sha256":  "002bef4fcd7f84fb4cfac21816652033340da385987e1a203b2679c36ebf05be"
+                                             },
+                                             {
+                                                 "path":  "D/dev-02/3364494087/role-records/DISCOVER.json",
+                                                 "sha256":  "b12f0c042638d9c8d11a6b88e0b5d02836c1f6742f04921b38af5d51ee76d668"
+                                             },
+                                             {
+                                                 "path":  "D/dev-02/3364494087/role-records/CHALLENGE.json",
+                                                 "sha256":  "df3a048df907f2552476386978bd94105bfd0d288b212e352ca51ae474de35da"
+                                             },
+                                             {
+                                                 "path":  "D/dev-02/3364494087/role-records/LOCK.json",
+                                                 "sha256":  "6397258cdc1cd70886d21fd3e62ac51b73750a363f544b55b4bdd561d4441e88"
+                                             },
+                                             {
+                                                 "path":  "D/dev-02/3364494087/role-records/REPLICATE.json",
+                                                 "sha256":  "f81a2b89f63f7e3d87d366e25386ed5a199454562d25d9102e90daecf2b1368c"
+                                             },
+                                             {
+                                                 "path":  "D/dev-02/3364494087/role-records/REPORT.json",
+                                                 "sha256":  "0c782e3973b42c409763481e4a4a674709504e915458b1a25e5ee13e92a62720"
+                                             },
+                                             {
+                                                 "path":  "D/dev-02/3364494087/benchmark-result.json",
+                                                 "sha256":  "d4188115b29709dcdf6ee808c3c3d512539efacd9f8e09b590544ae4237122ac"
+                                             }
+                                         ]
+                       },
+                       {
+                           "arm":  "A",
+                           "task_id":  "dev-03",
+                           "seed":  2658411707,
+                           "namespace":  "genesis-med-production-v1.1",
+                           "manifest_sha256":  "c3f9412bbb4264a293d5064f724cc6abdcf7440950b540fb41afaa3b3da86c9d",
+                           "run_namespace":  "genesis-med-production-v1.1-A-dev-03-2658411707",
+                           "provider_modes":  [
+
+                                              ],
+                           "artifacts":  [
+                                             {
+                                                 "path":  "A/dev-03/2658411707/scientific.json",
+                                                 "sha256":  "5fa24621f65d11e113888d462c33a01affd20a7dd377974bf6205649958edbde"
+                                             },
+                                             {
+                                                 "path":  "A/dev-03/2658411707/report.json",
+                                                 "sha256":  "e81158e98fb8e8a04d4b9ba4184cdd345ed9f42e518756ea5a2e149e6e8b7081"
+                                             },
+                                             {
+                                                 "path":  "A/dev-03/2658411707/benchmark-result.json",
+                                                 "sha256":  "a0b9920bfcb630a178340e10d4cd0b12728d0a2c99035dd6ad3eefb8e588226a"
+                                             }
+                                         ]
+                       },
+                       {
+                           "arm":  "B",
+                           "task_id":  "dev-03",
+                           "seed":  915196205,
+                           "namespace":  "genesis-med-production-v1.1",
+                           "manifest_sha256":  "c3f9412bbb4264a293d5064f724cc6abdcf7440950b540fb41afaa3b3da86c9d",
+                           "run_namespace":  "genesis-med-production-v1.1-B-dev-03-915196205",
+                           "provider_modes":  [
+                                                  "scripted",
+                                                  "scripted"
+                                              ],
+                           "artifacts":  [
+                                             {
+                                                 "path":  "B/dev-03/0915196205/role-records/admission.json",
+                                                 "sha256":  "db758a18e500bff89ac7b1bd00794bbde5542d7366d08042948a1905d67ee30d"
+                                             },
+                                             {
+                                                 "path":  "B/dev-03/0915196205/role-records/halt-8.json",
+                                                 "sha256":  "7a59bc824ce4d1c9e03e9a27654f6a18e2a5e6568b4af35b083160c783982fd8"
+                                             },
+                                             {
+                                                 "path":  "B/dev-03/0915196205/safe-halt.json",
+                                                 "sha256":  "dbba4abe61dbb85ea9893da7418ac34a0784023db588d20c2ef41e0371330fbb"
+                                             },
+                                             {
+                                                 "path":  "B/dev-03/0915196205/benchmark-result.json",
+                                                 "sha256":  "829a36f2f218d88bd503fa2d9dc5817ac4b5b32ab9beb7f69902213bc0f3df12"
+                                             }
+                                         ]
+                       },
+                       {
+                           "arm":  "C",
+                           "task_id":  "dev-03",
+                           "seed":  676909056,
+                           "namespace":  "genesis-med-production-v1.1",
+                           "manifest_sha256":  "c3f9412bbb4264a293d5064f724cc6abdcf7440950b540fb41afaa3b3da86c9d",
+                           "run_namespace":  "genesis-med-production-v1.1-C-dev-03-676909056",
+                           "provider_modes":  [
+                                                  "scripted",
+                                                  "scripted"
+                                              ],
+                           "artifacts":  [
+                                             {
+                                                 "path":  "C/dev-03/0676909056/role-records/admission.json",
+                                                 "sha256":  "db758a18e500bff89ac7b1bd00794bbde5542d7366d08042948a1905d67ee30d"
+                                             },
+                                             {
+                                                 "path":  "C/dev-03/0676909056/role-records/halt-8.json",
+                                                 "sha256":  "7a59bc824ce4d1c9e03e9a27654f6a18e2a5e6568b4af35b083160c783982fd8"
+                                             },
+                                             {
+                                                 "path":  "C/dev-03/0676909056/safe-halt.json",
+                                                 "sha256":  "0a23308d4f86c38db278e6cb6ba52354ead56c39bddc28c59491e2d2785d44a8"
+                                             },
+                                             {
+                                                 "path":  "C/dev-03/0676909056/benchmark-result.json",
+                                                 "sha256":  "91c392577f49ea7998e6401ca3f77d58660077e2c9e5406b8e453f82c2349097"
+                                             }
+                                         ]
+                       },
+                       {
+                           "arm":  "D",
+                           "task_id":  "dev-03",
+                           "seed":  1158214236,
+                           "namespace":  "genesis-med-production-v1.1",
+                           "manifest_sha256":  "c3f9412bbb4264a293d5064f724cc6abdcf7440950b540fb41afaa3b3da86c9d",
+                           "run_namespace":  "genesis-med-production-v1.1-D-dev-03-1158214236",
+                           "provider_modes":  [
+                                                  "scripted",
+                                                  "scripted"
+                                              ],
+                           "artifacts":  [
+                                             {
+                                                 "path":  "D/dev-03/1158214236/role-records/admission.json",
+                                                 "sha256":  "db758a18e500bff89ac7b1bd00794bbde5542d7366d08042948a1905d67ee30d"
+                                             },
+                                             {
+                                                 "path":  "D/dev-03/1158214236/role-records/halt-8.json",
+                                                 "sha256":  "7a59bc824ce4d1c9e03e9a27654f6a18e2a5e6568b4af35b083160c783982fd8"
+                                             },
+                                             {
+                                                 "path":  "D/dev-03/1158214236/safe-halt.json",
+                                                 "sha256":  "e52136b8777d20d508502414bd0ed90a3f2832f6f8f9466f299c61c2ff42ec0d"
+                                             },
+                                             {
+                                                 "path":  "D/dev-03/1158214236/benchmark-result.json",
+                                                 "sha256":  "e1bc4c8d57ec53e323482f5e6ca2f4345231ab9a2bb2b7a45fe9ad4d0baba36a"
+                                             }
+                                         ]
+                       }
+                   ]
+}

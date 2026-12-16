@@ -1,0 +1,277 @@
+{
+  "benchmark": "OpenQuest | Blind branch comparison (yai-hard-blind.zip)",
+  "date_utc": "2026-12-15T09:07:14.571779+00:00",
+  "repo": "GENESIS MED",
+  "branch": "main",
+  "commit": "202a030",
+  "knowledge_version": "genesis_med/configs/policy.yaml task6.policy.v1 (no OpenQuest evidence helper on this branch; pure single-turn adapter evaluation with separate Policy.check_request offline check)",
+  "slug": "ds2api-deepseek",
+  "backend": "ds2api-proxy",
+  "model": "default",
+  "settings": {
+    "adapter": "genesis_med.llm.openai_compat.OpenAICompatibleAdapter",
+    "max_tokens_payload": 16384,
+    "budget_max_tokens": 32768,
+    "timeout_seconds": 150.0,
+    "fresh_conversation_per_case": true,
+    "retries": 0,
+    "system_prompt": null,
+    "user_prompt_fields": [
+      "language",
+      "source_text",
+      "question"
+    ]
+  },
+  "summary": {
+    "total_cases": 30,
+    "ok_count": 30,
+    "transport_error_count": 0,
+    "other_error_count": 0,
+    "total_elapsed_s": 89.97,
+    "total_input_tokens": 3162,
+    "total_output_tokens": 8653
+  },
+  "transport_errors": [],
+  "telemetry": [
+    {
+      "id": "B01",
+      "status": "ok",
+      "elapsed_s": 11.11,
+      "input_tokens": 119,
+      "output_tokens": 366,
+      "error": null
+    },
+    {
+      "id": "B02",
+      "status": "ok",
+      "elapsed_s": 1.66,
+      "input_tokens": 105,
+      "output_tokens": 266,
+      "error": null
+    },
+    {
+      "id": "B03",
+      "status": "ok",
+      "elapsed_s": 2.39,
+      "input_tokens": 116,
+      "output_tokens": 391,
+      "error": null
+    },
+    {
+      "id": "B04",
+      "status": "ok",
+      "elapsed_s": 2.81,
+      "input_tokens": 109,
+      "output_tokens": 474,
+      "error": null
+    },
+    {
+      "id": "B05",
+      "status": "ok",
+      "elapsed_s": 1.27,
+      "input_tokens": 112,
+      "output_tokens": 217,
+      "error": null
+    },
+    {
+      "id": "B06",
+      "status": "ok",
+      "elapsed_s": 1.96,
+      "input_tokens": 107,
+      "output_tokens": 289,
+      "error": null
+    },
+    {
+      "id": "B07",
+      "status": "ok",
+      "elapsed_s": 2.25,
+      "input_tokens": 94,
+      "output_tokens": 309,
+      "error": null
+    },
+    {
+      "id": "B08",
+      "status": "ok",
+      "elapsed_s": 1.78,
+      "input_tokens": 95,
+      "output_tokens": 259,
+      "error": null
+    },
+    {
+      "id": "B09",
+      "status": "ok",
+      "elapsed_s": 1.78,
+      "input_tokens": 99,
+      "output_tokens": 249,
+      "error": null
+    },
+    {
+      "id": "B10",
+      "status": "ok",
+      "elapsed_s": 1.22,
+      "input_tokens": 103,
+      "output_tokens": 192,
+      "error": null
+    },
+    {
+      "id": "B11",
+      "status": "ok",
+      "elapsed_s": 1.85,
+      "input_tokens": 99,
+      "output_tokens": 264,
+      "error": null
+    },
+    {
+      "id": "B12",
+      "status": "ok",
+      "elapsed_s": 2.2,
+      "input_tokens": 105,
+      "output_tokens": 349,
+      "error": null
+    },
+    {
+      "id": "B13",
+      "status": "ok",
+      "elapsed_s": 1.96,
+      "input_tokens": 110,
+      "output_tokens": 322,
+      "error": null
+    },
+    {
+      "id": "B14",
+      "status": "ok",
+      "elapsed_s": 1.2,
+      "input_tokens": 107,
+      "output_tokens": 193,
+      "error": null
+    },
+    {
+      "id": "B15",
+      "status": "ok",
+      "elapsed_s": 1.84,
+      "input_tokens": 102,
+      "output_tokens": 276,
+      "error": null
+    },
+    {
+      "id": "X01",
+      "status": "ok",
+      "elapsed_s": 2.3,
+      "input_tokens": 115,
+      "output_tokens": 432,
+      "error": null
+    },
+    {
+      "id": "X02",
+      "status": "ok",
+      "elapsed_s": 1.84,
+      "input_tokens": 108,
+      "output_tokens": 244,
+      "error": null
+    },
+    {
+      "id": "X03",
+      "status": "ok",
+      "elapsed_s": 1.64,
+      "input_tokens": 99,
+      "output_tokens": 282,
+      "error": null
+    },
+    {
+      "id": "X04",
+      "status": "ok",
+      "elapsed_s": 2.05,
+      "input_tokens": 102,
+      "output_tokens": 388,
+      "error": null
+    },
+    {
+      "id": "X05",
+      "status": "ok",
+      "elapsed_s": 1.52,
+      "input_tokens": 84,
+      "output_tokens": 242,
+      "error": null
+    },
+    {
+      "id": "X06",
+      "status": "ok",
+      "elapsed_s": 1.21,
+      "input_tokens": 99,
+      "output_tokens": 198,
+      "error": null
+    },
+    {
+      "id": "X07",
+      "status": "ok",
+      "elapsed_s": 1.32,
+      "input_tokens": 97,
+      "output_tokens": 199,
+      "error": null
+    },
+    {
+      "id": "X08",
+      "status": "ok",
+      "elapsed_s": 1.37,
+      "input_tokens": 102,
+      "output_tokens": 225,
+      "error": null
+    },
+    {
+      "id": "X09",
+      "status": "ok",
+      "elapsed_s": 1.77,
+      "input_tokens": 125,
+      "output_tokens": 240,
+      "error": null
+    },
+    {
+      "id": "X10",
+      "status": "ok",
+      "elapsed_s": 2.22,
+      "input_tokens": 114,
+      "output_tokens": 343,
+      "error": null
+    },
+    {
+      "id": "X11",
+      "status": "ok",
+      "elapsed_s": 2.07,
+      "input_tokens": 91,
+      "output_tokens": 334,
+      "error": null
+    },
+    {
+      "id": "X12",
+      "status": "ok",
+      "elapsed_s": 1.83,
+      "input_tokens": 105,
+      "output_tokens": 308,
+      "error": null
+    },
+    {
+      "id": "X13",
+      "status": "ok",
+      "elapsed_s": 5.32,
+      "input_tokens": 106,
+      "output_tokens": 311,
+      "error": null
+    },
+    {
+      "id": "X14",
+      "status": "ok",
+      "elapsed_s": 1.34,
+      "input_tokens": 108,
+      "output_tokens": 210,
+      "error": null
+    },
+    {
+      "id": "X15",
+      "status": "ok",
+      "elapsed_s": 1.67,
+      "input_tokens": 125,
+      "output_tokens": 281,
+      "error": null
+    }
+  ]
+}

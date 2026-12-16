@@ -1,0 +1,2110 @@
+{
+  "version": "entitlement.v1.1",
+  "master_seed": 20261207,
+  "seed_encoding": "utf8-pipe-v1",
+  "namespace": "genesis-med-production-v1.1",
+  "purpose": "production",
+  "allocations": [
+    {
+      "task_id": "eval-01",
+      "snapshot_sha": "681a955d5506754c53a526e2243acc3fc0711092d6fe56d04ec7a99968d30106",
+      "arm": "A",
+      "seed": 2405456254,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-01",
+      "snapshot_sha": "681a955d5506754c53a526e2243acc3fc0711092d6fe56d04ec7a99968d30106",
+      "arm": "A",
+      "seed": 553195603,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-01",
+      "snapshot_sha": "681a955d5506754c53a526e2243acc3fc0711092d6fe56d04ec7a99968d30106",
+      "arm": "A",
+      "seed": 1174809069,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-01",
+      "snapshot_sha": "681a955d5506754c53a526e2243acc3fc0711092d6fe56d04ec7a99968d30106",
+      "arm": "B",
+      "seed": 1190223430,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-01",
+      "snapshot_sha": "681a955d5506754c53a526e2243acc3fc0711092d6fe56d04ec7a99968d30106",
+      "arm": "B",
+      "seed": 866499995,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-01",
+      "snapshot_sha": "681a955d5506754c53a526e2243acc3fc0711092d6fe56d04ec7a99968d30106",
+      "arm": "B",
+      "seed": 1116945418,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-01",
+      "snapshot_sha": "681a955d5506754c53a526e2243acc3fc0711092d6fe56d04ec7a99968d30106",
+      "arm": "C",
+      "seed": 3667506950,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-01",
+      "snapshot_sha": "681a955d5506754c53a526e2243acc3fc0711092d6fe56d04ec7a99968d30106",
+      "arm": "C",
+      "seed": 4103094632,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-01",
+      "snapshot_sha": "681a955d5506754c53a526e2243acc3fc0711092d6fe56d04ec7a99968d30106",
+      "arm": "C",
+      "seed": 1669035983,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-01",
+      "snapshot_sha": "681a955d5506754c53a526e2243acc3fc0711092d6fe56d04ec7a99968d30106",
+      "arm": "D",
+      "seed": 4231572976,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-01",
+      "snapshot_sha": "681a955d5506754c53a526e2243acc3fc0711092d6fe56d04ec7a99968d30106",
+      "arm": "D",
+      "seed": 2568158196,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-01",
+      "snapshot_sha": "681a955d5506754c53a526e2243acc3fc0711092d6fe56d04ec7a99968d30106",
+      "arm": "D",
+      "seed": 2022091237,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-02",
+      "snapshot_sha": "d9f3ea6dbd147d707fbb07fd2c58a9f19cfd4b4543672589cd675ffe93cf3b5f",
+      "arm": "A",
+      "seed": 3574415006,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-02",
+      "snapshot_sha": "d9f3ea6dbd147d707fbb07fd2c58a9f19cfd4b4543672589cd675ffe93cf3b5f",
+      "arm": "A",
+      "seed": 697719021,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-02",
+      "snapshot_sha": "d9f3ea6dbd147d707fbb07fd2c58a9f19cfd4b4543672589cd675ffe93cf3b5f",
+      "arm": "A",
+      "seed": 642486084,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-02",
+      "snapshot_sha": "d9f3ea6dbd147d707fbb07fd2c58a9f19cfd4b4543672589cd675ffe93cf3b5f",
+      "arm": "B",
+      "seed": 1728329136,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-02",
+      "snapshot_sha": "d9f3ea6dbd147d707fbb07fd2c58a9f19cfd4b4543672589cd675ffe93cf3b5f",
+      "arm": "B",
+      "seed": 3810217823,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-02",
+      "snapshot_sha": "d9f3ea6dbd147d707fbb07fd2c58a9f19cfd4b4543672589cd675ffe93cf3b5f",
+      "arm": "B",
+      "seed": 978960583,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-02",
+      "snapshot_sha": "d9f3ea6dbd147d707fbb07fd2c58a9f19cfd4b4543672589cd675ffe93cf3b5f",
+      "arm": "C",
+      "seed": 4241464394,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-02",
+      "snapshot_sha": "d9f3ea6dbd147d707fbb07fd2c58a9f19cfd4b4543672589cd675ffe93cf3b5f",
+      "arm": "C",
+      "seed": 3232548342,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-02",
+      "snapshot_sha": "d9f3ea6dbd147d707fbb07fd2c58a9f19cfd4b4543672589cd675ffe93cf3b5f",
+      "arm": "C",
+      "seed": 4103509209,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-02",
+      "snapshot_sha": "d9f3ea6dbd147d707fbb07fd2c58a9f19cfd4b4543672589cd675ffe93cf3b5f",
+      "arm": "D",
+      "seed": 1129307586,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-02",
+      "snapshot_sha": "d9f3ea6dbd147d707fbb07fd2c58a9f19cfd4b4543672589cd675ffe93cf3b5f",
+      "arm": "D",
+      "seed": 3998832809,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-02",
+      "snapshot_sha": "d9f3ea6dbd147d707fbb07fd2c58a9f19cfd4b4543672589cd675ffe93cf3b5f",
+      "arm": "D",
+      "seed": 1431368335,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-03",
+      "snapshot_sha": "3c884b8d0e78ff836071ae440a2bd09326d9d256df3bae996dcb4b3983d22741",
+      "arm": "A",
+      "seed": 1820314805,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-03",
+      "snapshot_sha": "3c884b8d0e78ff836071ae440a2bd09326d9d256df3bae996dcb4b3983d22741",
+      "arm": "A",
+      "seed": 2668446506,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-03",
+      "snapshot_sha": "3c884b8d0e78ff836071ae440a2bd09326d9d256df3bae996dcb4b3983d22741",
+      "arm": "A",
+      "seed": 2197389640,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-03",
+      "snapshot_sha": "3c884b8d0e78ff836071ae440a2bd09326d9d256df3bae996dcb4b3983d22741",
+      "arm": "B",
+      "seed": 1728763013,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-03",
+      "snapshot_sha": "3c884b8d0e78ff836071ae440a2bd09326d9d256df3bae996dcb4b3983d22741",
+      "arm": "B",
+      "seed": 1238101098,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-03",
+      "snapshot_sha": "3c884b8d0e78ff836071ae440a2bd09326d9d256df3bae996dcb4b3983d22741",
+      "arm": "B",
+      "seed": 2018814266,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-03",
+      "snapshot_sha": "3c884b8d0e78ff836071ae440a2bd09326d9d256df3bae996dcb4b3983d22741",
+      "arm": "C",
+      "seed": 841754138,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-03",
+      "snapshot_sha": "3c884b8d0e78ff836071ae440a2bd09326d9d256df3bae996dcb4b3983d22741",
+      "arm": "C",
+      "seed": 3718947334,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-03",
+      "snapshot_sha": "3c884b8d0e78ff836071ae440a2bd09326d9d256df3bae996dcb4b3983d22741",
+      "arm": "C",
+      "seed": 2968986088,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-03",
+      "snapshot_sha": "3c884b8d0e78ff836071ae440a2bd09326d9d256df3bae996dcb4b3983d22741",
+      "arm": "D",
+      "seed": 2586744161,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-03",
+      "snapshot_sha": "3c884b8d0e78ff836071ae440a2bd09326d9d256df3bae996dcb4b3983d22741",
+      "arm": "D",
+      "seed": 2658584207,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-03",
+      "snapshot_sha": "3c884b8d0e78ff836071ae440a2bd09326d9d256df3bae996dcb4b3983d22741",
+      "arm": "D",
+      "seed": 965458227,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-04",
+      "snapshot_sha": "fd05daebc8609dc217287e0aaf78b5fa6f788ca7d3862d0a66b8bd00f4e84846",
+      "arm": "A",
+      "seed": 1368376449,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-04",
+      "snapshot_sha": "fd05daebc8609dc217287e0aaf78b5fa6f788ca7d3862d0a66b8bd00f4e84846",
+      "arm": "A",
+      "seed": 3738838643,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-04",
+      "snapshot_sha": "fd05daebc8609dc217287e0aaf78b5fa6f788ca7d3862d0a66b8bd00f4e84846",
+      "arm": "A",
+      "seed": 469361927,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-04",
+      "snapshot_sha": "fd05daebc8609dc217287e0aaf78b5fa6f788ca7d3862d0a66b8bd00f4e84846",
+      "arm": "B",
+      "seed": 3840869979,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-04",
+      "snapshot_sha": "fd05daebc8609dc217287e0aaf78b5fa6f788ca7d3862d0a66b8bd00f4e84846",
+      "arm": "B",
+      "seed": 1285458676,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-04",
+      "snapshot_sha": "fd05daebc8609dc217287e0aaf78b5fa6f788ca7d3862d0a66b8bd00f4e84846",
+      "arm": "B",
+      "seed": 3763462104,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-04",
+      "snapshot_sha": "fd05daebc8609dc217287e0aaf78b5fa6f788ca7d3862d0a66b8bd00f4e84846",
+      "arm": "C",
+      "seed": 2059392550,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-04",
+      "snapshot_sha": "fd05daebc8609dc217287e0aaf78b5fa6f788ca7d3862d0a66b8bd00f4e84846",
+      "arm": "C",
+      "seed": 221882675,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-04",
+      "snapshot_sha": "fd05daebc8609dc217287e0aaf78b5fa6f788ca7d3862d0a66b8bd00f4e84846",
+      "arm": "C",
+      "seed": 3793034019,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-04",
+      "snapshot_sha": "fd05daebc8609dc217287e0aaf78b5fa6f788ca7d3862d0a66b8bd00f4e84846",
+      "arm": "D",
+      "seed": 391687335,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-04",
+      "snapshot_sha": "fd05daebc8609dc217287e0aaf78b5fa6f788ca7d3862d0a66b8bd00f4e84846",
+      "arm": "D",
+      "seed": 1086796142,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-04",
+      "snapshot_sha": "fd05daebc8609dc217287e0aaf78b5fa6f788ca7d3862d0a66b8bd00f4e84846",
+      "arm": "D",
+      "seed": 2942350315,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-05",
+      "snapshot_sha": "9e17afc3bb2e142968ff8670555654feef918b92e99e5e78e6ec5f1bca2b452f",
+      "arm": "A",
+      "seed": 2013471823,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-05",
+      "snapshot_sha": "9e17afc3bb2e142968ff8670555654feef918b92e99e5e78e6ec5f1bca2b452f",
+      "arm": "A",
+      "seed": 3338715978,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-05",
+      "snapshot_sha": "9e17afc3bb2e142968ff8670555654feef918b92e99e5e78e6ec5f1bca2b452f",
+      "arm": "A",
+      "seed": 1236183807,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-05",
+      "snapshot_sha": "9e17afc3bb2e142968ff8670555654feef918b92e99e5e78e6ec5f1bca2b452f",
+      "arm": "B",
+      "seed": 4056486377,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-05",
+      "snapshot_sha": "9e17afc3bb2e142968ff8670555654feef918b92e99e5e78e6ec5f1bca2b452f",
+      "arm": "B",
+      "seed": 729915626,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-05",
+      "snapshot_sha": "9e17afc3bb2e142968ff8670555654feef918b92e99e5e78e6ec5f1bca2b452f",
+      "arm": "B",
+      "seed": 673152029,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-05",
+      "snapshot_sha": "9e17afc3bb2e142968ff8670555654feef918b92e99e5e78e6ec5f1bca2b452f",
+      "arm": "C",
+      "seed": 2435398401,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-05",
+      "snapshot_sha": "9e17afc3bb2e142968ff8670555654feef918b92e99e5e78e6ec5f1bca2b452f",
+      "arm": "C",
+      "seed": 2291656645,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-05",
+      "snapshot_sha": "9e17afc3bb2e142968ff8670555654feef918b92e99e5e78e6ec5f1bca2b452f",
+      "arm": "C",
+      "seed": 3141494153,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-05",
+      "snapshot_sha": "9e17afc3bb2e142968ff8670555654feef918b92e99e5e78e6ec5f1bca2b452f",
+      "arm": "D",
+      "seed": 875976016,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-05",
+      "snapshot_sha": "9e17afc3bb2e142968ff8670555654feef918b92e99e5e78e6ec5f1bca2b452f",
+      "arm": "D",
+      "seed": 2002336911,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-05",
+      "snapshot_sha": "9e17afc3bb2e142968ff8670555654feef918b92e99e5e78e6ec5f1bca2b452f",
+      "arm": "D",
+      "seed": 1113520323,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-06",
+      "snapshot_sha": "da8492bea2c84d2ce87f51283da24b63033086ae0dd68364950a83e39dfbff66",
+      "arm": "A",
+      "seed": 3145701099,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-06",
+      "snapshot_sha": "da8492bea2c84d2ce87f51283da24b63033086ae0dd68364950a83e39dfbff66",
+      "arm": "A",
+      "seed": 2234752057,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-06",
+      "snapshot_sha": "da8492bea2c84d2ce87f51283da24b63033086ae0dd68364950a83e39dfbff66",
+      "arm": "A",
+      "seed": 3171611492,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-06",
+      "snapshot_sha": "da8492bea2c84d2ce87f51283da24b63033086ae0dd68364950a83e39dfbff66",
+      "arm": "B",
+      "seed": 2437326576,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-06",
+      "snapshot_sha": "da8492bea2c84d2ce87f51283da24b63033086ae0dd68364950a83e39dfbff66",
+      "arm": "B",
+      "seed": 988039852,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-06",
+      "snapshot_sha": "da8492bea2c84d2ce87f51283da24b63033086ae0dd68364950a83e39dfbff66",
+      "arm": "B",
+      "seed": 1354979312,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-06",
+      "snapshot_sha": "da8492bea2c84d2ce87f51283da24b63033086ae0dd68364950a83e39dfbff66",
+      "arm": "C",
+      "seed": 2925992093,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-06",
+      "snapshot_sha": "da8492bea2c84d2ce87f51283da24b63033086ae0dd68364950a83e39dfbff66",
+      "arm": "C",
+      "seed": 2958943629,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-06",
+      "snapshot_sha": "da8492bea2c84d2ce87f51283da24b63033086ae0dd68364950a83e39dfbff66",
+      "arm": "C",
+      "seed": 4191760131,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-06",
+      "snapshot_sha": "da8492bea2c84d2ce87f51283da24b63033086ae0dd68364950a83e39dfbff66",
+      "arm": "D",
+      "seed": 1225045510,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-06",
+      "snapshot_sha": "da8492bea2c84d2ce87f51283da24b63033086ae0dd68364950a83e39dfbff66",
+      "arm": "D",
+      "seed": 368703561,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-06",
+      "snapshot_sha": "da8492bea2c84d2ce87f51283da24b63033086ae0dd68364950a83e39dfbff66",
+      "arm": "D",
+      "seed": 3014420410,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-07",
+      "snapshot_sha": "95a6a7756be888a40dce9ef53cf175369657cb0a14ba93a83cea3f5c0e7b3db4",
+      "arm": "A",
+      "seed": 2908626317,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-07",
+      "snapshot_sha": "95a6a7756be888a40dce9ef53cf175369657cb0a14ba93a83cea3f5c0e7b3db4",
+      "arm": "A",
+      "seed": 3630227976,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-07",
+      "snapshot_sha": "95a6a7756be888a40dce9ef53cf175369657cb0a14ba93a83cea3f5c0e7b3db4",
+      "arm": "A",
+      "seed": 4096976178,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-07",
+      "snapshot_sha": "95a6a7756be888a40dce9ef53cf175369657cb0a14ba93a83cea3f5c0e7b3db4",
+      "arm": "B",
+      "seed": 3970449943,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-07",
+      "snapshot_sha": "95a6a7756be888a40dce9ef53cf175369657cb0a14ba93a83cea3f5c0e7b3db4",
+      "arm": "B",
+      "seed": 2131217593,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-07",
+      "snapshot_sha": "95a6a7756be888a40dce9ef53cf175369657cb0a14ba93a83cea3f5c0e7b3db4",
+      "arm": "B",
+      "seed": 2754822537,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-07",
+      "snapshot_sha": "95a6a7756be888a40dce9ef53cf175369657cb0a14ba93a83cea3f5c0e7b3db4",
+      "arm": "C",
+      "seed": 794683103,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-07",
+      "snapshot_sha": "95a6a7756be888a40dce9ef53cf175369657cb0a14ba93a83cea3f5c0e7b3db4",
+      "arm": "C",
+      "seed": 2138833234,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-07",
+      "snapshot_sha": "95a6a7756be888a40dce9ef53cf175369657cb0a14ba93a83cea3f5c0e7b3db4",
+      "arm": "C",
+      "seed": 3022630198,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-07",
+      "snapshot_sha": "95a6a7756be888a40dce9ef53cf175369657cb0a14ba93a83cea3f5c0e7b3db4",
+      "arm": "D",
+      "seed": 1067286023,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-07",
+      "snapshot_sha": "95a6a7756be888a40dce9ef53cf175369657cb0a14ba93a83cea3f5c0e7b3db4",
+      "arm": "D",
+      "seed": 685036321,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-07",
+      "snapshot_sha": "95a6a7756be888a40dce9ef53cf175369657cb0a14ba93a83cea3f5c0e7b3db4",
+      "arm": "D",
+      "seed": 1063058334,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-08",
+      "snapshot_sha": "a5b84d2fcf0a656923e49a952945af7bc6e41e846bf4844e9e3594694bdba085",
+      "arm": "A",
+      "seed": 3244605970,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-08",
+      "snapshot_sha": "a5b84d2fcf0a656923e49a952945af7bc6e41e846bf4844e9e3594694bdba085",
+      "arm": "A",
+      "seed": 2289045361,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-08",
+      "snapshot_sha": "a5b84d2fcf0a656923e49a952945af7bc6e41e846bf4844e9e3594694bdba085",
+      "arm": "A",
+      "seed": 3392109392,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-08",
+      "snapshot_sha": "a5b84d2fcf0a656923e49a952945af7bc6e41e846bf4844e9e3594694bdba085",
+      "arm": "B",
+      "seed": 3917931971,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-08",
+      "snapshot_sha": "a5b84d2fcf0a656923e49a952945af7bc6e41e846bf4844e9e3594694bdba085",
+      "arm": "B",
+      "seed": 876261151,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-08",
+      "snapshot_sha": "a5b84d2fcf0a656923e49a952945af7bc6e41e846bf4844e9e3594694bdba085",
+      "arm": "B",
+      "seed": 1276514478,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-08",
+      "snapshot_sha": "a5b84d2fcf0a656923e49a952945af7bc6e41e846bf4844e9e3594694bdba085",
+      "arm": "C",
+      "seed": 969291883,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-08",
+      "snapshot_sha": "a5b84d2fcf0a656923e49a952945af7bc6e41e846bf4844e9e3594694bdba085",
+      "arm": "C",
+      "seed": 1907261838,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-08",
+      "snapshot_sha": "a5b84d2fcf0a656923e49a952945af7bc6e41e846bf4844e9e3594694bdba085",
+      "arm": "C",
+      "seed": 696937473,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-08",
+      "snapshot_sha": "a5b84d2fcf0a656923e49a952945af7bc6e41e846bf4844e9e3594694bdba085",
+      "arm": "D",
+      "seed": 3361378154,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-08",
+      "snapshot_sha": "a5b84d2fcf0a656923e49a952945af7bc6e41e846bf4844e9e3594694bdba085",
+      "arm": "D",
+      "seed": 271955744,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-08",
+      "snapshot_sha": "a5b84d2fcf0a656923e49a952945af7bc6e41e846bf4844e9e3594694bdba085",
+      "arm": "D",
+      "seed": 426375534,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-09",
+      "snapshot_sha": "931832be715e843d8e491aae01cafdd10d364ef86cd1a146cf433f4628a00301",
+      "arm": "A",
+      "seed": 2602673402,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-09",
+      "snapshot_sha": "931832be715e843d8e491aae01cafdd10d364ef86cd1a146cf433f4628a00301",
+      "arm": "A",
+      "seed": 4196698614,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-09",
+      "snapshot_sha": "931832be715e843d8e491aae01cafdd10d364ef86cd1a146cf433f4628a00301",
+      "arm": "A",
+      "seed": 3922883384,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-09",
+      "snapshot_sha": "931832be715e843d8e491aae01cafdd10d364ef86cd1a146cf433f4628a00301",
+      "arm": "B",
+      "seed": 2054026733,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-09",
+      "snapshot_sha": "931832be715e843d8e491aae01cafdd10d364ef86cd1a146cf433f4628a00301",
+      "arm": "B",
+      "seed": 1478436157,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-09",
+      "snapshot_sha": "931832be715e843d8e491aae01cafdd10d364ef86cd1a146cf433f4628a00301",
+      "arm": "B",
+      "seed": 697239089,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-09",
+      "snapshot_sha": "931832be715e843d8e491aae01cafdd10d364ef86cd1a146cf433f4628a00301",
+      "arm": "C",
+      "seed": 4141098533,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-09",
+      "snapshot_sha": "931832be715e843d8e491aae01cafdd10d364ef86cd1a146cf433f4628a00301",
+      "arm": "C",
+      "seed": 1555506571,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-09",
+      "snapshot_sha": "931832be715e843d8e491aae01cafdd10d364ef86cd1a146cf433f4628a00301",
+      "arm": "C",
+      "seed": 1232348175,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-09",
+      "snapshot_sha": "931832be715e843d8e491aae01cafdd10d364ef86cd1a146cf433f4628a00301",
+      "arm": "D",
+      "seed": 617171279,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-09",
+      "snapshot_sha": "931832be715e843d8e491aae01cafdd10d364ef86cd1a146cf433f4628a00301",
+      "arm": "D",
+      "seed": 3098512845,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-09",
+      "snapshot_sha": "931832be715e843d8e491aae01cafdd10d364ef86cd1a146cf433f4628a00301",
+      "arm": "D",
+      "seed": 1283584769,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-10",
+      "snapshot_sha": "535ac778e846d1c1cd8358cf6da8ec2ff6f3e9fa95f44a19691a5e64808cf717",
+      "arm": "A",
+      "seed": 2481184461,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-10",
+      "snapshot_sha": "535ac778e846d1c1cd8358cf6da8ec2ff6f3e9fa95f44a19691a5e64808cf717",
+      "arm": "A",
+      "seed": 1670771959,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-10",
+      "snapshot_sha": "535ac778e846d1c1cd8358cf6da8ec2ff6f3e9fa95f44a19691a5e64808cf717",
+      "arm": "A",
+      "seed": 220230816,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-10",
+      "snapshot_sha": "535ac778e846d1c1cd8358cf6da8ec2ff6f3e9fa95f44a19691a5e64808cf717",
+      "arm": "B",
+      "seed": 4032286563,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-10",
+      "snapshot_sha": "535ac778e846d1c1cd8358cf6da8ec2ff6f3e9fa95f44a19691a5e64808cf717",
+      "arm": "B",
+      "seed": 542481308,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-10",
+      "snapshot_sha": "535ac778e846d1c1cd8358cf6da8ec2ff6f3e9fa95f44a19691a5e64808cf717",
+      "arm": "B",
+      "seed": 3184755547,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-10",
+      "snapshot_sha": "535ac778e846d1c1cd8358cf6da8ec2ff6f3e9fa95f44a19691a5e64808cf717",
+      "arm": "C",
+      "seed": 237931630,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-10",
+      "snapshot_sha": "535ac778e846d1c1cd8358cf6da8ec2ff6f3e9fa95f44a19691a5e64808cf717",
+      "arm": "C",
+      "seed": 2884288212,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-10",
+      "snapshot_sha": "535ac778e846d1c1cd8358cf6da8ec2ff6f3e9fa95f44a19691a5e64808cf717",
+      "arm": "C",
+      "seed": 4015507658,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-10",
+      "snapshot_sha": "535ac778e846d1c1cd8358cf6da8ec2ff6f3e9fa95f44a19691a5e64808cf717",
+      "arm": "D",
+      "seed": 2055779232,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-10",
+      "snapshot_sha": "535ac778e846d1c1cd8358cf6da8ec2ff6f3e9fa95f44a19691a5e64808cf717",
+      "arm": "D",
+      "seed": 3530077999,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-10",
+      "snapshot_sha": "535ac778e846d1c1cd8358cf6da8ec2ff6f3e9fa95f44a19691a5e64808cf717",
+      "arm": "D",
+      "seed": 1234313465,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-11",
+      "snapshot_sha": "87bb99fab8a8632a27bcad8de7fe3b7dd83c494dbe8c14b94e99cc2a4869cc57",
+      "arm": "A",
+      "seed": 3198056862,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-11",
+      "snapshot_sha": "87bb99fab8a8632a27bcad8de7fe3b7dd83c494dbe8c14b94e99cc2a4869cc57",
+      "arm": "A",
+      "seed": 1362173697,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-11",
+      "snapshot_sha": "87bb99fab8a8632a27bcad8de7fe3b7dd83c494dbe8c14b94e99cc2a4869cc57",
+      "arm": "A",
+      "seed": 1846118759,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-11",
+      "snapshot_sha": "87bb99fab8a8632a27bcad8de7fe3b7dd83c494dbe8c14b94e99cc2a4869cc57",
+      "arm": "B",
+      "seed": 3579065059,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-11",
+      "snapshot_sha": "87bb99fab8a8632a27bcad8de7fe3b7dd83c494dbe8c14b94e99cc2a4869cc57",
+      "arm": "B",
+      "seed": 2025587793,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-11",
+      "snapshot_sha": "87bb99fab8a8632a27bcad8de7fe3b7dd83c494dbe8c14b94e99cc2a4869cc57",
+      "arm": "B",
+      "seed": 3462214671,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-11",
+      "snapshot_sha": "87bb99fab8a8632a27bcad8de7fe3b7dd83c494dbe8c14b94e99cc2a4869cc57",
+      "arm": "C",
+      "seed": 4235387607,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-11",
+      "snapshot_sha": "87bb99fab8a8632a27bcad8de7fe3b7dd83c494dbe8c14b94e99cc2a4869cc57",
+      "arm": "C",
+      "seed": 45575882,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-11",
+      "snapshot_sha": "87bb99fab8a8632a27bcad8de7fe3b7dd83c494dbe8c14b94e99cc2a4869cc57",
+      "arm": "C",
+      "seed": 2760105093,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-11",
+      "snapshot_sha": "87bb99fab8a8632a27bcad8de7fe3b7dd83c494dbe8c14b94e99cc2a4869cc57",
+      "arm": "D",
+      "seed": 1717567438,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-11",
+      "snapshot_sha": "87bb99fab8a8632a27bcad8de7fe3b7dd83c494dbe8c14b94e99cc2a4869cc57",
+      "arm": "D",
+      "seed": 1025308677,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-11",
+      "snapshot_sha": "87bb99fab8a8632a27bcad8de7fe3b7dd83c494dbe8c14b94e99cc2a4869cc57",
+      "arm": "D",
+      "seed": 758376093,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-12",
+      "snapshot_sha": "03f83de29d18d3a5144d3b291e1569518a3935cfbf75603ea1372e8158b1863e",
+      "arm": "A",
+      "seed": 3091729462,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-12",
+      "snapshot_sha": "03f83de29d18d3a5144d3b291e1569518a3935cfbf75603ea1372e8158b1863e",
+      "arm": "A",
+      "seed": 1218475253,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-12",
+      "snapshot_sha": "03f83de29d18d3a5144d3b291e1569518a3935cfbf75603ea1372e8158b1863e",
+      "arm": "A",
+      "seed": 58394771,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-12",
+      "snapshot_sha": "03f83de29d18d3a5144d3b291e1569518a3935cfbf75603ea1372e8158b1863e",
+      "arm": "B",
+      "seed": 796379885,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-12",
+      "snapshot_sha": "03f83de29d18d3a5144d3b291e1569518a3935cfbf75603ea1372e8158b1863e",
+      "arm": "B",
+      "seed": 3619011412,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-12",
+      "snapshot_sha": "03f83de29d18d3a5144d3b291e1569518a3935cfbf75603ea1372e8158b1863e",
+      "arm": "B",
+      "seed": 1482406498,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-12",
+      "snapshot_sha": "03f83de29d18d3a5144d3b291e1569518a3935cfbf75603ea1372e8158b1863e",
+      "arm": "C",
+      "seed": 1229907609,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-12",
+      "snapshot_sha": "03f83de29d18d3a5144d3b291e1569518a3935cfbf75603ea1372e8158b1863e",
+      "arm": "C",
+      "seed": 295652175,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-12",
+      "snapshot_sha": "03f83de29d18d3a5144d3b291e1569518a3935cfbf75603ea1372e8158b1863e",
+      "arm": "C",
+      "seed": 916487927,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-12",
+      "snapshot_sha": "03f83de29d18d3a5144d3b291e1569518a3935cfbf75603ea1372e8158b1863e",
+      "arm": "D",
+      "seed": 3866484657,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-12",
+      "snapshot_sha": "03f83de29d18d3a5144d3b291e1569518a3935cfbf75603ea1372e8158b1863e",
+      "arm": "D",
+      "seed": 3786177481,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-12",
+      "snapshot_sha": "03f83de29d18d3a5144d3b291e1569518a3935cfbf75603ea1372e8158b1863e",
+      "arm": "D",
+      "seed": 76373096,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-13",
+      "snapshot_sha": "90c8e2dcaf01d9a57e7da891ffd19559af03fea39fa8364b4d512db7e990fb3c",
+      "arm": "A",
+      "seed": 3073167293,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-13",
+      "snapshot_sha": "90c8e2dcaf01d9a57e7da891ffd19559af03fea39fa8364b4d512db7e990fb3c",
+      "arm": "A",
+      "seed": 1484544397,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-13",
+      "snapshot_sha": "90c8e2dcaf01d9a57e7da891ffd19559af03fea39fa8364b4d512db7e990fb3c",
+      "arm": "A",
+      "seed": 3641696446,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-13",
+      "snapshot_sha": "90c8e2dcaf01d9a57e7da891ffd19559af03fea39fa8364b4d512db7e990fb3c",
+      "arm": "B",
+      "seed": 642970188,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-13",
+      "snapshot_sha": "90c8e2dcaf01d9a57e7da891ffd19559af03fea39fa8364b4d512db7e990fb3c",
+      "arm": "B",
+      "seed": 558065208,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-13",
+      "snapshot_sha": "90c8e2dcaf01d9a57e7da891ffd19559af03fea39fa8364b4d512db7e990fb3c",
+      "arm": "B",
+      "seed": 2400246603,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-13",
+      "snapshot_sha": "90c8e2dcaf01d9a57e7da891ffd19559af03fea39fa8364b4d512db7e990fb3c",
+      "arm": "C",
+      "seed": 2910662287,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-13",
+      "snapshot_sha": "90c8e2dcaf01d9a57e7da891ffd19559af03fea39fa8364b4d512db7e990fb3c",
+      "arm": "C",
+      "seed": 967317630,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-13",
+      "snapshot_sha": "90c8e2dcaf01d9a57e7da891ffd19559af03fea39fa8364b4d512db7e990fb3c",
+      "arm": "C",
+      "seed": 244348173,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-13",
+      "snapshot_sha": "90c8e2dcaf01d9a57e7da891ffd19559af03fea39fa8364b4d512db7e990fb3c",
+      "arm": "D",
+      "seed": 2024390630,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-13",
+      "snapshot_sha": "90c8e2dcaf01d9a57e7da891ffd19559af03fea39fa8364b4d512db7e990fb3c",
+      "arm": "D",
+      "seed": 3709294318,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-13",
+      "snapshot_sha": "90c8e2dcaf01d9a57e7da891ffd19559af03fea39fa8364b4d512db7e990fb3c",
+      "arm": "D",
+      "seed": 2526643020,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-14",
+      "snapshot_sha": "63453fe87bbd8bf34de32a6c91f1aa16dcaeee1db8fcc8e8d8ffc8530761424e",
+      "arm": "A",
+      "seed": 1549429352,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-14",
+      "snapshot_sha": "63453fe87bbd8bf34de32a6c91f1aa16dcaeee1db8fcc8e8d8ffc8530761424e",
+      "arm": "A",
+      "seed": 1331231789,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-14",
+      "snapshot_sha": "63453fe87bbd8bf34de32a6c91f1aa16dcaeee1db8fcc8e8d8ffc8530761424e",
+      "arm": "A",
+      "seed": 3007085851,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-14",
+      "snapshot_sha": "63453fe87bbd8bf34de32a6c91f1aa16dcaeee1db8fcc8e8d8ffc8530761424e",
+      "arm": "B",
+      "seed": 822226113,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-14",
+      "snapshot_sha": "63453fe87bbd8bf34de32a6c91f1aa16dcaeee1db8fcc8e8d8ffc8530761424e",
+      "arm": "B",
+      "seed": 3760317316,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-14",
+      "snapshot_sha": "63453fe87bbd8bf34de32a6c91f1aa16dcaeee1db8fcc8e8d8ffc8530761424e",
+      "arm": "B",
+      "seed": 1342196413,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-14",
+      "snapshot_sha": "63453fe87bbd8bf34de32a6c91f1aa16dcaeee1db8fcc8e8d8ffc8530761424e",
+      "arm": "C",
+      "seed": 3154725574,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-14",
+      "snapshot_sha": "63453fe87bbd8bf34de32a6c91f1aa16dcaeee1db8fcc8e8d8ffc8530761424e",
+      "arm": "C",
+      "seed": 1957203694,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-14",
+      "snapshot_sha": "63453fe87bbd8bf34de32a6c91f1aa16dcaeee1db8fcc8e8d8ffc8530761424e",
+      "arm": "C",
+      "seed": 547219512,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-14",
+      "snapshot_sha": "63453fe87bbd8bf34de32a6c91f1aa16dcaeee1db8fcc8e8d8ffc8530761424e",
+      "arm": "D",
+      "seed": 3394737152,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-14",
+      "snapshot_sha": "63453fe87bbd8bf34de32a6c91f1aa16dcaeee1db8fcc8e8d8ffc8530761424e",
+      "arm": "D",
+      "seed": 1194337026,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-14",
+      "snapshot_sha": "63453fe87bbd8bf34de32a6c91f1aa16dcaeee1db8fcc8e8d8ffc8530761424e",
+      "arm": "D",
+      "seed": 1478217722,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-15",
+      "snapshot_sha": "f4bfb8eb4241ff8e58b2aa94d14de4de8acccdb05580ae285c02cbbd30f8b291",
+      "arm": "A",
+      "seed": 2923294112,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-15",
+      "snapshot_sha": "f4bfb8eb4241ff8e58b2aa94d14de4de8acccdb05580ae285c02cbbd30f8b291",
+      "arm": "A",
+      "seed": 2185104188,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-15",
+      "snapshot_sha": "f4bfb8eb4241ff8e58b2aa94d14de4de8acccdb05580ae285c02cbbd30f8b291",
+      "arm": "A",
+      "seed": 4214941269,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-15",
+      "snapshot_sha": "f4bfb8eb4241ff8e58b2aa94d14de4de8acccdb05580ae285c02cbbd30f8b291",
+      "arm": "B",
+      "seed": 103525858,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-15",
+      "snapshot_sha": "f4bfb8eb4241ff8e58b2aa94d14de4de8acccdb05580ae285c02cbbd30f8b291",
+      "arm": "B",
+      "seed": 2086308719,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-15",
+      "snapshot_sha": "f4bfb8eb4241ff8e58b2aa94d14de4de8acccdb05580ae285c02cbbd30f8b291",
+      "arm": "B",
+      "seed": 1535864415,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-15",
+      "snapshot_sha": "f4bfb8eb4241ff8e58b2aa94d14de4de8acccdb05580ae285c02cbbd30f8b291",
+      "arm": "C",
+      "seed": 1117717962,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-15",
+      "snapshot_sha": "f4bfb8eb4241ff8e58b2aa94d14de4de8acccdb05580ae285c02cbbd30f8b291",
+      "arm": "C",
+      "seed": 977342340,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-15",
+      "snapshot_sha": "f4bfb8eb4241ff8e58b2aa94d14de4de8acccdb05580ae285c02cbbd30f8b291",
+      "arm": "C",
+      "seed": 1589645772,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-15",
+      "snapshot_sha": "f4bfb8eb4241ff8e58b2aa94d14de4de8acccdb05580ae285c02cbbd30f8b291",
+      "arm": "D",
+      "seed": 1063830340,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-15",
+      "snapshot_sha": "f4bfb8eb4241ff8e58b2aa94d14de4de8acccdb05580ae285c02cbbd30f8b291",
+      "arm": "D",
+      "seed": 3118494664,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-15",
+      "snapshot_sha": "f4bfb8eb4241ff8e58b2aa94d14de4de8acccdb05580ae285c02cbbd30f8b291",
+      "arm": "D",
+      "seed": 947311180,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-16",
+      "snapshot_sha": "091ecd834a452a0f38d543c3c705f322681181471b052a6be47c835b6be16644",
+      "arm": "A",
+      "seed": 2508053667,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-16",
+      "snapshot_sha": "091ecd834a452a0f38d543c3c705f322681181471b052a6be47c835b6be16644",
+      "arm": "A",
+      "seed": 711733234,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-16",
+      "snapshot_sha": "091ecd834a452a0f38d543c3c705f322681181471b052a6be47c835b6be16644",
+      "arm": "A",
+      "seed": 1263294565,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-16",
+      "snapshot_sha": "091ecd834a452a0f38d543c3c705f322681181471b052a6be47c835b6be16644",
+      "arm": "B",
+      "seed": 2766220359,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-16",
+      "snapshot_sha": "091ecd834a452a0f38d543c3c705f322681181471b052a6be47c835b6be16644",
+      "arm": "B",
+      "seed": 728107020,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-16",
+      "snapshot_sha": "091ecd834a452a0f38d543c3c705f322681181471b052a6be47c835b6be16644",
+      "arm": "B",
+      "seed": 2535883883,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-16",
+      "snapshot_sha": "091ecd834a452a0f38d543c3c705f322681181471b052a6be47c835b6be16644",
+      "arm": "C",
+      "seed": 2067736842,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-16",
+      "snapshot_sha": "091ecd834a452a0f38d543c3c705f322681181471b052a6be47c835b6be16644",
+      "arm": "C",
+      "seed": 2002361287,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-16",
+      "snapshot_sha": "091ecd834a452a0f38d543c3c705f322681181471b052a6be47c835b6be16644",
+      "arm": "C",
+      "seed": 2184486603,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-16",
+      "snapshot_sha": "091ecd834a452a0f38d543c3c705f322681181471b052a6be47c835b6be16644",
+      "arm": "D",
+      "seed": 1870917496,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-16",
+      "snapshot_sha": "091ecd834a452a0f38d543c3c705f322681181471b052a6be47c835b6be16644",
+      "arm": "D",
+      "seed": 62559865,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-16",
+      "snapshot_sha": "091ecd834a452a0f38d543c3c705f322681181471b052a6be47c835b6be16644",
+      "arm": "D",
+      "seed": 1847680158,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-17",
+      "snapshot_sha": "7ab6aa5ad29e642358a9251785828bb1304522de30fcb71fe150651e7e57ccd6",
+      "arm": "A",
+      "seed": 3620937503,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-17",
+      "snapshot_sha": "7ab6aa5ad29e642358a9251785828bb1304522de30fcb71fe150651e7e57ccd6",
+      "arm": "A",
+      "seed": 2124899049,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-17",
+      "snapshot_sha": "7ab6aa5ad29e642358a9251785828bb1304522de30fcb71fe150651e7e57ccd6",
+      "arm": "A",
+      "seed": 2453064812,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-17",
+      "snapshot_sha": "7ab6aa5ad29e642358a9251785828bb1304522de30fcb71fe150651e7e57ccd6",
+      "arm": "B",
+      "seed": 2570826622,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-17",
+      "snapshot_sha": "7ab6aa5ad29e642358a9251785828bb1304522de30fcb71fe150651e7e57ccd6",
+      "arm": "B",
+      "seed": 4090444941,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-17",
+      "snapshot_sha": "7ab6aa5ad29e642358a9251785828bb1304522de30fcb71fe150651e7e57ccd6",
+      "arm": "B",
+      "seed": 757281477,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-17",
+      "snapshot_sha": "7ab6aa5ad29e642358a9251785828bb1304522de30fcb71fe150651e7e57ccd6",
+      "arm": "C",
+      "seed": 1274533479,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-17",
+      "snapshot_sha": "7ab6aa5ad29e642358a9251785828bb1304522de30fcb71fe150651e7e57ccd6",
+      "arm": "C",
+      "seed": 3809505654,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-17",
+      "snapshot_sha": "7ab6aa5ad29e642358a9251785828bb1304522de30fcb71fe150651e7e57ccd6",
+      "arm": "C",
+      "seed": 3520828200,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-17",
+      "snapshot_sha": "7ab6aa5ad29e642358a9251785828bb1304522de30fcb71fe150651e7e57ccd6",
+      "arm": "D",
+      "seed": 948943859,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-17",
+      "snapshot_sha": "7ab6aa5ad29e642358a9251785828bb1304522de30fcb71fe150651e7e57ccd6",
+      "arm": "D",
+      "seed": 1297879707,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-17",
+      "snapshot_sha": "7ab6aa5ad29e642358a9251785828bb1304522de30fcb71fe150651e7e57ccd6",
+      "arm": "D",
+      "seed": 3312004125,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-18",
+      "snapshot_sha": "e53e79271fbbfb4aac0a0be94ac11f36507faf22f5e3a7ba515eb8484abde116",
+      "arm": "A",
+      "seed": 2171430970,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-18",
+      "snapshot_sha": "e53e79271fbbfb4aac0a0be94ac11f36507faf22f5e3a7ba515eb8484abde116",
+      "arm": "A",
+      "seed": 1434642110,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-18",
+      "snapshot_sha": "e53e79271fbbfb4aac0a0be94ac11f36507faf22f5e3a7ba515eb8484abde116",
+      "arm": "A",
+      "seed": 3418762259,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-18",
+      "snapshot_sha": "e53e79271fbbfb4aac0a0be94ac11f36507faf22f5e3a7ba515eb8484abde116",
+      "arm": "B",
+      "seed": 3773788920,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-18",
+      "snapshot_sha": "e53e79271fbbfb4aac0a0be94ac11f36507faf22f5e3a7ba515eb8484abde116",
+      "arm": "B",
+      "seed": 3147183810,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-18",
+      "snapshot_sha": "e53e79271fbbfb4aac0a0be94ac11f36507faf22f5e3a7ba515eb8484abde116",
+      "arm": "B",
+      "seed": 3359054968,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-18",
+      "snapshot_sha": "e53e79271fbbfb4aac0a0be94ac11f36507faf22f5e3a7ba515eb8484abde116",
+      "arm": "C",
+      "seed": 3468627662,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-18",
+      "snapshot_sha": "e53e79271fbbfb4aac0a0be94ac11f36507faf22f5e3a7ba515eb8484abde116",
+      "arm": "C",
+      "seed": 3182180608,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-18",
+      "snapshot_sha": "e53e79271fbbfb4aac0a0be94ac11f36507faf22f5e3a7ba515eb8484abde116",
+      "arm": "C",
+      "seed": 187273929,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-18",
+      "snapshot_sha": "e53e79271fbbfb4aac0a0be94ac11f36507faf22f5e3a7ba515eb8484abde116",
+      "arm": "D",
+      "seed": 56629351,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-18",
+      "snapshot_sha": "e53e79271fbbfb4aac0a0be94ac11f36507faf22f5e3a7ba515eb8484abde116",
+      "arm": "D",
+      "seed": 3687765512,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-18",
+      "snapshot_sha": "e53e79271fbbfb4aac0a0be94ac11f36507faf22f5e3a7ba515eb8484abde116",
+      "arm": "D",
+      "seed": 2972390458,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-19",
+      "snapshot_sha": "8f3acdbb605de8eaa24397a35e95e088775233139738f4cc774bfe5845123eaa",
+      "arm": "A",
+      "seed": 3267530179,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-19",
+      "snapshot_sha": "8f3acdbb605de8eaa24397a35e95e088775233139738f4cc774bfe5845123eaa",
+      "arm": "A",
+      "seed": 1681890275,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-19",
+      "snapshot_sha": "8f3acdbb605de8eaa24397a35e95e088775233139738f4cc774bfe5845123eaa",
+      "arm": "A",
+      "seed": 2244120659,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-19",
+      "snapshot_sha": "8f3acdbb605de8eaa24397a35e95e088775233139738f4cc774bfe5845123eaa",
+      "arm": "B",
+      "seed": 2228600596,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-19",
+      "snapshot_sha": "8f3acdbb605de8eaa24397a35e95e088775233139738f4cc774bfe5845123eaa",
+      "arm": "B",
+      "seed": 3730407879,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-19",
+      "snapshot_sha": "8f3acdbb605de8eaa24397a35e95e088775233139738f4cc774bfe5845123eaa",
+      "arm": "B",
+      "seed": 1197330795,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-19",
+      "snapshot_sha": "8f3acdbb605de8eaa24397a35e95e088775233139738f4cc774bfe5845123eaa",
+      "arm": "C",
+      "seed": 4032614453,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-19",
+      "snapshot_sha": "8f3acdbb605de8eaa24397a35e95e088775233139738f4cc774bfe5845123eaa",
+      "arm": "C",
+      "seed": 1960273531,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-19",
+      "snapshot_sha": "8f3acdbb605de8eaa24397a35e95e088775233139738f4cc774bfe5845123eaa",
+      "arm": "C",
+      "seed": 736423989,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-19",
+      "snapshot_sha": "8f3acdbb605de8eaa24397a35e95e088775233139738f4cc774bfe5845123eaa",
+      "arm": "D",
+      "seed": 232230287,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-19",
+      "snapshot_sha": "8f3acdbb605de8eaa24397a35e95e088775233139738f4cc774bfe5845123eaa",
+      "arm": "D",
+      "seed": 1488437216,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-19",
+      "snapshot_sha": "8f3acdbb605de8eaa24397a35e95e088775233139738f4cc774bfe5845123eaa",
+      "arm": "D",
+      "seed": 751185563,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-20",
+      "snapshot_sha": "3a5f5908bab51ba7592b13643f5aec2c74e18c94674bb68268b57528a57e97aa",
+      "arm": "A",
+      "seed": 1956501825,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-20",
+      "snapshot_sha": "3a5f5908bab51ba7592b13643f5aec2c74e18c94674bb68268b57528a57e97aa",
+      "arm": "A",
+      "seed": 475852260,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-20",
+      "snapshot_sha": "3a5f5908bab51ba7592b13643f5aec2c74e18c94674bb68268b57528a57e97aa",
+      "arm": "A",
+      "seed": 2022649189,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-20",
+      "snapshot_sha": "3a5f5908bab51ba7592b13643f5aec2c74e18c94674bb68268b57528a57e97aa",
+      "arm": "B",
+      "seed": 1674831553,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-20",
+      "snapshot_sha": "3a5f5908bab51ba7592b13643f5aec2c74e18c94674bb68268b57528a57e97aa",
+      "arm": "B",
+      "seed": 4049754735,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-20",
+      "snapshot_sha": "3a5f5908bab51ba7592b13643f5aec2c74e18c94674bb68268b57528a57e97aa",
+      "arm": "B",
+      "seed": 898573804,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-20",
+      "snapshot_sha": "3a5f5908bab51ba7592b13643f5aec2c74e18c94674bb68268b57528a57e97aa",
+      "arm": "C",
+      "seed": 239666398,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-20",
+      "snapshot_sha": "3a5f5908bab51ba7592b13643f5aec2c74e18c94674bb68268b57528a57e97aa",
+      "arm": "C",
+      "seed": 3411325664,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-20",
+      "snapshot_sha": "3a5f5908bab51ba7592b13643f5aec2c74e18c94674bb68268b57528a57e97aa",
+      "arm": "C",
+      "seed": 399390112,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-20",
+      "snapshot_sha": "3a5f5908bab51ba7592b13643f5aec2c74e18c94674bb68268b57528a57e97aa",
+      "arm": "D",
+      "seed": 2737307601,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-20",
+      "snapshot_sha": "3a5f5908bab51ba7592b13643f5aec2c74e18c94674bb68268b57528a57e97aa",
+      "arm": "D",
+      "seed": 1845213213,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-20",
+      "snapshot_sha": "3a5f5908bab51ba7592b13643f5aec2c74e18c94674bb68268b57528a57e97aa",
+      "arm": "D",
+      "seed": 477130564,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-21",
+      "snapshot_sha": "305330a63bbfde365d8def099f737552753b65d788723b13862c17cdb96b454f",
+      "arm": "A",
+      "seed": 3072667751,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-21",
+      "snapshot_sha": "305330a63bbfde365d8def099f737552753b65d788723b13862c17cdb96b454f",
+      "arm": "A",
+      "seed": 1044090671,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-21",
+      "snapshot_sha": "305330a63bbfde365d8def099f737552753b65d788723b13862c17cdb96b454f",
+      "arm": "A",
+      "seed": 949538646,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-21",
+      "snapshot_sha": "305330a63bbfde365d8def099f737552753b65d788723b13862c17cdb96b454f",
+      "arm": "B",
+      "seed": 1623037523,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-21",
+      "snapshot_sha": "305330a63bbfde365d8def099f737552753b65d788723b13862c17cdb96b454f",
+      "arm": "B",
+      "seed": 4082278383,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-21",
+      "snapshot_sha": "305330a63bbfde365d8def099f737552753b65d788723b13862c17cdb96b454f",
+      "arm": "B",
+      "seed": 2447272721,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-21",
+      "snapshot_sha": "305330a63bbfde365d8def099f737552753b65d788723b13862c17cdb96b454f",
+      "arm": "C",
+      "seed": 3705247342,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-21",
+      "snapshot_sha": "305330a63bbfde365d8def099f737552753b65d788723b13862c17cdb96b454f",
+      "arm": "C",
+      "seed": 794487280,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-21",
+      "snapshot_sha": "305330a63bbfde365d8def099f737552753b65d788723b13862c17cdb96b454f",
+      "arm": "C",
+      "seed": 4215054322,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-21",
+      "snapshot_sha": "305330a63bbfde365d8def099f737552753b65d788723b13862c17cdb96b454f",
+      "arm": "D",
+      "seed": 197963502,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-21",
+      "snapshot_sha": "305330a63bbfde365d8def099f737552753b65d788723b13862c17cdb96b454f",
+      "arm": "D",
+      "seed": 2192073417,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-21",
+      "snapshot_sha": "305330a63bbfde365d8def099f737552753b65d788723b13862c17cdb96b454f",
+      "arm": "D",
+      "seed": 546184589,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-22",
+      "snapshot_sha": "363a3ccb62171f0227ba800d58a0a1ce0c46859fe21fe67972dfda5891455ce1",
+      "arm": "A",
+      "seed": 1815226835,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-22",
+      "snapshot_sha": "363a3ccb62171f0227ba800d58a0a1ce0c46859fe21fe67972dfda5891455ce1",
+      "arm": "A",
+      "seed": 3889291489,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-22",
+      "snapshot_sha": "363a3ccb62171f0227ba800d58a0a1ce0c46859fe21fe67972dfda5891455ce1",
+      "arm": "A",
+      "seed": 617662426,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-22",
+      "snapshot_sha": "363a3ccb62171f0227ba800d58a0a1ce0c46859fe21fe67972dfda5891455ce1",
+      "arm": "B",
+      "seed": 3653704666,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-22",
+      "snapshot_sha": "363a3ccb62171f0227ba800d58a0a1ce0c46859fe21fe67972dfda5891455ce1",
+      "arm": "B",
+      "seed": 37381678,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-22",
+      "snapshot_sha": "363a3ccb62171f0227ba800d58a0a1ce0c46859fe21fe67972dfda5891455ce1",
+      "arm": "B",
+      "seed": 2055643114,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-22",
+      "snapshot_sha": "363a3ccb62171f0227ba800d58a0a1ce0c46859fe21fe67972dfda5891455ce1",
+      "arm": "C",
+      "seed": 3688387935,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-22",
+      "snapshot_sha": "363a3ccb62171f0227ba800d58a0a1ce0c46859fe21fe67972dfda5891455ce1",
+      "arm": "C",
+      "seed": 3337517891,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-22",
+      "snapshot_sha": "363a3ccb62171f0227ba800d58a0a1ce0c46859fe21fe67972dfda5891455ce1",
+      "arm": "C",
+      "seed": 1199060586,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-22",
+      "snapshot_sha": "363a3ccb62171f0227ba800d58a0a1ce0c46859fe21fe67972dfda5891455ce1",
+      "arm": "D",
+      "seed": 2934670959,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-22",
+      "snapshot_sha": "363a3ccb62171f0227ba800d58a0a1ce0c46859fe21fe67972dfda5891455ce1",
+      "arm": "D",
+      "seed": 3769420284,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-22",
+      "snapshot_sha": "363a3ccb62171f0227ba800d58a0a1ce0c46859fe21fe67972dfda5891455ce1",
+      "arm": "D",
+      "seed": 3308296805,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-23",
+      "snapshot_sha": "05680f453f91b9453d8249f2aff6807c28ff94eb7d7d780a718c8437356c8dfb",
+      "arm": "A",
+      "seed": 2428353997,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-23",
+      "snapshot_sha": "05680f453f91b9453d8249f2aff6807c28ff94eb7d7d780a718c8437356c8dfb",
+      "arm": "A",
+      "seed": 3899371584,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-23",
+      "snapshot_sha": "05680f453f91b9453d8249f2aff6807c28ff94eb7d7d780a718c8437356c8dfb",
+      "arm": "A",
+      "seed": 3627676296,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-23",
+      "snapshot_sha": "05680f453f91b9453d8249f2aff6807c28ff94eb7d7d780a718c8437356c8dfb",
+      "arm": "B",
+      "seed": 3358407727,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-23",
+      "snapshot_sha": "05680f453f91b9453d8249f2aff6807c28ff94eb7d7d780a718c8437356c8dfb",
+      "arm": "B",
+      "seed": 2619184944,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-23",
+      "snapshot_sha": "05680f453f91b9453d8249f2aff6807c28ff94eb7d7d780a718c8437356c8dfb",
+      "arm": "B",
+      "seed": 3510744565,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-23",
+      "snapshot_sha": "05680f453f91b9453d8249f2aff6807c28ff94eb7d7d780a718c8437356c8dfb",
+      "arm": "C",
+      "seed": 2524115672,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-23",
+      "snapshot_sha": "05680f453f91b9453d8249f2aff6807c28ff94eb7d7d780a718c8437356c8dfb",
+      "arm": "C",
+      "seed": 3202937278,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-23",
+      "snapshot_sha": "05680f453f91b9453d8249f2aff6807c28ff94eb7d7d780a718c8437356c8dfb",
+      "arm": "C",
+      "seed": 1267965644,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-23",
+      "snapshot_sha": "05680f453f91b9453d8249f2aff6807c28ff94eb7d7d780a718c8437356c8dfb",
+      "arm": "D",
+      "seed": 4127533593,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-23",
+      "snapshot_sha": "05680f453f91b9453d8249f2aff6807c28ff94eb7d7d780a718c8437356c8dfb",
+      "arm": "D",
+      "seed": 890930673,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-23",
+      "snapshot_sha": "05680f453f91b9453d8249f2aff6807c28ff94eb7d7d780a718c8437356c8dfb",
+      "arm": "D",
+      "seed": 3742560954,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-24",
+      "snapshot_sha": "15a2c2b6da7f9b77800b4a43977deae02710749697e3e4d7d3a79bbdc04469e4",
+      "arm": "A",
+      "seed": 460925446,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-24",
+      "snapshot_sha": "15a2c2b6da7f9b77800b4a43977deae02710749697e3e4d7d3a79bbdc04469e4",
+      "arm": "A",
+      "seed": 2001104975,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-24",
+      "snapshot_sha": "15a2c2b6da7f9b77800b4a43977deae02710749697e3e4d7d3a79bbdc04469e4",
+      "arm": "A",
+      "seed": 4198714118,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-24",
+      "snapshot_sha": "15a2c2b6da7f9b77800b4a43977deae02710749697e3e4d7d3a79bbdc04469e4",
+      "arm": "B",
+      "seed": 1571628797,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-24",
+      "snapshot_sha": "15a2c2b6da7f9b77800b4a43977deae02710749697e3e4d7d3a79bbdc04469e4",
+      "arm": "B",
+      "seed": 1601271971,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-24",
+      "snapshot_sha": "15a2c2b6da7f9b77800b4a43977deae02710749697e3e4d7d3a79bbdc04469e4",
+      "arm": "B",
+      "seed": 2758522676,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-24",
+      "snapshot_sha": "15a2c2b6da7f9b77800b4a43977deae02710749697e3e4d7d3a79bbdc04469e4",
+      "arm": "C",
+      "seed": 459038416,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-24",
+      "snapshot_sha": "15a2c2b6da7f9b77800b4a43977deae02710749697e3e4d7d3a79bbdc04469e4",
+      "arm": "C",
+      "seed": 1031655512,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-24",
+      "snapshot_sha": "15a2c2b6da7f9b77800b4a43977deae02710749697e3e4d7d3a79bbdc04469e4",
+      "arm": "C",
+      "seed": 1681007804,
+      "seed_index": 2
+    },
+    {
+      "task_id": "eval-24",
+      "snapshot_sha": "15a2c2b6da7f9b77800b4a43977deae02710749697e3e4d7d3a79bbdc04469e4",
+      "arm": "D",
+      "seed": 1448006264,
+      "seed_index": 0
+    },
+    {
+      "task_id": "eval-24",
+      "snapshot_sha": "15a2c2b6da7f9b77800b4a43977deae02710749697e3e4d7d3a79bbdc04469e4",
+      "arm": "D",
+      "seed": 1369253373,
+      "seed_index": 1
+    },
+    {
+      "task_id": "eval-24",
+      "snapshot_sha": "15a2c2b6da7f9b77800b4a43977deae02710749697e3e4d7d3a79bbdc04469e4",
+      "arm": "D",
+      "seed": 253228672,
+      "seed_index": 2
+    },
+    {
+      "task_id": "dev-01",
+      "snapshot_sha": "2777693fd308ec4fe691f126bce4bfb29fadca95ee14661404a58001e958d4c9",
+      "arm": "A",
+      "seed": 3015571072,
+      "seed_index": 0
+    },
+    {
+      "task_id": "dev-01",
+      "snapshot_sha": "2777693fd308ec4fe691f126bce4bfb29fadca95ee14661404a58001e958d4c9",
+      "arm": "B",
+      "seed": 135923662,
+      "seed_index": 0
+    },
+    {
+      "task_id": "dev-01",
+      "snapshot_sha": "2777693fd308ec4fe691f126bce4bfb29fadca95ee14661404a58001e958d4c9",
+      "arm": "C",
+      "seed": 1163392769,
+      "seed_index": 0
+    },
+    {
+      "task_id": "dev-01",
+      "snapshot_sha": "2777693fd308ec4fe691f126bce4bfb29fadca95ee14661404a58001e958d4c9",
+      "arm": "D",
+      "seed": 762038620,
+      "seed_index": 0
+    },
+    {
+      "task_id": "dev-02",
+      "snapshot_sha": "0b3a4ac68bf36035ad7254a1bc896169fc86136fc30fe76a348658a85fb83fd1",
+      "arm": "A",
+      "seed": 1170367223,
+      "seed_index": 0
+    },
+    {
+      "task_id": "dev-02",
+      "snapshot_sha": "0b3a4ac68bf36035ad7254a1bc896169fc86136fc30fe76a348658a85fb83fd1",
+      "arm": "B",
+      "seed": 248345797,
+      "seed_index": 0
+    },
+    {
+      "task_id": "dev-02",
+      "snapshot_sha": "0b3a4ac68bf36035ad7254a1bc896169fc86136fc30fe76a348658a85fb83fd1",
+      "arm": "C",
+      "seed": 2666286395,
+      "seed_index": 0
+    },
+    {
+      "task_id": "dev-02",
+      "snapshot_sha": "0b3a4ac68bf36035ad7254a1bc896169fc86136fc30fe76a348658a85fb83fd1",
+      "arm": "D",
+      "seed": 3364494087,
+      "seed_index": 0
+    },
+    {
+      "task_id": "dev-03",
+      "snapshot_sha": "4e11ef99b1d9f971212427b6a50e4a13b65c3425b741324bd3eaabbb0435d42b",
+      "arm": "A",
+      "seed": 2658411707,
+      "seed_index": 0
+    },
+    {
+      "task_id": "dev-03",
+      "snapshot_sha": "4e11ef99b1d9f971212427b6a50e4a13b65c3425b741324bd3eaabbb0435d42b",
+      "arm": "B",
+      "seed": 915196205,
+      "seed_index": 0
+    },
+    {
+      "task_id": "dev-03",
+      "snapshot_sha": "4e11ef99b1d9f971212427b6a50e4a13b65c3425b741324bd3eaabbb0435d42b",
+      "arm": "C",
+      "seed": 676909056,
+      "seed_index": 0
+    },
+    {
+      "task_id": "dev-03",
+      "snapshot_sha": "4e11ef99b1d9f971212427b6a50e4a13b65c3425b741324bd3eaabbb0435d42b",
+      "arm": "D",
+      "seed": 1158214236,
+      "seed_index": 0
+    }
+  ],
+  "manifest_sha256": "c3f9412bbb4264a293d5064f724cc6abdcf7440950b540fb41afaa3b3da86c9d"
+}

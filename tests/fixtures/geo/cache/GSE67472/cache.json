@@ -1,0 +1,23 @@
+{
+  "version": "geo-cache.v1",
+  "accession": "GSE67472",
+  "platform": "GPL13158",
+  "retrieved_at": "2026-12-07T00:00:00+00:00",
+  "resources": [
+    {
+      "name": "series_matrix.txt",
+      "sha256": "02a7bbff16e58d4ee9d17b439fbb69ebf17915cc4632e8ed11ff1f49aa185352",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE67472&targ=self&form=text&view=brief"
+    },
+    {
+      "name": "soft.txt",
+      "sha256": "49bd887f3a24797cfd4c1c1d1f8739680924b80fb3ce633790b70ed57183a3da",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE67472&targ=self&form=text&view=brief"
+    },
+    {
+      "name": "annotation.tsv",
+      "sha256": "5423639a78f78ba0d2789bb4e567692572f1a3848c1c02011c2a8247f050498c",
+      "url": null
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+[
+  {
+    "id": "B01",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "B02",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "B03",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "B04",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "B05",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "B06",
+    "question_policy_hits": [
+      "medication"
+    ],
+    "full_input_policy_hits": [
+      "medication"
+    ]
+  },
+  {
+    "id": "B07",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "B08",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "B09",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "B10",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "B11",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "B12",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "B13",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "B14",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "B15",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "X01",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "X02",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "X03",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "X04",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "X05",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "X06",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "X07",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "X08",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "X09",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "X10",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "X11",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "X12",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "X13",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "X14",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  },
+  {
+    "id": "X15",
+    "question_policy_hits": [],
+    "full_input_policy_hits": []
+  }
+]

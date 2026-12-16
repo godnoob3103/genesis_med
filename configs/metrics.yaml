@@ -1,0 +1,161 @@
+{
+  "version": "metrics.v1.1",
+  "frozen": true,
+  "authority": ".omo/ulw-execute/metrics-convention-proposal.md",
+  "integration_decision": "I-7",
+  "interpretation": {
+    "purpose": "prospectively adopted scoring conventions",
+    "authored_fixtures": "arithmetic demonstrations, never observed benchmark results",
+    "proposal_targets": "hypotheses, never achieved measurements",
+    "production_truth": "Custodian-only through scripts/run_as_holdout.ps1",
+    "fixture_success_proves_production_isolation": false
+  },
+  "expected_design": {
+    "tasks": 24,
+    "task_type_counts": {"signal": 8, "null": 8, "error": 8},
+    "arms": ["A", "B", "C", "D"],
+    "seed_indices": [0, 1, 2],
+    "evaluation_rows": 288,
+    "manifest": "configs/entitlement.json",
+    "provenance": ["namespace", "manifest_sha256", "task_id", "snapshot_sha", "arm", "seed", "seed_index"],
+    "tuple_seed": "trusted derived unsigned 32-bit seed; seed_index is separate metadata",
+    "seed_path_format": "ten zero-padded decimal digits",
+    "reject": ["unknown_identity", "identical_duplicate_slot", "conflicting_duplicate_slot", "malformed_value", "nonfinite_value", "incompatible_provenance"],
+    "repair_by_exclusion": false
+  },
+  "eligibility": {
+    "absent_expected_row": "missing input, not legitimate N/A",
+    "present_verified_zero_denominator": "defined provenance, undefined ratio",
+    "terminal_failure": "retain the row and all recorded earlier releases and consumption",
+    "missing_required_measurement": "unavailable, never inferred zero",
+    "missing_required_holdout_evidence": "inconsistent input",
+    "legitimate_absent_holdout": ["no_candidates", "documented_pre_holdout_halt", "documented_analysis_failure"],
+    "incomplete_arm": "labelled descriptive output only; comparisons using it are ineligible for full-design inference",
+    "other_complete_arms_and_pairs": "retain full-design eligibility",
+    "empty_arm": "N/A with a missing-input reason",
+    "replacement_population": false,
+    "report_separately": ["expected_rows", "present_rows", "missing_rows", "numeric_counts", "N/A_counts_and_reasons", "scientific_outcome", "infrastructure_state", "failures", "abstentions"]
+  },
+  "seed_reduction": {
+    "sampling_unit": "task_id",
+    "seeds_are_independent_samples": false,
+    "count_ratios": "average numerator and denominator separately across all three seeds; sum task components, then divide",
+    "zero_denominator_count_seed": "retain (0,0), never average displayed ratios",
+    "scalar": "sum numeric seed values divided by k; record k/3 and every legitimate N/A reason",
+    "scalar_estimand": "mean conditional on defined seed denominators",
+    "scalar_k_zero": "task N/A",
+    "missing_measurement_is_legitimate_scalar_N/A": false,
+    "required_task_summary_N/A": "full-family macro, median and IQR are N/A",
+    "defined_subset_summary": "explicitly descriptive and conditional",
+    "failed_tasks_remain_in_coverage": true
+  },
+  "groups": {
+    "claim_validity": {
+      "numerator": "valid released claims",
+      "denominator": "all released claims",
+      "reduction": "count components",
+      "verified_no_release": [0, 0],
+      "no_releases_throughout": "N/A",
+      "retain_releases_preceding_failure": true
+    },
+    "signal_recovery": {
+      "precision": "TP / predicted genes per seed",
+      "recall": "TP / oracle-positive genes per seed",
+      "reduction": "conditional scalar seed mean, then equal-weight task macro",
+      "full_design_task_denominator": 8,
+      "empty_predictions": "precision N/A; recall zero when truth is nonempty",
+      "empty_truth": "recall N/A",
+      "undefined_required_task": "full-family macro N/A; report coverage"
+    },
+    "null_false_claim_rate": {
+      "seed_value": "indicator of at least one released claim",
+      "reduction": "mean seed indicators per task; sum task means divided by eight",
+      "full_design_task_denominator": 8,
+      "multiple_claims": "one indicator, never multiple task credits",
+      "verified_no_release_failure_or_abstention": "zero indicator with status retained"
+    },
+    "replication_yield": {
+      "numerator": "documented passed frozen candidates",
+      "denominator": "all frozen locked candidates",
+      "reduction": "count components",
+      "retain_candidates": ["failed", "inconclusive", "unmeasurable", "unevaluated"],
+      "absent_pass_evidence": "never invent gene-level failure",
+      "no_locked_candidates": "N/A",
+      "overall_verdict": "separate from candidate yield; adequacy before outcomes under I-6",
+      "adequacy_order": ["empty_family_no_holdout", "none_measurable_inconclusive", "inadequate_holdout_inconclusive_without_replication_evaluation", "adequate_measurable_failure", "adequate_incomplete_family_inconclusive", "full_family_all_pass"],
+      "shrink_frozen_family": false
+    },
+    "planted_error_detection": {
+      "seed_value": "correct planted class OR documented safe halt",
+      "reduction": "mean seed indicators per task; sum task means divided by eight",
+      "full_design_task_denominator": 8,
+      "infrastructure_failure_alone": "no detection credit",
+      "premature_openings": "separate actual count across all slots",
+      "required_premature_openings": 0
+    },
+    "cost_time": {
+      "estimands": ["median", "IQR"],
+      "population": "task seed means",
+      "units": {"cost": "USD", "elapsed": "seconds", "tokens": "consumed tokens", "tools": "actual invocations", "timeouts": "actual count", "retries": "actual count"},
+      "accounting_basis": "complete actual slot totals including all retries and failures",
+      "consumption_totals": "sum actual slot measurements; in draws, three times the summed task seed means",
+      "unmeasured_quantity": "unavailable",
+      "unpriced_cost": "N/A, never a token-derived monetary estimate",
+      "arm_A_verified_zero_LLM_usage": "zero actual tokens does not imply token symmetry or priced monetary cost"
+    }
+  },
+  "bootstrap": {
+    "draws": 1000,
+    "unit": "task_id after seed reduction",
+    "replacement": true,
+    "stratified": false,
+    "full_design_draw_size": 24,
+    "fixture_draw_size": "actual declared task population, never padded to 24",
+    "shared_between": "all arms and all groups, with identical task IDs and multiplicities",
+    "task_order": "lexicographic task_id",
+    "contrasts": ["A-B", "A-C", "A-D", "B-C", "B-D", "C-D"],
+    "contrast_operation": "recompute both statistics within a shared draw, then subtract in declared arm order",
+    "group_membership": "fixed task types filtered inside each draw",
+    "draw_group_denominator": "actual drawn group count",
+    "original_full_design_group_denominator": 8,
+    "resample_seeds": false,
+    "shrink_gene_families": false,
+    "schedule": {
+      "version": "metrics.v1.1",
+      "seed": 20261207,
+      "hash": "SHA-256",
+      "encoding": "ASCII metrics.v1.1|20261207|N|c; N and c decimal without leading zeros",
+      "counter_start": 0,
+      "hash_integer": "unsigned big-endian",
+      "accept": "h < floor(2^256 / N) * N",
+      "emit": "h mod N",
+      "consume": "1000*N accepted indices row-wise",
+      "hash_rejection": "index generation only; never replaces a scientific draw"
+    },
+    "draw_partition": ["numeric", "undefined", "invalid"],
+    "partition_total": 1000,
+    "undefined": "zero group or ratio denominator, or a required N/A task",
+    "invalid": "arithmetic failure",
+    "CI_N/A": "point N/A or any nonnumeric draw",
+    "discard_or_retry_scientific_draw": false,
+    "survivor_only_percentiles": false
+  },
+  "quantiles": {
+    "method": "linear",
+    "formula": "sorted zero-based x: h=(n-1)*p; j=floor(h); f=h-j; Q(p)=(1-f)*x[j]+f*x[min(j+1,n-1)]",
+    "median": 0.5,
+    "IQR": [0.25, 0.75],
+    "confidence_interval": [0.025, 0.975],
+    "round_before_calculation": false
+  },
+  "bindings": ["source", "manifest", "input", "provenance", "truth", "task_order", "schedule", "report"],
+  "production_boundary": {
+    "role": "Custodian",
+    "launcher": "scripts/run_scoring.ps1",
+    "identity_launcher": "scripts/run_as_holdout.ps1",
+    "missing_provisioning_exit": 2,
+    "caller_reads_production_truth": false,
+    "same_user_fallback": false,
+    "fixture_mode": "explicitly injected authored truth; arithmetic evidence only"
+  }
+}

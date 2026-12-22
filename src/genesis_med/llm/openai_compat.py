@@ -44,6 +44,7 @@ class OpenAICompatConfig(DomainModel):
     base_url: str
     model: str = Field(min_length=1, pattern=r"\S")
     api_key: SecretStr
+    allow_model_alias: bool = False
 
     @field_validator("base_url")
     @classmethod
@@ -95,6 +96,7 @@ class OpenAICompatibleAdapter:
     ) -> None:
         self._config = config
         self._transport = transport
+        self._last_returned_model: str | None = None
 
     @classmethod
     def from_env(
@@ -108,6 +110,10 @@ class OpenAICompatibleAdapter:
     @property
     def model(self) -> str:
         return self._config.model
+
+    @property
+    def last_returned_model(self) -> str | None:
+        return self._last_returned_model
 
     def complete(self, request: LLMRequest, budget: RunBudget) -> LLMResponse:
         if budget.max_tokens == 0:
@@ -163,7 +169,14 @@ class OpenAICompatibleAdapter:
             raise LLMResponseError("invalid-json") from exc
         if not isinstance(body, dict):
             raise LLMResponseError("non-object-body")
-        if body.get("model") != self._config.model:
+        raw_model = body.get("model")
+        if isinstance(raw_model, str) and raw_model.strip():
+            self._last_returned_model = raw_model
+        else:
+            self._last_returned_model = None
+        if raw_model != self._config.model and not (
+            self._config.allow_model_alias and self._last_returned_model is not None
+        ):
             raise LLMResponseError("model-mismatch")
         message = self._choice_message(body)
         raw_content = message.get("content")

@@ -6,8 +6,9 @@ import "@fontsource/ibm-plex-sans/600.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "GENESIS MED | Synthetic research workbench",
-  description: "Review, authorize and inspect reproducible synthetic research evidence.",
+  title: "GENESIS MED | Live AI & Genomics Workbench",
+  description:
+    "Real OpenAI-compatible multi-agent bioinformatics workbench with CSV/TSV gene upload.",
   robots: { index: false, follow: false },
 };
 

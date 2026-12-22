@@ -7,8 +7,11 @@ import { runId } from "../lib/contracts";
 import { ResearchForm } from "./research-form";
 import { ReplayCatalogue } from "./replay-catalogue";
 import { RunMonitor } from "./run-monitor";
+import { LiveWorkbench } from "./live-workbench";
+import type { LLMStatus } from "../lib/live-contracts";
 
 type View =
+  | { readonly kind: "live-lab" }
   | { readonly kind: "research" }
   | { readonly kind: "replay" }
   | {
@@ -20,7 +23,8 @@ type View =
 const themeSchema = z.enum(["system", "light", "dark"]);
 
 export function Workbench({ source }: { readonly source: string }) {
-  const [view, setView] = useState<View>({ kind: "research" });
+  const [view, setView] = useState<View>({ kind: "live-lab" });
+  const [liveStatus, setLiveStatus] = useState<LLMStatus | null>(null);
   const [busy, setBusy] = useState(false);
   const [theme, setTheme] = useState<z.infer<typeof themeSchema>>("system");
   const [linkError, setLinkError] = useState<string | null>(null);
@@ -29,7 +33,10 @@ export function Workbench({ source }: { readonly source: string }) {
       const url = new URL(window.location.href);
       const id = url.searchParams.get("run");
       if (id === null) {
-        setView({ kind: url.searchParams.get("mode") === "REPLAY" ? "replay" : "research" });
+        const modeParam = url.searchParams.get("mode");
+        if (modeParam === "REPLAY") setView({ kind: "replay" });
+        else if (modeParam === "SCRIPTED") setView({ kind: "research" });
+        else setView({ kind: "live-lab" });
         setLinkError(null);
         return;
       }
@@ -58,7 +65,10 @@ export function Workbench({ source }: { readonly source: string }) {
     const url = new URL(window.location.href);
     url.search = "";
     switch (next.kind) {
+      case "live-lab":
+        break;
       case "research":
+        url.searchParams.set("mode", "SCRIPTED");
         break;
       case "replay":
         url.searchParams.set("mode", "REPLAY");
@@ -82,7 +92,7 @@ export function Workbench({ source }: { readonly source: string }) {
         <a href="/" className="wordmark">
           GENESIS <strong>MED</strong>
         </a>
-        <span className="small">Synthetic research workbench</span>
+        <span className="small">Live AI &amp; genomics research workbench</span>
         <label className="theme">
           Appearance
           <select
@@ -103,13 +113,20 @@ export function Workbench({ source }: { readonly source: string }) {
       </header>
       <div className="safety">
         <p>
-          Synthetic data only. Research demonstration, not medical advice. No patient or clinical
-          data.
+          Research prototype only — not medical advice, diagnosis, or prescription software. Do not
+          upload patient EHR or PII.
         </p>
       </div>
       <div className="workbench">
         <aside className="context" aria-label="Research context">
           <nav className="mode-nav" aria-label="Research mode">
+            <button
+              aria-pressed={view.kind === "live-lab"}
+              disabled={busy}
+              onClick={() => choose({ kind: "live-lab" })}
+            >
+              REAL LAB
+            </button>
             <button
               aria-pressed={
                 view.kind === "research" || (view.kind === "run" && view.mode !== "REPLAY")
@@ -117,7 +134,7 @@ export function Workbench({ source }: { readonly source: string }) {
               disabled={busy}
               onClick={() => choose({ kind: "research" })}
             >
-              LIVE
+              SCRIPTED
             </button>
             <button
               aria-pressed={
@@ -133,11 +150,13 @@ export function Workbench({ source }: { readonly source: string }) {
             <div>
               <dt>Current view</dt>
               <dd>
-                {view.kind === "run"
-                  ? view.mode
-                  : view.kind === "replay"
-                    ? "REPLAY catalogue"
-                    : "LIVE setup"}
+                {view.kind === "live-lab"
+                  ? "REAL LAB (Live AI + Upload)"
+                  : view.kind === "run"
+                    ? view.mode
+                    : view.kind === "replay"
+                      ? "REPLAY catalogue"
+                      : "SCRIPTED benchmark form"}
               </dd>
             </div>
             <div>
@@ -147,15 +166,19 @@ export function Workbench({ source }: { readonly source: string }) {
             <div>
               <dt>Provider</dt>
               <dd>
-                {view.kind === "run"
-                  ? (view.initial?.provider_mode ?? "See recorded provider in Workflow")
-                  : "Scripted input requested"}
+                {view.kind === "live-lab"
+                  ? liveStatus?.configured
+                    ? `LIVE (${liveStatus.model})`
+                    : "Not configured (no scripted fallback)"
+                  : view.kind === "run"
+                    ? (view.initial?.provider_mode ?? "See recorded provider in Workflow")
+                    : "Scripted benchmark mode"}
               </dd>
             </div>
           </dl>
           <p className="small muted">
-            A scientific finding, a completed workflow and approval to release evidence are separate
-            decisions.
+            REAL LAB calls your real LLM endpoint &amp; NCBI PubMed directly with uploaded gene
+            files. SCRIPTED/REPLAY are kept separate for deterministic benchmark tests.
           </p>
         </aside>
         <main id="main" tabIndex={-1}>
@@ -164,6 +187,9 @@ export function Workbench({ source }: { readonly source: string }) {
               {linkError}
             </div>
           )}
+          <div hidden={view.kind !== "live-lab"}>
+            <LiveWorkbench onStatusChange={setLiveStatus} />
+          </div>
           <div hidden={view.kind !== "research"}>
             <ResearchForm
               onBusy={setBusy}

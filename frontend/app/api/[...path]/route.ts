@@ -13,13 +13,21 @@ const configuredOrigin = z.url().refine((value) => {
   );
 });
 const readPath =
-  /^\/api\/(?:replays|runs\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*\/(?:state|results|evidence|release|bundle|events))$/;
-const writePath = /^\/api\/runs(?:\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*\/authorize)?$/;
+  /^\/api\/(?:replays|runs\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*\/(?:state|results|evidence|release|bundle|events)|live\/(?:health|llm\/status|datasets(?:\/[A-Za-z0-9_-]+)?|runs(?:\/[A-Za-z0-9_-]+(?:\/export)?)?))$/;
+const writePath =
+  /^\/api\/(?:runs(?:\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*\/authorize)?|live\/(?:llm\/(?:config|test)|datasets\/(?:upload|demo)|runs))$/;
+const deletePath = /^\/api\/live\/datasets\/[A-Za-z0-9_-]+$/;
 
 async function forward(request: Request): Promise<Response> {
   const url = new URL(request.url);
   const writing = request.method === "POST";
-  if (!(writing ? writePath : readPath).test(url.pathname)) {
+  const deleting = request.method === "DELETE";
+  const isUpload = url.pathname === "/api/live/datasets/upload";
+  const isLiveAction = url.pathname.startsWith("/api/live/");
+  const allowed = deleting
+    ? deletePath.test(url.pathname)
+    : (writing ? writePath : readPath).test(url.pathname);
+  if (!allowed) {
     return Response.json({ detail: { code: "route-not-found" } }, { status: 404 });
   }
   const parsed = configuredOrigin.safeParse(process.env["GENESIS_MED_API_URL"]);
@@ -28,7 +36,7 @@ async function forward(request: Request): Promise<Response> {
   }
   const origin = request.headers.get("origin");
   const requestOrigin = `${url.protocol}//${request.headers.get("host")}`;
-  if (writing && origin !== null && origin !== requestOrigin) {
+  if ((writing || deleting) && origin !== null && origin !== requestOrigin) {
     return Response.json({ detail: { code: "origin-refused" } }, { status: 403 });
   }
   const headers = new Headers({ accept: request.headers.get("accept") ?? "application/json" });
@@ -38,7 +46,8 @@ async function forward(request: Request): Promise<Response> {
   if (writing) {
     headers.set("content-type", "application/json");
     body = await request.text();
-    if (new TextEncoder().encode(body).length > 16_384) {
+    const limit = isUpload ? 64 * 1024 * 1024 : 16_384;
+    if (new TextEncoder().encode(body).length > limit) {
       return Response.json({ detail: { code: "request-too-large" } }, { status: 413 });
     }
   }
@@ -51,8 +60,8 @@ async function forward(request: Request): Promise<Response> {
       retry: 0,
       throwHttpErrors: false,
       redirect: "error",
-      timeout: writing ? 120_000 : 20_000,
-      totalTimeout: writing ? 125_000 : 25_000,
+      timeout: isUpload || isLiveAction ? 90_000 : writing ? 120_000 : 20_000,
+      totalTimeout: isUpload || isLiveAction ? 95_000 : writing ? 125_000 : 25_000,
       maxResponseSize: 64 * 1024 * 1024,
       cache: "no-store",
     });
@@ -83,4 +92,4 @@ async function forward(request: Request): Promise<Response> {
   }
 }
 
-export { forward as GET, forward as POST };
+export { forward as DELETE, forward as GET, forward as POST };

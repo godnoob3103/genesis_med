@@ -865,3 +865,38 @@ th {
   background: var(--cds-background);
   padding: var(--space-3);
 }
+.md-report {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  line-height: 1.6;
+}
+.md-report h3 {
+  margin: var(--space-2) 0 0;
+  font-size: 18px;
+}
+.md-report h4 {
+  margin: var(--space-2) 0 0;
+  font-size: 16px;
+}
+.md-report p {
+  margin: 0;
+}
+.md-report ul,
+.md-report ol {
+  margin: 0;
+  padding-left: var(--space-6);
+  display: grid;
+  gap: var(--space-1);
+}
+.md-report code {
+  background: var(--cds-layer);
+  padding: 1px 5px;
+  font-size: 0.92em;
+}
+.md-rule {
+  border: 0;
+  border-top: 1px solid var(--cds-rule);
+  margin: var(--space-2) 0;
+  width: 100%;
+}

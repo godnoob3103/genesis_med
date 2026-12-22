@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { z } from "zod";
+import { MarkdownReport } from "./markdown-report";
 import {
   datasetAuditSchema,
   datasetSummarySchema,
@@ -188,6 +189,7 @@ export function LiveWorkbench({
   const [controlLabel, setControlLabel] = useState("");
   const [subjectColumn, setSubjectColumn] = useState("");
   const [autoLog2, setAutoLog2] = useState(true);
+  const [collapseEnsembl, setCollapseEnsembl] = useState(true);
   const [maxGenes, setMaxGenes] = useState(4000);
   const [uploadBusy, setUploadBusy] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -377,6 +379,7 @@ export function LiveWorkbench({
           control_label: controlLabel.trim() || null,
           subject_column: subjectColumn.trim() || null,
           auto_log2: autoLog2,
+          collapse_ensembl_version: collapseEnsembl,
           max_genes: maxGenes,
         },
         discovery_filename: discFile.name,
@@ -784,6 +787,14 @@ export function LiveWorkbench({
                   />
                   Auto apply log2(x+1) if large non-negative raw counts detected (max &gt; 50)
                 </label>
+                <label className="check">
+                  <input
+                    type="checkbox"
+                    checked={collapseEnsembl}
+                    onChange={(event) => setCollapseEnsembl(event.target.checked)}
+                  />
+                  Collapse Ensembl version suffixes (e.g. ENSG... .8 / .4 → base gene ID)
+                </label>
                 <div className="field">
                   <label htmlFor="opt-max-genes">Max top-variance genes</label>
                   <input
@@ -867,6 +878,9 @@ export function LiveWorkbench({
                   ? selectedAudit.discovery.detected_covariates.join(", ")
                   : "none"}
               </code>{" "}
+              {selectedAudit.discovery.ensembl_versions_collapsed > 0
+                ? ` · Ensembl collapsed: ${selectedAudit.discovery.ensembl_versions_collapsed}`
+                : ""}{" "}
               · SHA-256: <code>{selectedAudit.discovery_sha256.slice(0, 12)}…</code>
             </p>
             <p className="small muted">
@@ -1036,7 +1050,7 @@ export function LiveWorkbench({
           {activeRun.report_markdown && (
             <div className="report-box">
               <h3>AI Synthesis Report (grounded in real computation &amp; PubMed)</h3>
-              <pre className="report-pre">{activeRun.report_markdown}</pre>
+              <MarkdownReport text={activeRun.report_markdown} />
             </div>
           )}
 

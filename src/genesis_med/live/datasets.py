@@ -76,6 +76,7 @@ class CohortPreview(DomainModel):
     control_label: str
     n_genes_raw: int
     n_genes_used: int
+    ensembl_versions_collapsed: int = 0
     duplicate_genes_aggregated: int
     nonfinite_values_imputed: int
     zero_variance_genes_dropped: int
@@ -151,6 +152,7 @@ class ParseOptions(DomainModel):
     control_label: str | None = None
     subject_column: str | None = None
     auto_log2: bool = True
+    collapse_ensembl_version: bool = True
     max_genes: int = Field(default=MAX_ANALYSIS_GENES, ge=10, le=10000)
 
 
@@ -515,6 +517,22 @@ def _parse_single_cohort(
         numeric_df.index = pd.Index(raw_sample_ids, name="sample_id")
 
     n_genes_raw = int(numeric_df.shape[1])
+    ensembl_collapsed = 0
+    if options.collapse_ensembl_version:
+        ens_re = re.compile(r"^(ENS[A-Z]*G\d+)\.\d+$")
+        new_cols: list[str] = []
+        for g in numeric_df.columns:
+            match = ens_re.match(str(g))
+            if match is not None:
+                new_cols.append(match.group(1))
+                ensembl_collapsed += 1
+            else:
+                new_cols.append(str(g))
+        if ensembl_collapsed > 0:
+            numeric_df.columns = new_cols
+            warnings.append(
+                f"Collapsed {ensembl_collapsed} versioned Ensembl ID(s) to base gene IDs."
+            )
     dup_genes = n_genes_raw - len(set(numeric_df.columns))
     if dup_genes > 0:
         warnings.append(f"Aggregated {dup_genes} duplicate gene column(s)/row(s) by mean.")
@@ -658,6 +676,7 @@ def _parse_single_cohort(
         control_label=ctrl_lbl,
         n_genes_raw=n_genes_raw,
         n_genes_used=len(gene_ids),
+        ensembl_versions_collapsed=ensembl_collapsed,
         duplicate_genes_aggregated=dup_genes,
         nonfinite_values_imputed=nonfinite_count,
         zero_variance_genes_dropped=zero_var_dropped,

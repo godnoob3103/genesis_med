@@ -48,6 +48,7 @@ export const cohortPreviewSchema = z
     control_label: z.string(),
     n_genes_raw: z.number(),
     n_genes_used: z.number(),
+    ensembl_versions_collapsed: z.number().default(0),
     duplicate_genes_aggregated: z.number(),
     nonfinite_values_imputed: z.number(),
     zero_variance_genes_dropped: z.number(),

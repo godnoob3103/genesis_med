@@ -189,6 +189,40 @@ def test_parse_gene_files_handles_genes_x_samples_duplicates_and_pii() -> None:
     assert bundle.discovery.preview.case_label == "tumor"
     assert bundle.discovery.preview.control_label == "normal"
 
+    # Verify Ensembl version collapsing (e.g. ENSG00000164266.8 & .4 -> ENSG00000164266)
+    ens_cols = [
+        "Geneid",
+        "ENSG00000164266.8",
+        "ENSG00000164266.4",
+        "ENSG00000261863.1",
+        "ENSG00000182010.18",
+        "ENSG00000249411.2",
+        "ENSG00000100001.1",
+    ]
+    ens_expr = "\n".join(
+        [
+            ",".join(ens_cols),
+            "S1,5.0,5.2,1.0,1.1,2.0,3.0",
+            "S2,5.1,5.3,1.1,1.2,2.1,3.2",
+            "S3,4.9,5.0,0.9,1.0,1.9,3.1",
+            "S4,1.0,1.1,4.0,4.1,5.0,3.0",
+            "S5,1.2,1.0,4.2,4.0,5.1,3.1",
+            "S6,1.1,0.9,3.9,4.2,4.9,2.9",
+        ]
+    ).encode("utf-8")
+    ens_bundle = parse_gene_files(
+        discovery_filename="ens.csv",
+        discovery_bytes=ens_expr,
+        labels_filename="labels.csv",
+        labels_bytes=lbl,
+        options=ParseOptions(name="Test Ensembl Collapse", collapse_ensembl_version=True),
+        policy=policy,
+    )
+    assert ens_bundle.discovery.preview.ensembl_versions_collapsed == 6
+    assert ens_bundle.discovery.preview.duplicate_genes_aggregated == 1
+    assert "ENSG00000164266" in ens_bundle.discovery.gene_ids
+    assert ens_bundle.discovery.preview.n_genes_used == 5
+
     # PII header refused
     bad_lbl = b"patient_name,label\nAlice,tumor\nBob,normal\n"
     try:

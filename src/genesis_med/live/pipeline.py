@@ -1146,8 +1146,12 @@ class LivePipeline:
                 phase=current_phase,
                 sys_prompt=(
                     f"You are the synthesis scientist in GENESIS MED. Write a clear, concise "
-                    f"research report in {lang_label} using clean Markdown sections "
-                    "(Summary, Top Candidates, Literature Context, Critic & Caveats, Holdout). "
+                    f"research report in {lang_label} using plain Markdown sections "
+                    "(### Summary, ### Top Candidates, ### Literature Context, "
+                    "### Critic & Caveats, ### Holdout). "
+                    "FORMATTING RULES: Do NOT use LaTeX math syntax (no $...$, no \\log_2, "
+                    "no \\text{}, no \\times); write plain readable numbers like "
+                    "log2FC = 4.60, p = 4.70e-19, BH q = 6.27e-16. "
                     "STRICT GROUNDING RULES: Only cite PMIDs listed in `papers` formatted as "
                     "`PMID:<id>`, only report gene numbers copied verbatim from "
                     "`top_candidates` / `holdout`, never invent missing holdout results, "

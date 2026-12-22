@@ -1,10 +1,10 @@
 # GENESIS MED
 
-Bounded synthetic asthma-transcriptomics research prototype implementing a deterministic verification pipeline (`stat.v1`, `holdout.v1.1`, `acl.v1`, `entitlement.v1.1`, `metrics.v1.1`) across four experimental arms (`A`, `B`, `C`, `D`) and a Layer-1 Next.js / FastAPI workbench.
+Bounded biomedical transcriptomics research prototype combining a **Live AI + CSV/TSV Gene Upload Workbench (`REAL LAB`)** (`genesis_med.live` with real OpenAI-compatible LLMs, live NCBI PubMed search, empirical Bayes DE, BH FDR, 200x cluster bootstrap, GSEA, Nemesis critique, and optional holdout replication) with a deterministic verification pipeline (`stat.v1`, `holdout.v1.1`, `acl.v1`, `entitlement.v1.1`, `metrics.v1.1`) across four experimental arms (`A`, `B`, `C`, `D`).
 
-> **Research & Demo Boundary:** Synthetic data only inside the verified prototype. Not medical advice, clinical decision support, diagnosis, or treatment software. Never submit clinical or EHR PII.
+> **Research & Demo Boundary:** Research prototype only — not medical advice, clinical decision support, diagnosis, or prescription software. Never upload or submit clinical or EHR PII.
 >
-> **Important Unrun Scope:** Only the human **User Study** (`2` external evaluators + YAI teacher confirmation; forms prepared in [docs/USER_STUDY_FORM.md](docs/USER_STUDY_FORM.md)) remains **UNRUN** (`0` human sessions); full `288`-slot Custodian `metrics.v1.1` evaluation (`gpt-5.6-sol`), real NCBI GEO cross-cohort reproduction (`GSE67472`, `GSE4302`, `GSE89809`), interactive demo video, and Thai formal report are completed and verified. See [docs/STATUS.md](docs/STATUS.md).
+> **Important Unrun Scope:** Only the human **User Study** (`2` external evaluators + YAI teacher confirmation; forms prepared in [docs/USER_STUDY_FORM.md](docs/USER_STUDY_FORM.md)) remains **UNRUN** (`0` human sessions); the `REAL LAB` live web workbench (`gemini-3.5-flash-lite` + real `LUAD` RNA-seq upload & `SRR->ERR` holdout check), full `288`-slot Custodian `metrics.v1.1` evaluation (`gpt-5.6-sol`), real NCBI GEO cross-cohort reproduction (`GSE67472`, `GSE4302`, `GSE89809`), interactive demo videos, and Thai formal report are completed and verified. See [docs/STATUS.md](docs/STATUS.md).
 
 ---
 
@@ -27,6 +27,7 @@ Pop-Location
 Verify core CLI entry points (`--help` / `-Help`):
 
 ```powershell
+uv run --offline --no-sync python -m genesis_med.live --help
 uv run --offline --no-sync python -m genesis_med.eval.benchmark --help
 uv run --offline --no-sync python -m genesis_med.eval.metrics --help
 uv run --offline --no-sync python -m genesis_med.eval.arm_a --help
@@ -84,18 +85,23 @@ Pop-Location
 
 ---
 
-## 4. Local Web Demo (Layer 1 UI + FastAPI + Custodian Holdout Service)
+## 4. Local Web Demo (`REAL LAB` Live AI + Layer 1 UI)
 
-1. Start the isolated holdout service as `GenesisMed-Custodian` (reading `configs\entitlement.json`, `artifacts\holdout\holdout.sqlite3`, and `data\holdout_locked` via `scripts\run_as_holdout.ps1` or `Start-HoldoutCustodianService` inside `scripts\run_smoke_gate.ps1`), or inspect the service interface directly via:
+### 4.1 `REAL LAB` — Real Live AI & CSV/TSV Gene File Upload (Recommended)
+
+Zero scripted fallback. Uses any OpenAI-compatible endpoint (`Google Gemini`, `NVIDIA NIM`, `OpenAI API`, `Ollama Local`) with credentials stored strictly in local gitignored `.env` (see [.env.example](.env.example); never commit `.env`).
+
+1. Copy `.env.example` to `.env` (or configure directly via the **LLM Settings** panel in the Web UI after starting):
 
 ```powershell
-uv run --offline --no-sync python -m genesis_med.holdout_service --help
+Copy-Item .env.example .env
+# Edit .env locally with GENESIS_MED_LLM_BASE_URL, GENESIS_MED_LLM_MODEL, GENESIS_MED_LLM_API_KEY
 ```
 
-2. Build and start the frontend pointing at the FastAPI `BenchmarkHost` server:
+2. Start the `REAL LAB` FastAPI backend (`18810`) and Next.js frontend (`18820`):
 
 ```powershell
-uv run --offline --no-sync python -c "import uvicorn; from genesis_med.eval.benchmark import BenchmarkConfig, create_benchmark_app; uvicorn.run(create_benchmark_app(BenchmarkConfig()), host='127.0.0.1', port=18810)"
+uv run --offline --no-sync python -m genesis_med.live --host 127.0.0.1 --port 18810
 ```
 
 In a second terminal:
@@ -108,7 +114,21 @@ npm run start -- --port 18820
 Pop-Location
 ```
 
-Open `http://127.0.0.1:18820` in your browser. Completed runs appear under **REPLAY** and display `PERSISTED` upon reload without recalculating.
+Open `http://127.0.0.1:18820`:
+- **LLM Settings:** Paste your API key (saved to local `.env` only, never sent back to the browser) and click **Save & Test Live Connection**. Supports `allow_model_alias` while recording both requested and returned model IDs.
+- **Upload Gene CSV/TSV:** Supports single `samples x genes` tables (with `label`/`group`/`phenotype`), paired expression + `labels.csv`, `genes x samples` matrices (skips `Chr`/`Start`/`End` rows), optional Ensembl version collapsing (`.8`/`.4` → base ID), automatic `log2(x+1)` for large non-negative counts, PII/EHR column refusal, and optional **Holdout CSV/TSV** for independent `08 REPLICATE` validation.
+- **Real 9-Phase Execution:** Runs `ARCHIVIST` → real NCBI PubMed E-utilities, `BIOLOGIST`, `HYPOTHESIS`, `Smyth2004Runner` + BH FDR + 200x `cluster_bootstrap` + `score_candidates` + GSEA, `NEMESIS` critic, immutable SHA-256 `LOCK`, optional holdout `REPLICATE` (`unrun_no_holdout` if omitted), and grounded Thai/English `REPORT` with PMID verification and JSON audit export.
+
+### 4.2 Legacy `SCRIPTED` / `REPLAY` Deterministic Benchmark Demo
+
+The `SCRIPTED` and `REPLAY` tabs remain available for deterministic CI/smoke verification against `BenchmarkHost` and `GenesisMed-Custodian` `holdout_service` (see `python -m genesis_med.holdout_service --help`):
+
+```powershell
+uv run --offline --no-sync python -m genesis_med.holdout_service --help
+uv run --offline --no-sync python -c "import uvicorn; from genesis_med.eval.benchmark import BenchmarkConfig, create_benchmark_app; uvicorn.run(create_benchmark_app(BenchmarkConfig()), host='127.0.0.1', port=18810)"
+```
+
+*(Note: `SCRIPTED` mode replays disclosed fixture turns for deterministic testing without external LLM calls; always use **`REAL LAB`** for live AI analysis and user-uploaded gene files.)*
 
 ---
 

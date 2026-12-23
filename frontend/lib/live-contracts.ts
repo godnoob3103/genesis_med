@@ -146,9 +146,17 @@ export const genePlotPointSchema = z
   })
   .readonly();
 
+export const resolvedGeneSymbolSchema = z
+  .object({
+    base_id: z.string(),
+    symbol: z.string(),
+  })
+  .readonly();
+
 export const liveCandidateSchema = z
   .object({
     gene_id: z.string(),
+    gene_symbol: z.string().nullable().default(null),
     direction: z.enum(["up", "down"]),
     log2fc: z.number(),
     moderated_t: z.number(),
@@ -233,8 +241,10 @@ export const liveRunViewSchema = z
     error: z.string().nullable(),
     phases: z.array(phaseEntrySchema).readonly(),
     pubmed_query_used: z.string().nullable(),
+    pubmed_queries_tried: z.array(z.string()).readonly().default([]),
     pubmed_error: z.string().nullable(),
     papers: z.array(pubmedPaperSchema).readonly(),
+    resolved_gene_symbols: z.array(resolvedGeneSymbolSchema).readonly().default([]),
     biologist_notes: z.string(),
     hypotheses: z.array(z.string()).readonly(),
     covariates_used: z.array(z.string()).readonly(),

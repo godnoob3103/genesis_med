@@ -51,6 +51,94 @@ from .llm_config import LLMConfigStore
 _THAI_RE: Final = re.compile(r"[\u0E00-\u0E7F]")
 _PMID_RE: Final = re.compile(r"\bPMID[:\s#]*([1-9][0-9]{5,8})\b", re.IGNORECASE)
 _FENCE_RE: Final = re.compile(r"^```(?:json)?\s*\n?(.*?)\n?```$", re.DOTALL | re.IGNORECASE)
+_ENSEMBL_BASE_RE: Final = re.compile(r"^(ENS[A-Z]*G\d+)(?:[._]\d+)?$", re.IGNORECASE)
+_HGNC_SYMBOL_RE: Final = re.compile(r"^[A-Z][A-Z0-9-]{1,12}$")
+_SYNTHETIC_GENE_RE: Final = re.compile(r"^GENE\d+$", re.IGNORECASE)
+_WORD_RE: Final = re.compile(r"[A-Za-z][A-Za-z0-9-]*")
+_ENSEMBL_LOOKUP_URL: Final = "https://rest.ensembl.org/lookup/id"
+_PUBMED_NOISE_WORDS: Final[frozenset[str]] = frozenset(
+    {
+        "holdout",
+        "validation",
+        "validate",
+        "replication",
+        "replicate",
+        "discovery",
+        "cohort",
+        "cohorts",
+        "dataset",
+        "datasets",
+        "analysis",
+        "analyze",
+        "compare",
+        "comparison",
+        "test",
+        "testing",
+        "check",
+        "benchmark",
+        "biomarker",
+        "biomarkers",
+        "exon",
+        "exons",
+        "expression",
+        "differential",
+        "differentially",
+        "expressed",
+        "genes",
+        "gene",
+        "top",
+        "top-10",
+        "candidate",
+        "candidates",
+        "group",
+        "groups",
+        "vs",
+        "versus",
+        "and",
+        "or",
+        "not",
+        "the",
+        "of",
+        "in",
+        "for",
+        "with",
+        "from",
+        "on",
+        "to",
+        "using",
+        "between",
+        "study",
+        "profile",
+        "profiling",
+        "data",
+        "srr",
+        "err",
+        "rna-seq",
+        "rnaseq",
+        "bulk",
+        "transcriptomics",
+        "transcriptome",
+        "level",
+        "levels",
+        "status",
+    }
+)
+_GENERIC_CASE_LABELS: Final[frozenset[str]] = frozenset(
+    {
+        "case",
+        "control",
+        "normal",
+        "tumor",
+        "disease",
+        "healthy",
+        "treated",
+        "untreated",
+        "group1",
+        "group0",
+        "positive",
+        "negative",
+    }
+)
 
 LIVE_PHASES: Final[tuple[str, ...]] = (
     "01 AUTHORIZE",
@@ -111,8 +199,14 @@ class GenePlotPoint(DomainModel):
     significant: bool
 
 
+class ResolvedGeneSymbol(DomainModel):
+    base_id: str
+    symbol: str
+
+
 class LiveCandidateRow(DomainModel):
     gene_id: str
+    gene_symbol: str | None = None
     direction: Literal["up", "down"]
     log2fc: float
     moderated_t: float
@@ -187,8 +281,10 @@ class LiveRunView(DomainModel):
     error: str | None = None
     phases: tuple[PhaseEntry, ...]
     pubmed_query_used: str | None = None
+    pubmed_queries_tried: tuple[str, ...] = ()
     pubmed_error: str | None = None
     papers: tuple[PubMedPaper, ...] = ()
+    resolved_gene_symbols: tuple[ResolvedGeneSymbol, ...] = ()
     biologist_notes: str = ""
     hypotheses: tuple[str, ...] = ()
     covariates_used: tuple[str, ...] = ()
@@ -244,6 +340,143 @@ def _extract_json_obj(raw: str) -> dict[str, object]:
         except json.JSONDecodeError:
             pass
     return {}
+
+
+def _extract_base_ensembl(gene_id: str) -> str | None:
+    match = _ENSEMBL_BASE_RE.match(gene_id.strip())
+    return match.group(1).upper() if match is not None else None
+
+
+def _core_pubmed_terms(query: str) -> list[str]:
+    terms: list[str] = []
+    seen: set[str] = set()
+    for token in _WORD_RE.findall(query):
+        low = token.lower()
+        if len(low) < 2 or low in _PUBMED_NOISE_WORDS or low in seen:
+            continue
+        terms.append(token)
+        seen.add(low)
+    return terms
+
+
+def _broaden_pubmed_queries(query: str, case_label: str) -> list[str]:
+    cleaned = query.strip()
+    out: list[str] = []
+    seen: set[str] = set()
+
+    def add(candidate: str) -> None:
+        c = " ".join(candidate.split()).strip()
+        key = c.lower()
+        if c and key not in seen and len(out) < 4:
+            out.append(c)
+            seen.add(key)
+
+    if cleaned:
+        add(cleaned)
+    core = _core_pubmed_terms(cleaned)
+    if core:
+        joined = " ".join(core)
+        if len(core) <= 2:
+            add(f"{joined} gene expression")
+            add(joined)
+        else:
+            add(joined)
+            add(" ".join(core[:2]))
+            acronyms = [t for t in core if t.isupper() and len(t) >= 3]
+            add(acronyms[0] if acronyms else core[0])
+    label = case_label.strip()
+    if (
+        len(label) >= 2
+        and _WORD_RE.fullmatch(label) is not None
+        and label.lower() not in _GENERIC_CASE_LABELS
+    ):
+        add(f"{label} gene expression")
+        add(label)
+    return out
+
+
+def _resolve_ensembl_symbols(
+    gene_ids: Sequence[str],
+    *,
+    transport: httpx.BaseTransport | None = None,
+) -> dict[str, str]:
+    bases: list[str] = []
+    seen: set[str] = set()
+    for gid in gene_ids:
+        base = _extract_base_ensembl(gid)
+        if base is not None and base not in seen:
+            bases.append(base)
+            seen.add(base)
+        if len(bases) >= 50:
+            break
+    if not bases:
+        return {}
+    try:
+        with httpx.Client(transport=transport, timeout=10.0) as client:
+            resp = client.post(
+                _ENSEMBL_LOOKUP_URL,
+                headers={"Content-Type": "application/json", "Accept": "application/json"},
+                json={"ids": bases},
+            )
+            resp.raise_for_status()
+            payload = resp.json()
+    except Exception:
+        return {}
+    if not isinstance(payload, dict):
+        return {}
+    out: dict[str, str] = {}
+    for base in bases:
+        entry = payload.get(base)
+        if not isinstance(entry, dict):
+            continue
+        disp = entry.get("display_name")
+        if isinstance(disp, str) and disp.strip():
+            out[base] = disp.strip()
+    return out
+
+
+def _build_gene_targeted_queries(symbols: Sequence[str], base_query: str) -> list[str]:
+    top_syms: list[str] = []
+    seen: set[str] = set()
+    for sym in symbols:
+        s = sym.strip()
+        if not s or s.upper() in seen or len(s) > 20:
+            continue
+        top_syms.append(s)
+        seen.add(s.upper())
+        if len(top_syms) >= 3:
+            break
+    if not top_syms:
+        return []
+    sym_clause = " OR ".join(top_syms)
+    core = _core_pubmed_terms(base_query)
+    acronyms = [t for t in core if t.isupper() and len(t) >= 3]
+    disease = acronyms[0] if acronyms else " ".join(core[:2])
+    queries: list[str] = []
+    if disease:
+        disease_clause = disease if len(disease.split()) == 1 else f"({disease})"
+        queries.append(f"({sym_clause}) AND {disease_clause}")
+    queries.append(" OR ".join(top_syms[:2]))
+    return list(dict.fromkeys(queries))
+
+
+def _merge_papers(
+    primary: Sequence[PubMedPaper],
+    secondary: Sequence[PubMedPaper],
+    limit: int,
+) -> tuple[PubMedPaper, ...]:
+    if limit <= 0:
+        return ()
+    merged: list[PubMedPaper] = []
+    seen: set[str] = set()
+    for paper in (*primary, *secondary):
+        if paper.pmid in seen:
+            continue
+        merged.append(paper)
+        seen.add(paper.pmid)
+        if len(merged) >= limit:
+            break
+    return tuple(merged)
 
 
 def _fetch_pubmed_live(
@@ -492,6 +725,7 @@ class LivePipeline:
         runs: LiveRunStore,
         llm_transport: httpx.BaseTransport | None = None,
         pubmed_transport: httpx.BaseTransport | None = None,
+        ensembl_transport: httpx.BaseTransport | None = None,
     ) -> None:
         self.repo_root = repo_root
         self.llm_store = llm_store
@@ -499,6 +733,7 @@ class LivePipeline:
         self.runs = runs
         self.llm_transport = llm_transport
         self.pubmed_transport = pubmed_transport
+        self.ensembl_transport = ensembl_transport
         self.policy = Policy.load(repo_root / "configs/policy.yaml")
         self.score_rules = load_score_rules(repo_root / "configs/score.yaml")
 
@@ -728,21 +963,42 @@ class LivePipeline:
                     if isinstance(raw_q, str) and raw_q.strip()
                     else f"{bundle.discovery.preview.case_label} gene expression transcriptomics"
                 )
-            papers, pm_err = _fetch_pubmed_live(
-                query_used, request.max_pubmed_results, transport=self.pubmed_transport
+            initial_query = query_used
+            attempt_queries = (
+                _broaden_pubmed_queries(initial_query, bundle.discovery.preview.case_label)
+                if request.max_pubmed_results > 0
+                else [initial_query]
             )
+            queries_tried: list[str] = []
+            papers: tuple[PubMedPaper, ...] = ()
+            pm_err: str | None = None
+            winning_query = initial_query
+            for q_try in attempt_queries:
+                queries_tried.append(q_try)
+                winning_query = q_try
+                papers, pm_err = _fetch_pubmed_live(
+                    q_try, request.max_pubmed_results, transport=self.pubmed_transport
+                )
+                if papers or pm_err is not None:
+                    break
+            query_used = winning_query
             view = view.model_copy(
                 update={
                     "pubmed_query_used": query_used,
+                    "pubmed_queries_tried": tuple(queries_tried),
                     "pubmed_error": pm_err,
                     "papers": papers,
                 }
             )
-            detail_ret = (
-                f"Query '{query_used}' -> {len(papers)} PubMed paper(s)."
-                if pm_err is None
-                else f"Query '{query_used}' ({pm_err})"
-            )
+            if pm_err is not None:
+                detail_ret = f"Query '{query_used}' ({pm_err})"
+            elif len(queries_tried) > 1 and papers:
+                detail_ret = (
+                    f"Initial query '{initial_query}' returned 0; "
+                    f"auto-broadened to '{query_used}' -> {len(papers)} PubMed paper(s)."
+                )
+            else:
+                detail_ret = f"Query '{query_used}' -> {len(papers)} PubMed paper(s)."
             view = self._update_phase(
                 view, current_phase, "completed", detail_ret, int((time.monotonic() - t0) * 1000)
             )
@@ -991,6 +1247,77 @@ class LivePipeline:
             except Exception as exc:
                 gsea_status = f"Skipped GSEA ({exc})."
 
+            # Post-DE annotation & targeted literature enrichment (after score_candidates:
+            # zero leakage into candidate discovery ranking).
+            base_symbols = _resolve_ensembl_symbols(
+                [c.gene_id for c in candidate_rows], transport=self.ensembl_transport
+            )
+            resolved_symbol_rows = tuple(
+                ResolvedGeneSymbol(base_id=k, symbol=v) for k, v in base_symbols.items()
+            )
+            if base_symbols:
+                candidate_rows = tuple(
+                    c.model_copy(
+                        update={
+                            "gene_symbol": base_symbols.get(_extract_base_ensembl(c.gene_id) or "")
+                        }
+                    )
+                    for c in candidate_rows
+                )
+            target_syms: list[str] = []
+            if base_symbols:
+                seen_sym: set[str] = set()
+                for c in candidate_rows:
+                    if c.gene_symbol and c.gene_symbol not in seen_sym:
+                        target_syms.append(c.gene_symbol)
+                        seen_sym.add(c.gene_symbol)
+            elif disc.preview.gene_id_style == "hgnc_symbol":
+                for c in candidate_rows:
+                    if (
+                        _HGNC_SYMBOL_RE.match(c.gene_id) is not None
+                        and _SYNTHETIC_GENE_RE.match(c.gene_id) is None
+                    ):
+                        target_syms.append(c.gene_id)
+            targeted_added = 0
+            if request.max_pubmed_results > 0 and target_syms:
+                prev_pmids = {p.pmid for p in papers}
+                targeted_queries = _build_gene_targeted_queries(target_syms, query_used)
+                targeted_papers: tuple[PubMedPaper, ...] = ()
+                targeted_winning = ""
+                targeted_err: str | None = None
+                for tq in targeted_queries:
+                    queries_tried.append(tq)
+                    targeted_winning = tq
+                    targeted_papers, targeted_err = _fetch_pubmed_live(
+                        tq, request.max_pubmed_results, transport=self.pubmed_transport
+                    )
+                    if targeted_papers or targeted_err is not None:
+                        break
+                if targeted_papers:
+                    papers = _merge_papers(targeted_papers, papers, request.max_pubmed_results)
+                    targeted_added = sum(1 for p in papers if p.pmid not in prev_pmids)
+                    query_used = (
+                        f"{query_used} | {targeted_winning}"
+                        if len(papers) > len(targeted_papers)
+                        else targeted_winning
+                    )
+                    pm_err = None
+
+            discover_parts = [
+                f"{len(sig_genes)} DE genes (q<=0.05, |log2FC|>=0.5), "
+                f"Top-{len(candidate_rows)} scored."
+            ]
+            if resolved_symbol_rows:
+                sym_preview = ", ".join(
+                    f"{r.base_id}->{r.symbol}" for r in resolved_symbol_rows[:4]
+                )
+                discover_parts.append(
+                    f"Mapped {len(resolved_symbol_rows)} symbol(s) ({sym_preview})."
+                )
+            if targeted_added > 0:
+                discover_parts.append(
+                    f"Targeted PubMed added {targeted_added} paper(s) ({len(papers)} total)."
+                )
             view = view.model_copy(
                 update={
                     "dropped_covariates": de_res.dropped_covariates,
@@ -999,6 +1326,11 @@ class LivePipeline:
                     "bootstrap_gene_count": len(boot_pool),
                     "volcano": volcano,
                     "candidates": candidate_rows,
+                    "resolved_gene_symbols": resolved_symbol_rows,
+                    "papers": papers,
+                    "pubmed_query_used": query_used,
+                    "pubmed_queries_tried": tuple(queries_tried),
+                    "pubmed_error": pm_err,
                     "gsea_status": gsea_status,
                     "gsea_pathways": gsea_rows,
                 }
@@ -1007,8 +1339,7 @@ class LivePipeline:
                 view,
                 current_phase,
                 "completed",
-                f"{len(sig_genes)} DE genes (q<=0.05, |log2FC|>=0.5), "
-                f"Top-{len(candidate_rows)} scored.",
+                " ".join(discover_parts),
                 int((time.monotonic() - t0) * 1000),
             )
 
@@ -1038,8 +1369,12 @@ class LivePipeline:
                         "n_significant_genes": len(sig_genes),
                         "dropped_covariates": list(de_res.dropped_covariates),
                         "top_candidates": [c.model_dump(mode="json") for c in candidate_rows],
+                        "resolved_gene_symbols": [
+                            r.model_dump(mode="json") for r in resolved_symbol_rows
+                        ],
                         "has_holdout": bundle.holdout is not None,
                         "pubmed_count": len(papers),
+                        "pubmed_titles": [p.title for p in papers[:5]],
                     },
                     ensure_ascii=False,
                 ),
@@ -1154,7 +1489,9 @@ class LivePipeline:
                     "log2FC = 4.60, p = 4.70e-19, BH q = 6.27e-16. "
                     "STRICT GROUNDING RULES: Only cite PMIDs listed in `papers` formatted as "
                     "`PMID:<id>`, only report gene numbers copied verbatim from "
-                    "`top_candidates` / `holdout`, never invent missing holdout results, "
+                    "`top_candidates` / `holdout`, if a candidate has a non-null `gene_symbol` "
+                    "(resolved via Ensembl REST) cite the feature ID together with its symbol "
+                    "(e.g. ENSG00000164266_620983 (SPINK1)), never invent missing holdout results, "
                     "and explicitly state this is research-only (not medical advice)."
                 ),
                 user_payload=json.dumps(
@@ -1165,6 +1502,9 @@ class LivePipeline:
                         "n_genes_tested": len(de_res.genes),
                         "n_significant_genes": len(sig_genes),
                         "top_candidates": [c.model_dump(mode="json") for c in candidate_rows],
+                        "resolved_gene_symbols": [
+                            r.model_dump(mode="json") for r in resolved_symbol_rows
+                        ],
                         "gsea_status": gsea_status,
                         "gsea_pathways": [p.model_dump(mode="json") for p in gsea_rows[:6]],
                         "nemesis_concerns": list(concerns),

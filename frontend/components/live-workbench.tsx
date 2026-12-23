@@ -158,8 +158,10 @@ function LiveVolcano({ points }: { readonly points: readonly GenePlotPoint[] }) 
 
 export function LiveWorkbench({
   onStatusChange,
+  onLiveUnavailable,
 }: {
   readonly onStatusChange?: (status: LLMStatus | null) => void;
+  readonly onLiveUnavailable?: () => void;
 }) {
   const [llmStatus, setLlmStatus] = useState<LLMStatus | null>(null);
   const [showLlmPanel, setShowLlmPanel] = useState(false);
@@ -245,6 +247,9 @@ export function LiveWorkbench({
           setTimeoutSec(parsed.timeout_seconds);
           if (!parsed.configured) setShowLlmPanel(true);
           setGlobalError(null);
+        } else if (llmResp.status === 404) {
+          onLiveUnavailable?.();
+          return;
         } else {
           setGlobalError(await parseErrorMessage(llmResp));
         }
@@ -269,7 +274,7 @@ export function LiveWorkbench({
     return () => {
       cancelled = true;
     };
-  }, [onStatusChange]);
+  }, [onStatusChange, onLiveUnavailable]);
 
   useEffect(() => {
     if (!selectedDatasetId) return undefined;
@@ -1082,6 +1087,7 @@ export function LiveWorkbench({
                     <tr key={c.gene_id}>
                       <td>
                         <strong>{c.gene_id}</strong>
+                        {c.gene_symbol ? <span className="muted"> ({c.gene_symbol})</span> : null}
                       </td>
                       <td>{c.direction}</td>
                       <td>{c.log2fc.toFixed(4)}</td>
@@ -1122,22 +1128,30 @@ export function LiveWorkbench({
                     </tr>
                   </thead>
                   <tbody>
-                    {activeRun.holdout.genes.map((g) => (
-                      <tr key={g.gene_id}>
-                        <td>{g.gene_id}</td>
-                        <td>{g.discovery_direction}</td>
-                        <td>{g.measurable ? "Yes" : "No"}</td>
-                        <td>{g.log2fc !== null ? g.log2fc.toFixed(4) : "—"}</td>
-                        <td>{g.p_value !== null ? formatSci(g.p_value) : "—"}</td>
-                        <td>{g.q_value_bh !== null ? formatSci(g.q_value_bh) : "—"}</td>
-                        <td>
-                          {g.direction_match === null ? "—" : g.direction_match ? "Yes" : "No"}
-                        </td>
-                        <td>
-                          {g.passes_with_flags ? "Pass" : g.passes_stat_only ? "Stat only" : "No"}
-                        </td>
-                      </tr>
-                    ))}
+                    {activeRun.holdout.genes.map((g) => {
+                      const sym = activeRun.candidates.find(
+                        (c) => c.gene_id === g.gene_id,
+                      )?.gene_symbol;
+                      return (
+                        <tr key={g.gene_id}>
+                          <td>
+                            {g.gene_id}
+                            {sym ? <span className="muted"> ({sym})</span> : null}
+                          </td>
+                          <td>{g.discovery_direction}</td>
+                          <td>{g.measurable ? "Yes" : "No"}</td>
+                          <td>{g.log2fc !== null ? g.log2fc.toFixed(4) : "—"}</td>
+                          <td>{g.p_value !== null ? formatSci(g.p_value) : "—"}</td>
+                          <td>{g.q_value_bh !== null ? formatSci(g.q_value_bh) : "—"}</td>
+                          <td>
+                            {g.direction_match === null ? "—" : g.direction_match ? "Yes" : "No"}
+                          </td>
+                          <td>
+                            {g.passes_with_flags ? "Pass" : g.passes_stat_only ? "Stat only" : "No"}
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               )}
@@ -1214,6 +1228,18 @@ export function LiveWorkbench({
             {activeRun.pubmed_query_used && (
               <p className="small muted">
                 Query: <code>{activeRun.pubmed_query_used}</code>
+              </p>
+            )}
+            {activeRun.pubmed_queries_tried.length > 1 && (
+              <p className="small muted">
+                Queries tried ({activeRun.pubmed_queries_tried.length}):{" "}
+                {activeRun.pubmed_queries_tried.join(" → ")}
+              </p>
+            )}
+            {activeRun.resolved_gene_symbols.length > 0 && (
+              <p className="small muted">
+                Ensembl symbols:{" "}
+                {activeRun.resolved_gene_symbols.map((r) => `${r.base_id}→${r.symbol}`).join(", ")}
               </p>
             )}
             {activeRun.pubmed_error && <p className="small">{activeRun.pubmed_error}</p>}

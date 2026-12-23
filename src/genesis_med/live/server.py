@@ -53,6 +53,7 @@ def create_live_app(
     data_root: Path | None = None,
     llm_transport: httpx.BaseTransport | None = None,
     pubmed_transport: httpx.BaseTransport | None = None,
+    ensembl_transport: httpx.BaseTransport | None = None,
     sync_runs: bool = False,
 ) -> FastAPI:
     root = (repo_root or Path(__file__).resolve().parents[3]).resolve()
@@ -70,6 +71,7 @@ def create_live_app(
         runs=runs,
         llm_transport=llm_transport,
         pubmed_transport=pubmed_transport,
+        ensembl_transport=ensembl_transport,
     )
 
     app = FastAPI(title="GENESIS MED Live Workbench API")

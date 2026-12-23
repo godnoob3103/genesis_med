@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { z } from "zod";
 import type { Run, RunId } from "../lib/contracts";
 import { runId } from "../lib/contracts";
@@ -25,6 +25,12 @@ const themeSchema = z.enum(["system", "light", "dark"]);
 export function Workbench({ source }: { readonly source: string }) {
   const [view, setView] = useState<View>({ kind: "live-lab" });
   const [liveStatus, setLiveStatus] = useState<LLMStatus | null>(null);
+  const [legacyBackend, setLegacyBackend] = useState(false);
+  const handleLiveUnavailable = useCallback(() => {
+    setLegacyBackend(true);
+    setView((prev) => (prev.kind === "live-lab" ? { kind: "research" } : prev));
+  }, []);
+  const showLegacyTabs = legacyBackend || view.kind !== "live-lab";
   const [busy, setBusy] = useState(false);
   const [theme, setTheme] = useState<z.infer<typeof themeSchema>>("system");
   const [linkError, setLinkError] = useState<string | null>(null);
@@ -119,33 +125,35 @@ export function Workbench({ source }: { readonly source: string }) {
       </div>
       <div className="workbench">
         <aside className="context" aria-label="Research context">
-          <nav className="mode-nav" aria-label="Research mode">
-            <button
-              aria-pressed={view.kind === "live-lab"}
-              disabled={busy}
-              onClick={() => choose({ kind: "live-lab" })}
-            >
-              REAL LAB
-            </button>
-            <button
-              aria-pressed={
-                view.kind === "research" || (view.kind === "run" && view.mode !== "REPLAY")
-              }
-              disabled={busy}
-              onClick={() => choose({ kind: "research" })}
-            >
-              SCRIPTED
-            </button>
-            <button
-              aria-pressed={
-                view.kind === "replay" || (view.kind === "run" && view.mode === "REPLAY")
-              }
-              disabled={busy}
-              onClick={() => choose({ kind: "replay" })}
-            >
-              REPLAY
-            </button>
-          </nav>
+          {showLegacyTabs && (
+            <nav className="mode-nav" aria-label="Research mode">
+              <button
+                aria-pressed={view.kind === "live-lab"}
+                disabled={busy}
+                onClick={() => choose({ kind: "live-lab" })}
+              >
+                REAL LAB
+              </button>
+              <button
+                aria-pressed={
+                  view.kind === "research" || (view.kind === "run" && view.mode !== "REPLAY")
+                }
+                disabled={busy}
+                onClick={() => choose({ kind: "research" })}
+              >
+                SCRIPTED
+              </button>
+              <button
+                aria-pressed={
+                  view.kind === "replay" || (view.kind === "run" && view.mode === "REPLAY")
+                }
+                disabled={busy}
+                onClick={() => choose({ kind: "replay" })}
+              >
+                REPLAY
+              </button>
+            </nav>
+          )}
           <dl className="source">
             <div>
               <dt>Current view</dt>
@@ -177,8 +185,9 @@ export function Workbench({ source }: { readonly source: string }) {
             </div>
           </dl>
           <p className="small muted">
-            REAL LAB calls your real LLM endpoint &amp; NCBI PubMed directly with uploaded gene
-            files. SCRIPTED/REPLAY are kept separate for deterministic benchmark tests.
+            {showLegacyTabs
+              ? "REAL LAB calls your real LLM endpoint & NCBI PubMed directly with uploaded gene files. SCRIPTED/REPLAY are kept separate for deterministic benchmark tests."
+              : "Calls your real LLM endpoint & NCBI PubMed directly with uploaded CSV/TSV gene files, plus empirical Bayes DE, bootstrap, GSEA, and optional holdout replication."}
           </p>
         </aside>
         <main id="main" tabIndex={-1}>
@@ -188,7 +197,10 @@ export function Workbench({ source }: { readonly source: string }) {
             </div>
           )}
           <div hidden={view.kind !== "live-lab"}>
-            <LiveWorkbench onStatusChange={setLiveStatus} />
+            <LiveWorkbench
+              onStatusChange={setLiveStatus}
+              onLiveUnavailable={handleLiveUnavailable}
+            />
           </div>
           <div hidden={view.kind !== "research"}>
             <ResearchForm
@@ -216,7 +228,9 @@ export function Workbench({ source }: { readonly source: string }) {
         </main>
       </div>
       <footer className="page-footer">
-        GENESIS MED · Synthetic evidence for research evaluation
+        {view.kind === "live-lab"
+          ? "GENESIS MED · Live AI & genomics research workbench (research only, not medical advice)"
+          : "GENESIS MED · Synthetic evidence for research evaluation"}
       </footer>
     </>
   );

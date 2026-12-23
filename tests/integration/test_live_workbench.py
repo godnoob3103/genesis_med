@@ -18,6 +18,11 @@ from genesis_med.live.llm_config import (
 from genesis_med.live.llm_config import (
     test_llm_connection as ping_llm_connection,
 )
+from genesis_med.live.pipeline import (
+    _broaden_pubmed_queries,
+    _extract_base_ensembl,
+    _resolve_ensembl_symbols,
+)
 from genesis_med.live.server import create_live_app
 from genesis_med.llm.openai_compat import OpenAICompatConfig, OpenAICompatibleAdapter
 from genesis_med.llm.provider import LLMMessage, LLMRequest, MessageRole
@@ -324,3 +329,175 @@ def test_live_server_end_to_end_upload_and_holdout(tmp_path: Path) -> None:
     r_exp = client.get(f"/api/live/runs/{view['run_id']}/export")
     assert r_exp.status_code == 200
     assert "attachment;" in r_exp.headers["content-disposition"]
+
+
+def _xml_search(pmids: list[str]) -> bytes:
+    ids = "".join(f"<Id>{p}</Id>" for p in pmids)
+    return f'<?xml version="1.0"?><eSearchResult><IdList>{ids}</IdList></eSearchResult>'.encode()
+
+
+def _xml_fetch(items: list[tuple[str, str]]) -> bytes:
+    articles = "".join(
+        "<PubmedArticle><MedlineCitation>"
+        f"<PMID>{pmid}</PMID><Article><Journal><Title>Mock Oncology J</Title>"
+        "<JournalIssue><PubDate><Year>2025</Year></PubDate></JournalIssue></Journal>"
+        f"<ArticleTitle>{title}</ArticleTitle>"
+        "<Abstract><AbstractText>Mock abstract text.</AbstractText></Abstract>"
+        "</Article></MedlineCitation></PubmedArticle>"
+        for pmid, title in items
+    )
+    return f'<?xml version="1.0"?><PubmedArticleSet>{articles}</PubmedArticleSet>'.encode()
+
+
+def test_pubmed_auto_broaden_and_ensembl_symbol_enrichment(tmp_path: Path) -> None:
+    assert _extract_base_ensembl("ENSG00000164266_620983") == "ENSG00000164266"
+    assert _extract_base_ensembl("ENSG00000137648.12") == "ENSG00000137648"
+    assert _extract_base_ensembl("TP53") is None
+
+    broad = _broaden_pubmed_queries("LUAD exon expression biomarker holdout validation", "1")
+    assert broad[0] == "LUAD exon expression biomarker holdout validation"
+    assert "LUAD gene expression" in broad
+    assert "LUAD" in broad
+
+    def failing_ensembl(_: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("offline")
+
+    assert (
+        _resolve_ensembl_symbols(
+            ["ENSG00000164266_620983"], transport=httpx.MockTransport(failing_ensembl)
+        )
+        == {}
+    )
+
+    rng = np.random.default_rng(7)
+    genes = [
+        "ENSG00000164266_620983",
+        "ENSG00000164266_620979",
+        "ENSG00000137648_1255820",
+        *[f"ENSG00000100{i:03d}_{i}" for i in range(25)],
+    ]
+    expr_lines = ["Geneid," + ",".join(genes)]
+    lbl_lines = [",label"]
+    for i in range(24):
+        is_case = i < 12
+        vals = rng.normal(0.0, 0.25, size=len(genes))
+        if is_case:
+            vals[0] += 3.5
+            vals[1] += 3.2
+            vals[2] += 2.8
+        expr_lines.append(f"SRR{i:03d}," + ",".join(f"{float(v):.4f}" for v in vals))
+        lbl_lines.append(f"SRR{i:03d},{'1' if is_case else '0'}")
+
+    pubmed_terms: list[str] = []
+
+    def pubmed_handler(request: httpx.Request) -> httpx.Response:
+        if "esearch.fcgi" in str(request.url):
+            term = request.url.params.get("term", "")
+            pubmed_terms.append(term)
+            if "holdout validation" in term:
+                return httpx.Response(200, content=_xml_search([]))
+            if "SPINK1" in term or "TMPRSS4" in term:
+                return httpx.Response(200, content=_xml_search(["22222222"]))
+            return httpx.Response(200, content=_xml_search(["11111111"]))
+        ids = request.url.params.get("id", "")
+        if "22222222" in ids:
+            return httpx.Response(
+                200, content=_xml_fetch([("22222222", "SPINK1 and TMPRSS4 in LUAD")])
+            )
+        return httpx.Response(
+            200, content=_xml_fetch([("11111111", "Broad LUAD expression study")])
+        )
+
+    def ensembl_handler(request: httpx.Request) -> httpx.Response:
+        assert request.method == "POST"
+        payload = json.loads(request.content.decode("utf-8"))
+        assert "ENSG00000164266" in payload["ids"]
+        assert "ENSG00000137648" in payload["ids"]
+        return httpx.Response(
+            200,
+            json={
+                "ENSG00000164266": {"display_name": "SPINK1"},
+                "ENSG00000137648": {"display_name": "TMPRSS4"},
+            },
+        )
+
+    def llm_handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content.decode("utf-8"))
+        sys_msg = body["messages"][0]["content"]
+        if "ARCHIVIST" in sys_msg:
+            content = json.dumps({"query": "LUAD exon expression biomarker holdout validation"})
+        elif "BIOLOGIST" in sys_msg:
+            content = "- Ensembl exon cohort audited."
+        elif "HYPOTHESIS" in sys_msg:
+            content = json.dumps({"hypotheses": ["Top exons differ in LUAD."]})
+        elif "NEMESIS" in sys_msg:
+            content = json.dumps({"concerns": ["Needs external cohort validation."]})
+        elif "synthesis scientist" in sys_msg:
+            content = (
+                "### Summary\n"
+                "ENSG00000164266_620983 (SPINK1) and ENSG00000137648_1255820 (TMPRSS4) "
+                "are upregulated (PMID:22222222, PMID:11111111). Research-only."
+            )
+        else:
+            content = "OK"
+        return httpx.Response(
+            200,
+            json={
+                "model": "gemini-3.5-flash-lite",
+                "choices": [{"message": {"role": "assistant", "content": content}}],
+                "usage": {"prompt_tokens": 100, "completion_tokens": 35},
+            },
+        )
+
+    app = create_live_app(
+        ROOT,
+        env_path=tmp_path / ".env",
+        data_root=tmp_path / "live_data",
+        llm_transport=httpx.MockTransport(llm_handler),
+        pubmed_transport=httpx.MockTransport(pubmed_handler),
+        ensembl_transport=httpx.MockTransport(ensembl_handler),
+        sync_runs=True,
+    )
+    client = TestClient(app)
+    r_up = client.post(
+        "/api/live/datasets/upload",
+        json={
+            "options": {"name": "LUAD Exon Ensembl Test", "collapse_ensembl_version": True},
+            "discovery_filename": "features.csv",
+            "discovery_csv": "\n".join(expr_lines),
+            "labels_filename": "labels.csv",
+            "labels_csv": "\n".join(lbl_lines),
+        },
+    )
+    assert r_up.status_code == 201, r_up.text
+    ds_id = r_up.json()["dataset_id"]
+    client.post(
+        "/api/live/llm/config",
+        json={
+            "base_url": "https://example.test/v1",
+            "model": "gemini-3.5-flash-lite",
+            "api_key": "fake-unit-test-key-only",
+            "allow_model_alias": True,
+        },
+    )
+    r_run = client.post(
+        "/api/live/runs",
+        json={"dataset_id": ds_id, "question": "Analyze LUAD exons with references"},
+    )
+    assert r_run.status_code == 201, r_run.text
+    view = r_run.json()
+    assert view["status"] == "completed", view["error"]
+    assert len(view["pubmed_queries_tried"]) >= 3
+    assert any("holdout validation" in t for t in pubmed_terms)
+    assert any("SPINK1" in t for t in pubmed_terms)
+    paper_ids = [p["pmid"] for p in view["papers"]]
+    assert paper_ids[0] == "22222222"
+    assert "11111111" in paper_ids
+    sym_map = {r["base_id"]: r["symbol"] for r in view["resolved_gene_symbols"]}
+    assert sym_map["ENSG00000164266"] == "SPINK1"
+    assert sym_map["ENSG00000137648"] == "TMPRSS4"
+    cand_syms = {c["gene_id"]: c["gene_symbol"] for c in view["candidates"]}
+    assert cand_syms["ENSG00000164266_620983"] == "SPINK1"
+    assert cand_syms["ENSG00000137648_1255820"] == "TMPRSS4"
+    assert view["verification"]["passed"] is True
+    assert view["verification"]["verified_pmids"] == ["11111111", "22222222"]

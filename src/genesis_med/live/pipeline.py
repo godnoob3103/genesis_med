@@ -187,6 +187,7 @@ class PubMedPaper(DomainModel):
     year: str
     url: str
     abstract_snippet: str
+    abstract_excerpt: str = ""
     sha256: str
 
 
@@ -531,7 +532,9 @@ def _fetch_pubmed_live(
         abs_parts = [
             "".join(a.itertext()).strip() for a in article.findall(".//Abstract/AbstractText")
         ]
-        snippet = " ".join(p for p in abs_parts if p)[:360]
+        full_abs = " ".join(p for p in abs_parts if p)
+        snippet = full_abs[:360]
+        excerpt = full_abs[:2000]
         body_hash = sha256(f"{pmid}|{title}|{snippet}".encode()).hexdigest()
         papers.append(
             PubMedPaper(
@@ -541,6 +544,7 @@ def _fetch_pubmed_live(
                 year=year,
                 url=f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
                 abstract_snippet=snippet,
+                abstract_excerpt=excerpt,
                 sha256=body_hash,
             )
         )
@@ -942,7 +946,9 @@ class LivePipeline:
                     role=ScientificRole.ARCHIVIST.value,
                     phase=current_phase,
                     sys_prompt=system_prompt(ScientificRole.ARCHIVIST)
-                    + "\nReturn ONLY JSON: {\"query\": \"concise English PubMed search query\"}.",
+                    + "\nWrite a short 2-4 word PubMed topic query (disease + assay/omics only). "
+                    "Do NOT include words like holdout, validation, biomarker, exon, or dataset. "
+                    'Return ONLY JSON: {"query": "concise English PubMed search query"}.',
                     user_payload=json.dumps(
                         {
                             "question": request.question,
@@ -1060,7 +1066,8 @@ class LivePipeline:
                 sys_prompt=(
                     "You are HYPOTHESIS in GENESIS MED. Return ONLY JSON: "
                     '{"hypotheses": ["...", "..."]} with 2-3 concise, testable hypotheses '
-                    "grounded in the question and data."
+                    "grounded strictly in the user's question and dataset metadata. "
+                    "Do NOT copy unmeasured specific gene/cell-state names from paper titles."
                 ),
                 user_payload=json.dumps(
                     {
@@ -1358,7 +1365,10 @@ class LivePipeline:
                 sys_prompt=(
                     "You are NEMESIS, the skeptical peer-review critic in GENESIS MED. "
                     "Identify concrete methodological flaws, confounding/leakage risks, "
-                    "small-N issues, multiple-testing caveats, or missing holdout validation. "
+                    "feature/exon redundancy, small-N issues, or multiple-testing caveats. "
+                    "NOTE: If `has_holdout` is true, Phase 08 REPLICATE runs AFTER this step, "
+                    "so do NOT claim holdout results are missing. "
+                    "Do NOT use LaTeX math syntax (no $...$); write plain text like N=83. "
                     'Return ONLY JSON: {"concerns": ["...", "..."]} (2-5 concise items).'
                 ),
                 user_payload=json.dumps(
@@ -1488,16 +1498,31 @@ class LivePipeline:
                     "no \\text{}, no \\times); write plain readable numbers like "
                     "log2FC = 4.60, p = 4.70e-19, BH q = 6.27e-16. "
                     "STRICT GROUNDING RULES: Only cite PMIDs listed in `papers` formatted as "
-                    "`PMID:<id>`, only report gene numbers copied verbatim from "
-                    "`top_candidates` / `holdout`, if a candidate has a non-null `gene_symbol` "
-                    "(resolved via Ensembl REST) cite the feature ID together with its symbol "
-                    "(e.g. ENSG00000164266_620983 (SPINK1)), never invent missing holdout results, "
-                    "and explicitly state this is research-only (not medical advice)."
+                    "`PMID:<id>`. Read each paper's `abstract_excerpt` carefully: accurately "
+                    "describe what each paper actually studied (do NOT lump unrelated papers "
+                    "into one generic claim), and EXPLICITLY flag any directional contradiction "
+                    "(e.g., if a paper reports a Top candidate gene as down-regulated while our "
+                    "dataset shows it up-regulated). Only report gene numbers copied verbatim "
+                    "from `top_candidates` / `holdout`; include `gsea_status`, holdout "
+                    "`q_value_bh`, and `holdout_dropped_unmatched_samples` (if > 0). "
+                    "Do NOT mention unmeasured "
+                    "genes from preliminary hypotheses unless present in `top_candidates`. "
+                    "If a candidate has a non-null `gene_symbol` (resolved via Ensembl REST), "
+                    "cite the feature ID together with its symbol "
+                    "(e.g. ENSG00000164266_620983 (SPINK1)). Never invent missing holdout results, "
+                    "and explicitly state this is research-only (not medical advice). "
+                    f"OUTPUT LANGUAGE: You MUST write ALL prose in {lang_label} "
+                    "(keep gene IDs, PMID:<id>, and numbers in standard ASCII)."
                 ),
                 user_payload=json.dumps(
                     {
                         "question": request.question,
                         "dataset": disc.preview.model_dump(mode="json"),
+                        "holdout_dropped_unmatched_samples": (
+                            bundle.holdout.preview.dropped_unmatched_samples
+                            if bundle.holdout is not None
+                            else 0
+                        ),
                         "hypotheses": list(hypotheses),
                         "n_genes_tested": len(de_res.genes),
                         "n_significant_genes": len(sig_genes),
@@ -1510,7 +1535,13 @@ class LivePipeline:
                         "nemesis_concerns": list(concerns),
                         "holdout": holdout_sum.model_dump(mode="json"),
                         "papers": [
-                            {"pmid": p.pmid, "title": p.title, "year": p.year, "journal": p.journal}
+                            {
+                                "pmid": p.pmid,
+                                "title": p.title,
+                                "year": p.year,
+                                "journal": p.journal,
+                                "abstract_excerpt": p.abstract_excerpt or p.abstract_snippet,
+                            }
                             for p in papers
                         ],
                     },

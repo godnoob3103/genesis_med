@@ -424,6 +424,7 @@ def test_pubmed_auto_broaden_and_ensembl_symbol_enrichment(tmp_path: Path) -> No
     def llm_handler(request: httpx.Request) -> httpx.Response:
         body = json.loads(request.content.decode("utf-8"))
         sys_msg = body["messages"][0]["content"]
+        user_msg = body["messages"][1]["content"]
         if "ARCHIVIST" in sys_msg:
             content = json.dumps({"query": "LUAD exon expression biomarker holdout validation"})
         elif "BIOLOGIST" in sys_msg:
@@ -433,6 +434,8 @@ def test_pubmed_auto_broaden_and_ensembl_symbol_enrichment(tmp_path: Path) -> No
         elif "NEMESIS" in sys_msg:
             content = json.dumps({"concerns": ["Needs external cohort validation."]})
         elif "synthesis scientist" in sys_msg:
+            rep_payload = json.loads(user_msg)
+            assert rep_payload["papers"][0]["abstract_excerpt"] == "Mock abstract text."
             content = (
                 "### Summary\n"
                 "ENSG00000164266_620983 (SPINK1) and ENSG00000137648_1255820 (TMPRSS4) "

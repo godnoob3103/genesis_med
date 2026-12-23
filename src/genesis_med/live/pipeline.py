@@ -157,6 +157,7 @@ class LiveRunRequest(DomainModel):
     dataset_id: str = Field(min_length=4, max_length=64)
     question: str = Field(min_length=3, max_length=2000)
     pubmed_query: str | None = Field(default=None, max_length=300)
+    output_language: Literal["en", "th", "auto"] = "en"
     use_covariates: bool = True
     max_pubmed_results: int = Field(default=6, ge=0, le=10)
 
@@ -717,6 +718,14 @@ def _evaluate_holdout(
     )
 
 
+def _resolve_language(request: LiveRunRequest) -> Literal["en", "th"]:
+    if request.output_language == "th":
+        return "th"
+    if request.output_language == "auto":
+        return "th" if _THAI_RE.search(request.question) else "en"
+    return "en"
+
+
 class LivePipeline:
     """Executes real multi-agent scientific analysis with real LLM + stat_engine + PubMed."""
 
@@ -748,7 +757,7 @@ class LivePipeline:
             raise ValueError(
                 "LLM is not configured yet. Open LLM Settings and add your API key/model."
             )
-        lang: Literal["th", "en"] = "th" if _THAI_RE.search(request.question) else "en"
+        lang = _resolve_language(request)
         now = datetime.now(UTC).isoformat()
         run_id = f"live-{datetime.now(UTC).strftime('%Y%m%d-%H%M%S')}-{uuid4().hex[:6]}"
         phases = tuple(PhaseEntry(phase=p, status="pending") for p in LIVE_PHASES)
@@ -780,7 +789,7 @@ class LivePipeline:
             raise ValueError(
                 "LLM is not configured yet. Open LLM Settings and add your API key/model."
             )
-        lang: Literal["th", "en"] = "th" if _THAI_RE.search(request.question) else "en"
+        lang = _resolve_language(request)
         now = datetime.now(UTC).isoformat()
         run_id = f"live-{datetime.now(UTC).strftime('%Y%m%d-%H%M%S')}-{uuid4().hex[:6]}"
         view = LiveRunView(
@@ -1494,8 +1503,9 @@ class LivePipeline:
                     f"research report in {lang_label} using plain Markdown sections "
                     "(### Summary, ### Top Candidates, ### Literature Context, "
                     "### Critic & Caveats, ### Holdout). "
-                    "FORMATTING RULES: Do NOT use LaTeX math syntax (no $...$, no \\log_2, "
-                    "no \\text{}, no \\times); write plain readable numbers like "
+                    "FORMATTING RULES: Do NOT use LaTeX math syntax (NEVER wrap N=83 or any "
+                    "variable in $ signs; no $...$, no \\log_2, no \\text{}, no \\times); "
+                    "write plain readable numbers like "
                     "log2FC = 4.60, p = 4.70e-19, BH q = 6.27e-16. "
                     "STRICT GROUNDING RULES: Only cite PMIDs listed in `papers` formatted as "
                     "`PMID:<id>`. Read each paper's `abstract_excerpt` carefully: accurately "

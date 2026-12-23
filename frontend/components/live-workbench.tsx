@@ -198,6 +198,7 @@ export function LiveWorkbench({
 
   const [question, setQuestion] = useState("");
   const [pubmedQuery, setPubmedQuery] = useState("");
+  const [outputLanguage, setOutputLanguage] = useState<"en" | "th">("en");
   const [maxPubmed, setMaxPubmed] = useState(6);
   const [useCovariates, setUseCovariates] = useState(true);
   const [acknowledged, setAcknowledged] = useState(false);
@@ -463,6 +464,7 @@ export function LiveWorkbench({
           dataset_id: selectedDatasetId,
           question: question.trim(),
           pubmed_query: pubmedQuery.trim() || null,
+          output_language: outputLanguage,
           use_covariates: useCovariates,
           max_pubmed_results: maxPubmed,
         }),
@@ -911,21 +913,32 @@ export function LiveWorkbench({
             id="live-question"
             rows={3}
             maxLength={2000}
-            placeholder="เช่น ยีนใดเปลี่ยนแปลงเด่นชัดที่สุดระหว่างกลุ่มผู้ป่วยกับกลุ่มควบคุม และมีหลักฐานงานวิจัยรองรับอะไรบ้าง?"
+            placeholder="e.g. Which genes differ most strongly between case and control groups, and do the top-10 candidates replicate in the holdout cohort?"
             value={question}
             onChange={(event) => setQuestion(event.target.value)}
           />
         </div>
+        <div className="field">
+          <label htmlFor="live-pubmed">Custom PubMed search query (optional)</label>
+          <input
+            id="live-pubmed"
+            type="text"
+            placeholder="Leave blank to let ARCHIVIST LLM write the query"
+            value={pubmedQuery}
+            onChange={(event) => setPubmedQuery(event.target.value)}
+          />
+        </div>
         <div className="field-pair">
           <div className="field">
-            <label htmlFor="live-pubmed">Custom PubMed search query (optional)</label>
-            <input
-              id="live-pubmed"
-              type="text"
-              placeholder="Leave blank to let ARCHIVIST LLM write the query"
-              value={pubmedQuery}
-              onChange={(event) => setPubmedQuery(event.target.value)}
-            />
+            <label htmlFor="live-lang">Report language</label>
+            <select
+              id="live-lang"
+              value={outputLanguage}
+              onChange={(event) => setOutputLanguage(event.target.value === "th" ? "th" : "en")}
+            >
+              <option value="en">English (Default)</option>
+              <option value="th">ไทย (Thai)</option>
+            </select>
           </div>
           <div className="field">
             <label htmlFor="live-max-pm">Max PubMed papers (0–10)</label>

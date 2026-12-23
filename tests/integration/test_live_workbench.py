@@ -485,11 +485,12 @@ def test_pubmed_auto_broaden_and_ensembl_symbol_enrichment(tmp_path: Path) -> No
     )
     r_run = client.post(
         "/api/live/runs",
-        json={"dataset_id": ds_id, "question": "Analyze LUAD exons with references"},
+        json={"dataset_id": ds_id, "question": "วิเคราะห์ LUAD exons กับงานวิจัย"},
     )
     assert r_run.status_code == 201, r_run.text
     view = r_run.json()
     assert view["status"] == "completed", view["error"]
+    assert view["language"] == "en"
     assert len(view["pubmed_queries_tried"]) >= 3
     assert any("holdout validation" in t for t in pubmed_terms)
     assert any("SPINK1" in t for t in pubmed_terms)
@@ -504,3 +505,15 @@ def test_pubmed_auto_broaden_and_ensembl_symbol_enrichment(tmp_path: Path) -> No
     assert cand_syms["ENSG00000137648_1255820"] == "TMPRSS4"
     assert view["verification"]["passed"] is True
     assert view["verification"]["verified_pmids"] == ["11111111", "22222222"]
+
+    # Explicit Thai mode switches report language to 'th'
+    r_th = client.post(
+        "/api/live/runs",
+        json={
+            "dataset_id": ds_id,
+            "question": "Analyze LUAD exons",
+            "output_language": "th",
+        },
+    )
+    assert r_th.status_code == 201, r_th.text
+    assert r_th.json()["language"] == "th"
